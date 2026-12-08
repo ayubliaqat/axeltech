@@ -1,22 +1,44 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Base colors */
+  --background: #FFFFFF;
+  --foreground: #1F2C3C;
+
+  /* AxelTech brand colors */
+  --navy: #1F2C3C;
+  --slate: #455A65;
+  --burnt-orange: #C26445;
+  --amber: #F2B544;
+  --white: #FFFFFF;
+
+  /* Hero background */
+  --hero-start: #1F2F40;
+  --hero-middle: #2B424F;
+  --hero-end: #465B66;
 }
 
 @theme inline {
+  /* Base */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  /* Brand palette */
+  --color-navy: var(--navy);
+  --color-slate: var(--slate);
+  --color-burnt-orange: var(--burnt-orange);
+  --color-amber: var(--amber);
+  --color-white: var(--white);
+
+  /* Hero palette */
+  --color-hero-start: var(--hero-start);
+  --color-hero-middle: var(--hero-middle);
+  --color-hero-end: var(--hero-end);
+
+  /* Fonts */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
