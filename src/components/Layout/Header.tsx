@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 
 const navigation = [
@@ -48,8 +47,8 @@ export default function Header() {
             <span className="text-amber">.</span>
           </span>
 
-          <span className="mt-1.5 text-[8px] font-semibold uppercase tracking-[0.13em] text-slate">
-            Digital & Technology
+          <span className="mt-1.5 text-[8px] font-semibold tracking-[0.13em] text-slate">
+            Grow with market experts
           </span>
         </Link>
 
@@ -125,7 +124,7 @@ export default function Header() {
         </div>
 
         {/* Mobile Navigation */}
-        <details className="group relative lg:hidden">
+        <details className="group lg:hidden">
           <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-md border border-slate/20 px-3.5 text-[14px] font-semibold text-navy transition-colors hover:border-burnt-orange [&::-webkit-details-marker]:hidden">
             <span className="group-open:hidden">Menu</span>
             <span className="hidden group-open:inline">Close</span>
@@ -145,25 +144,25 @@ export default function Header() {
             </svg>
           </summary>
 
-          <div className="absolute right-0 top-[calc(100%+12px)] w-[min(320px,calc(100vw-40px))] rounded-lg border border-slate/15 bg-white p-3 shadow-[0_12px_35px_rgba(31,44,60,0.14)]">
+          <div className="absolute inset-x-0 top-full max-h-[calc(100svh-78px)] overflow-y-auto border-b border-slate/15 bg-white px-5 pb-5 pt-2 shadow-[0_16px_30px_rgba(31,44,60,0.12)] sm:px-8">
             <nav aria-label="Mobile navigation" className="flex flex-col">
               <Link
                 href="/"
-                className="rounded-md px-3 py-3 text-sm font-medium text-navy transition-colors hover:bg-slate/5 hover:text-burnt-orange"
+                className="rounded-md px-3 py-3.5 text-[15px] font-medium text-navy transition-colors hover:bg-slate/5 hover:text-burnt-orange"
               >
                 Home
               </Link>
 
               <Link
                 href="/about-us"
-                className="rounded-md px-3 py-3 text-sm font-medium text-navy transition-colors hover:bg-slate/5 hover:text-burnt-orange"
+                className="rounded-md px-3 py-3.5 text-[15px] font-medium text-navy transition-colors hover:bg-slate/5 hover:text-burnt-orange"
               >
                 About Us
               </Link>
 
               {/* Mobile Services Dropdown */}
               <details className="group/services">
-                <summary className="flex cursor-pointer list-none items-center justify-between rounded-md px-3 py-3 text-sm font-medium text-navy transition-colors hover:bg-slate/5 hover:text-burnt-orange [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between rounded-md px-3 py-3.5 text-[15px] font-medium text-navy transition-colors hover:bg-slate/5 hover:text-burnt-orange [&::-webkit-details-marker]:hidden">
                   Services
 
                   <svg
@@ -187,7 +186,7 @@ export default function Header() {
                     <Link
                       key={service.href}
                       href={service.href}
-                      className="block rounded-md px-3 py-2.5 text-[13px] text-slate transition-colors hover:text-burnt-orange"
+                      className="block rounded-md px-3 py-2.5 text-[14px] text-slate transition-colors hover:text-burnt-orange"
                     >
                       {service.label}
                     </Link>
@@ -197,14 +196,14 @@ export default function Header() {
 
               <Link
                 href="/contact-us"
-                className="rounded-md px-3 py-3 text-sm font-medium text-navy transition-colors hover:bg-slate/5 hover:text-burnt-orange"
+                className="rounded-md px-3 py-3.5 text-[15px] font-medium text-navy transition-colors hover:bg-slate/5 hover:text-burnt-orange"
               >
                 Contact
               </Link>
 
               <Link
                 href="/book-a-meeting"
-                className="mt-3 flex min-h-11 items-center justify-center gap-2 rounded-md bg-amber px-4 text-sm font-semibold text-navy transition-colors hover:bg-burnt-orange hover:text-white"
+                className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-md bg-amber px-4 text-sm font-semibold text-navy transition-colors hover:bg-burnt-orange hover:text-white"
               >
                 Book a Meeting
               </Link>
