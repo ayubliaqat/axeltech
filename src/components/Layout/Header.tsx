@@ -35,7 +35,7 @@ const navLinkStyles =
 export default function Header() {
   return (
     <header className="relative z-50 w-full border-b border-slate/15 bg-white">
-      <div className="mx-auto flex min-h-[78px] max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12 xl:px-16">
+      <div className="mx-auto flex min-h-[78px] max-w-[1440px] items-center justify-between gap-2 px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Brand */}
         <Link
           href="/"
@@ -125,10 +125,10 @@ export default function Header() {
 
         {/* Mobile Navigation */}
         <details className="group lg:hidden">
-          <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-md border border-slate/20 px-3.5 text-[14px] font-semibold text-navy transition-colors hover:border-burnt-orange [&::-webkit-details-marker]:hidden">
-            <span className="group-open:hidden">Menu</span>
-            <span className="hidden group-open:inline">Close</span>
-
+          <summary
+            aria-label="Toggle navigation menu"
+            className="flex min-h-10 cursor-pointer list-none items-center justify-center rounded-md border border-slate/20 px-2.5 text-navy transition-colors hover:border-burnt-orange [&::-webkit-details-marker]:hidden"
+          >
             <svg
               viewBox="0 0 20 20"
               fill="none"

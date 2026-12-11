@@ -1,8 +1,48 @@
 import Link from "next/link";
 
+const TRUST_STATS = [
+  {
+    value: "100+",
+    label: "Clients",
+    icon: (
+      <>
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </>
+    ),
+  },
+  {
+    value: "99+",
+    label: "Speed Score",
+    icon: <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />,
+  },
+  {
+    value: "3x",
+    label: "Avg. ROI",
+    icon: (
+      <>
+        <path d="M3 3v18h18" />
+        <path d="m19 9-5 5-4-4-3 3" />
+      </>
+    ),
+  },
+  {
+    value: "24/7",
+    label: "Support",
+    icon: (
+      <>
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <path d="m9 12 2 2 4-4" />
+      </>
+    ),
+  },
+];
+
 export default function Hero() {
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-78px)] w-full items-start justify-center overflow-hidden bg-[#1F2F40] px-6 pt-8 pb-14 text-center sm:items-center sm:px-8 sm:py-16">
+    <section className="relative isolate flex min-h-[calc(100svh-78px)] w-full items-start justify-center overflow-hidden bg-[#1F2F40] px-6 pt-8 pb-12 text-center sm:items-center sm:px-8 sm:py-12">
       <style>{`
         @keyframes heroRise {
           from { opacity: 0; transform: translateY(28px); filter: blur(8px); }
@@ -67,6 +107,7 @@ export default function Hero() {
         .hero-d2 { animation-delay: 0.38s; }
         .hero-d3 { animation-delay: 0.62s; }
         .hero-d4 { animation-delay: 0.85s; }
+        .hero-d5 { animation-delay: 1.05s; }
 
         .hero-shimmer {
           background-image: linear-gradient(
@@ -424,8 +465,8 @@ export default function Hero() {
       </div>
 
       {/* Hero content */}
-      <div className="relative z-10 mx-auto w-full max-w-2xl">
-<h1 className="mx-auto mt-12 max-w-3xl text-4xl font-bold leading-[1.12] tracking-tight text-white sm:mt-0 sm:text-5xl md:text-6xl">
+      <div className="relative z-10 mx-auto w-full max-w-3xl">
+        <h1 className="mx-auto mt-8 max-w-3xl text-4xl font-bold leading-[1.12] tracking-tight text-white sm:mt-0 sm:text-5xl md:text-6xl">
           <span className="hero-line hero-d1 block">
             One-Stop Solution for All
           </span>
@@ -434,13 +475,13 @@ export default function Hero() {
           </span>
         </h1>
 
-        <p className="hero-rise hero-d3 mx-auto mt-2 max-w-xl text-sm leading-7 text-white/80 sm:mt-5 sm:text-base sm:leading-8">
+        <p className="hero-rise hero-d3 mx-auto mt-2 max-w-xl text-sm leading-7 text-white/80 sm:mt-4 sm:text-base sm:leading-7">
           Let&apos;s develop your business website and make it more searchable
           for customers with digital marketing, and get more customers with ad
           campaigns.
         </p>
 
-        <div className="hero-rise hero-d4 mt-14 flex items-center justify-center sm:mt-16">
+        <div className="hero-rise hero-d4 mt-7 flex items-center justify-center sm:mt-8">
           <Link
             href="/contact-us"
             className="hero-pulse relative inline-flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-md bg-amber px-7 text-sm font-semibold text-navy shadow-[0_4px_14px_rgba(242,181,68,0.16)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
@@ -461,6 +502,36 @@ export default function Hero() {
               <path d="m12 5 7 7-7 7" />
             </svg>
           </Link>
+        </div>
+
+        {/* 4 Minimal Trust Items */}
+        {/* 4 Minimal Trust Items */}
+        <div className="hero-rise hero-d5 mx-auto mt-8 grid max-w-md grid-cols-4 gap-2 sm:mt-6 sm:gap-4">
+          {TRUST_STATS.map((item) => (
+            <div
+              key={item.label}
+              className="flex flex-col items-center justify-center"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-4 w-4 text-[#F2B544]"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                {item.icon}
+              </svg>
+              <span className="mt-0.5 text-sm font-bold leading-tight text-white sm:text-base">
+                {item.value}
+              </span>
+              <span className="text-[11px] leading-tight text-white/70">
+                {item.label}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </section>
