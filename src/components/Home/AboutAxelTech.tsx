@@ -7,7 +7,15 @@ type RevealStyle = CSSProperties & {
   "--delay"?: string;
 };
 
-export default function AboutSection() {
+const reasons = [
+  "Strategy first, so every choice has a purpose",
+  "Design, tech and marketing in one team",
+  "Fast, clean, search-ready websites",
+  "Honest advice, no jargon",
+  "Support after launch, as you grow",
+];
+
+export default function WhyUsSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
 
@@ -42,24 +50,13 @@ export default function AboutSection() {
   return (
     <section
       ref={sectionRef}
-      id="about"
-      aria-labelledby="about-heading"
+      id="why-us"
+      aria-labelledby="why-us-heading"
       className={`about-section relative isolate w-full overflow-hidden bg-white px-5 py-16 text-[#1F2F40] sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16 ${
         inView ? "about-in" : ""
       }`}
     >
       <style>{`
-        @keyframes aboutReveal {
-          from {
-            opacity: 0;
-            transform: translateY(22px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
         @keyframes aboutFloatA {
           0%, 100% { transform: translate3d(0, 0, 0); }
           50% { transform: translate3d(0, -12px, 0); }
@@ -75,19 +72,9 @@ export default function AboutSection() {
           50% { transform: translate3d(-7px, -8px, 0) scale(1.04); }
         }
 
-        @keyframes aboutSpin {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-
-        @keyframes aboutWave {
-          0%, 100% { transform: scaleY(1); }
-          50% { transform: scaleY(1.025); }
-        }
-
-        @keyframes aboutGlowPulse {
-          0%, 100% { opacity: .55; }
-          50% { opacity: 1; }
+        @keyframes aboutBlob {
+          0%, 100% { transform: scale(1) rotate(0deg); }
+          50% { transform: scale(1.02) rotate(-1deg); }
         }
 
         @keyframes aboutTwinkle {
@@ -136,13 +123,10 @@ export default function AboutSection() {
           transform: none;
         }
 
-        .about-wave {
-          transform-origin: 50% 100%;
-          animation: aboutWave 7s ease-in-out infinite;
-        }
-
-        .about-glow {
-          animation: aboutGlowPulse 5s ease-in-out infinite;
+        .about-blob {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: aboutBlob 9s ease-in-out infinite;
         }
 
         .about-f1 {
@@ -155,18 +139,6 @@ export default function AboutSection() {
 
         .about-f3 {
           animation: aboutFloatC 8s ease-in-out infinite;
-        }
-
-        .about-f4 {
-          animation: aboutFloatB 11s ease-in-out infinite;
-        }
-
-        .about-f5 {
-          animation: aboutFloatA 10s ease-in-out infinite;
-        }
-
-        .about-spin {
-          animation: aboutSpin 40s linear infinite;
         }
 
         .about-twinkle {
@@ -218,14 +190,10 @@ export default function AboutSection() {
             transition: none !important;
           }
 
-          .about-wave,
-          .about-glow,
+          .about-blob,
           .about-f1,
           .about-f2,
           .about-f3,
-          .about-f4,
-          .about-f5,
-          .about-spin,
           .about-twinkle,
           .about-robot-float,
           .about-robot-secondary,
@@ -242,7 +210,7 @@ export default function AboutSection() {
         }
       `}</style>
 
-      {/* PURE WHITE BACKGROUND ARTWORK WITH SLATE WAVE */}
+      {/* PURE WHITE BACKGROUND WITH SPARKLES */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <svg
           viewBox="0 0 1600 843"
@@ -251,210 +219,32 @@ export default function AboutSection() {
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
-          <defs>
-            <linearGradient id="aboutSlateBase" x1="0" y1="0" x2=".35" y2="1">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="50%" stopColor="#FFFFFF" />
-              <stop offset="100%" stopColor="#FFFFFF" />
-            </linearGradient>
-
-            {/* Wave gradient in slate */}
-            <linearGradient id="aboutWaveGrad" x1=".85" y1=".3" x2=".25" y2="1">
-              <stop offset="0%" stopColor="#62787F" />
-              <stop offset="40%" stopColor="#455A65" />
-              <stop offset="75%" stopColor="#2B424F" />
-              <stop offset="100%" stopColor="#1F2C3C" />
-            </linearGradient>
-
-            <radialGradient id="aboutWaveGlow" cx=".95" cy=".4" r=".4">
-              <stop offset="0%" stopColor="#62787F" stopOpacity=".45" />
-              <stop offset="100%" stopColor="#62787F" stopOpacity="0" />
-            </radialGradient>
-
-            <linearGradient id="aboutBottomBand" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#2B424F" stopOpacity="0" />
-              <stop offset="100%" stopColor="#2B424F" stopOpacity=".22" />
-            </linearGradient>
-
-            <linearGradient id="aboutBottomFade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
-              <stop offset="100%" stopColor="#FFFFFF" stopOpacity=".22" />
-            </linearGradient>
-
-            <linearGradient id="aboutSlateRingGrad" x1=".1" y1="0" x2=".9" y2="1">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="55%" stopColor="#F3EFEA" />
-              <stop offset="100%" stopColor="#E6DFD7" />
-            </linearGradient>
-
-            <linearGradient id="aboutCoralRingGrad" x1=".1" y1="0" x2=".9" y2="1">
-              <stop offset="0%" stopColor="#F2B544" />
-              <stop offset="55%" stopColor="#D98243" />
-              <stop offset="100%" stopColor="#C26445" />
-            </linearGradient>
-
-            <radialGradient id="aboutDotGrad" cx="30%" cy="28%" r="70%">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="100%" stopColor="#E2D9CE" />
-            </radialGradient>
-
-            <filter id="aboutSoftDrop" x="-30%" y="-30%" width="160%" height="160%">
-              <feDropShadow
-                dx="0"
-                dy="10"
-                stdDeviation="9"
-                floodColor="#1F2F40"
-                floodOpacity=".14"
-              />
-            </filter>
-
-            <filter id="aboutWaveShadow" x="-10%" y="-20%" width="120%" height="140%">
-              <feDropShadow
-                dx="0"
-                dy="-6"
-                stdDeviation="8"
-                floodColor="#1F2F40"
-                floodOpacity=".15"
-              />
-            </filter>
-          </defs>
-
-          <rect width="1600" height="843" fill="url(#aboutSlateBase)" />
-
-          {/* Twinkling sparkles */}
-          <circle className="about-twinkle about-tw1" cx="180" cy="160" r="2.5" fill="#F2B544" />
-          <circle className="about-twinkle about-tw2" cx="470" cy="90" r="2" fill="#C26445" />
-          <circle className="about-twinkle about-tw3" cx="900" cy="120" r="2.5" fill="#F2B544" />
-          <circle className="about-twinkle about-tw4" cx="1180" cy="120" r="2" fill="#C26445" />
-          <circle className="about-twinkle about-tw5" cx="150" cy="430" r="2" fill="#F2B544" />
-          <circle className="about-twinkle about-tw6" cx="1020" cy="240" r="2.5" fill="#C26445" />
-
-          {/* Faint decorative shapes */}
-          <g transform="translate(285 633) rotate(20)" opacity=".75">
-            <g className="about-f1">
-              <path
-                d="M22 -20 A30 30 0 1 0 26 14"
-                fill="none"
-                stroke="#F1EAE2"
-                strokeWidth="13"
-                strokeLinecap="round"
-              />
-            </g>
-          </g>
-
-          <g transform="translate(373 720)" opacity=".8">
-            <g className="about-f2">
-              <circle r="9" fill="none" stroke="#EBE2D8" strokeWidth="4" />
-            </g>
-          </g>
-
-          <circle cx="325" cy="548" r="2.5" fill="#D9CBBF" opacity=".8" />
-
-          <g transform="translate(1012 328) rotate(10)" opacity=".8">
-            <g className="about-f3">
-              <path
-                d="M24 -20 A32 32 0 1 0 28 14"
-                fill="none"
-                stroke="#F1EAE2"
-                strokeWidth="11"
-                strokeLinecap="round"
-              />
-            </g>
-          </g>
-
-          <g transform="translate(1091 303)" filter="url(#aboutSoftDrop)">
-            <g className="about-f4">
-              <circle r="9" fill="none" stroke="#FFFFFF" strokeWidth="4" />
-            </g>
-          </g>
-
-          <circle cx="1097" cy="335" r="4" fill="url(#aboutDotGrad)" />
-
-          <g transform="translate(1367 373) rotate(-20)" filter="url(#aboutSoftDrop)">
-            <g className="about-f5">
-              <path
-                d="M14 -10 A18 18 0 1 0 17 6"
-                fill="none"
-                stroke="#FFFFFF"
-                strokeWidth="6"
-                strokeLinecap="round"
-              />
-            </g>
-          </g>
-
-          {/* Slate wave in original shape */}
-          <g className="about-wave">
-            <path
-              d="M1600 318 C1500 366 1410 428 1300 460 C1200 482 1120 497 1050 532 C960 577 900 640 800 695 C720 738 640 760 520 768 C380 778 240 790 100 843 L1600 843 Z"
-              fill="url(#aboutWaveGrad)"
-              filter="url(#aboutWaveShadow)"
-            />
-            <path
-              className="about-glow"
-              d="M1600 318 C1500 366 1410 428 1300 460 C1200 482 1120 497 1050 532 C960 577 900 640 800 695 C720 738 640 760 520 768 C380 778 240 790 100 843 L1600 843 Z"
-              fill="url(#aboutWaveGlow)"
-            />
-          </g>
-
-          <rect x="0" y="743" width="1600" height="100" fill="url(#aboutBottomBand)" />
-          <rect x="0" y="783" width="1600" height="60" fill="url(#aboutBottomFade)" />
-
-          {/* White decorative ring */}
-          <g transform="translate(1245 398) rotate(8)" filter="url(#aboutSoftDrop)">
-            <g className="about-spin">
-              <path
-                d="M45 -26 A52 52 0 1 0 51 9"
-                fill="none"
-                stroke="url(#aboutSlateRingGrad)"
-                strokeWidth="30"
-                strokeLinecap="round"
-              />
-            </g>
-          </g>
-
-          {/* Upper-right amber and orange arch */}
-          <g transform="translate(1452 245) rotate(-8)" filter="url(#aboutSoftDrop)">
-            <g className="about-f1">
-              <path
-                d="M-48 40 A62 62 0 1 1 62 30"
-                fill="none"
-                stroke="url(#aboutCoralRingGrad)"
-                strokeWidth="30"
-                strokeLinecap="round"
-              />
-            </g>
-          </g>
-
-          {/* Far-right decorative ring */}
-          <g transform="translate(1545 398)" filter="url(#aboutSoftDrop)">
-            <g className="about-f3">
-              <circle
-                r="88"
-                fill="none"
-                stroke="url(#aboutCoralRingGrad)"
-                strokeWidth="52"
-              />
-            </g>
-          </g>
+          <rect width="1600" height="843" fill="#FFFFFF" />
+          <circle className="about-twinkle about-tw1" cx="180" cy="160" r="2.5" fill="#62787F" />
+          <circle className="about-twinkle about-tw2" cx="470" cy="90" r="2" fill="#2B424F" />
+          <circle className="about-twinkle about-tw3" cx="900" cy="120" r="2.5" fill="#62787F" />
+          <circle className="about-twinkle about-tw4" cx="150" cy="700" r="2" fill="#2B424F" />
+          <circle className="about-twinkle about-tw5" cx="150" cy="430" r="2" fill="#62787F" />
+          <circle className="about-twinkle about-tw6" cx="620" cy="770" r="2.5" fill="#2B424F" />
         </svg>
       </div>
 
-      {/* ABOUT CONTENT */}
-      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] items-center gap-10 lg:grid-cols-12 lg:gap-8">
+      {/* CONTENT */}
+      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] items-center gap-12 lg:grid-cols-12 lg:gap-8">
 
-        {/* LEFT: About text */}
+        {/* LEFT: Why us text */}
         <div className="relative z-10 lg:col-span-5">
           <div className="about-reveal mb-6 flex items-center gap-3" style={reveal(".05s")}>
           </div>
 
           <h2
-            id="about-heading"
+            id="why-us-heading"
             className="about-reveal max-w-xl text-[clamp(2.35rem,4.5vw,4.25rem)] font-semibold leading-[1.08] tracking-[-.055em] text-[#1F2F40]"
             style={reveal(".12s")}
           >
-            We believe good businesses deserve to be{" "}
+            Why businesses choose{" "}
             <span className="relative inline-block text-[#C26445]">
-              noticed.
+              us.
               <svg
                 aria-hidden="true"
                 viewBox="0 0 220 13"
@@ -472,34 +262,30 @@ export default function AboutSection() {
           </h2>
 
           <p
-            className="about-reveal mt-8 max-w-lg text-[12px] leading-7 text-[#455A65] sm:text-base"
+            className="about-reveal mt-8 max-w-lg text-[15px] leading-7 text-[#455A65] sm:text-base"
             style={reveal(".2s")}
           >
-            Behind every business is someone who has put real effort into
-            making it work. We think that effort deserves more than a
-            website that simply exists or marketing that makes a lot of noise.
+            Plenty of agencies can build a website. We focus on the work that
+            actually helps your business grow, with a team that listens first
+            and delivers results you can be proud of.
           </p>
 
-          <p
-            className="about-reveal mt-4 max-w-lg text-[12px] leading-7 text-[#455A65] sm:text-base"
-            style={reveal(".28s")}
-          >
-            We&apos;re a digital team that brings thoughtful design, technology
-            and marketing together. We look at what your business needs,
-            figure out what&apos;s getting in the way, and build a better way
-            forward.
-          </p>
+          <ul className="mt-6 max-w-lg space-y-3.5">
+            {reasons.map((item, index) => (
+              <li
+                key={item}
+                className="about-reveal flex items-start gap-3"
+                style={reveal(`${0.28 + index * 0.07}s`)}
+              >
+                <span className="mt-[11px] size-2 shrink-0 rounded-full bg-[#C26445]" />
+                <span className="text-[15px] leading-7 text-[#455A65] sm:text-base">
+                  {item}
+                </span>
+              </li>
+            ))}
+          </ul>
 
-          <p
-            className="about-reveal mt-4 max-w-lg text-[15px] leading-7 text-[#455A65] sm:text-base"
-            style={reveal(".36s")}
-          >
-            No unnecessary complexity. No one-size-fits-all solutions.
-            Just good work, clear thinking and a genuine interest in
-            helping businesses move forward.
-          </p>
-
-          <div className="about-reveal mt-9 flex flex-wrap items-center gap-5" style={reveal(".44s")}>
+          <div className="about-reveal mt-9 flex flex-wrap items-center gap-5" style={reveal(".7s")}>
             <Link
               href="/contact-us"
               className="group inline-flex min-h-12 items-center gap-3 rounded-md bg-[#C26445] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(194,100,69,.28)] transition duration-300 hover:-translate-y-1 hover:bg-[#1F2F40] hover:shadow-[0_10px_25px_rgba(31,47,64,.25)]"
@@ -521,12 +307,80 @@ export default function AboutSection() {
           </div>
         </div>
 
-        {/* RIGHT: Robot directly on the background, NO CARD */}
+        {/* RIGHT: Robot on slate organic shape */}
         <div
           className="about-reveal about-visual relative mx-auto w-full max-w-[720px] lg:col-span-7"
           style={reveal(".2s")}
         >
           <div className="relative w-full">
+
+            {/* SLATE ORGANIC SHAPE (same layout as reference, slate colors) */}
+            <div className="pointer-events-none absolute -inset-x-6 -inset-y-12 z-0 sm:-inset-x-10 sm:-inset-y-16">
+              <svg
+                viewBox="0 0 760 640"
+                preserveAspectRatio="xMidYMid meet"
+                className="h-full w-full overflow-visible"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="aboutBlobGrad" x1=".85" y1=".05" x2=".2" y2="1">
+                    <stop offset="0%" stopColor="#62787F" />
+                    <stop offset="40%" stopColor="#455A65" />
+                    <stop offset="75%" stopColor="#2B424F" />
+                    <stop offset="100%" stopColor="#1F2C3C" />
+                  </linearGradient>
+
+                  <linearGradient id="aboutBlobLight" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#8DA0A8" />
+                    <stop offset="100%" stopColor="#62787F" />
+                  </linearGradient>
+
+                  <filter id="aboutBlobShadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow
+                      dx="0"
+                      dy="14"
+                      stdDeviation="14"
+                      floodColor="#1F2F40"
+                      floodOpacity=".2"
+                    />
+                  </filter>
+                </defs>
+
+                {/* Light slate secondary blob, top right */}
+                <g className="about-f1">
+                  <path
+                    d="M560 40 C620 10 700 30 725 90 C750 150 715 205 655 215 C595 225 540 195 530 135 C522 90 530 55 560 40Z"
+                    fill="url(#aboutBlobLight)"
+                    opacity=".55"
+                  />
+                </g>
+
+                {/* Main slate blob */}
+                <g className="about-blob">
+                  <path
+                    d="M130 95 C215 15 360 25 450 70 C520 105 560 85 620 120 C705 170 745 280 715 390 C685 500 590 585 440 600 C300 614 205 585 120 520 C45 462 20 350 40 250 C55 175 85 130 130 95Z"
+                    fill="url(#aboutBlobGrad)"
+                    filter="url(#aboutBlobShadow)"
+                  />
+                </g>
+
+                {/* Small ring and dots */}
+                <g transform="translate(55 130)">
+                  <g className="about-f2">
+                    <circle r="11" fill="none" stroke="#62787F" strokeWidth="5" />
+                  </g>
+                </g>
+                <circle cx="22" cy="330" r="4" fill="#455A65" />
+                <circle cx="742" cy="470" r="5" fill="#62787F" />
+                <g className="about-f3">
+                  <circle cx="660" cy="300" r="6" fill="#FFFFFF" opacity=".25" />
+                </g>
+                <g className="about-f2">
+                  <circle cx="110" cy="210" r="5" fill="#FFFFFF" opacity=".22" />
+                </g>
+              </svg>
+            </div>
 
             {/* Studio label */}
             <div className="absolute left-2 top-3 z-10 flex items-center gap-2 rounded-full border border-[#1F2F40]/12 bg-white/85 px-3 py-2 shadow-sm backdrop-blur-sm sm:left-4 sm:top-5">
