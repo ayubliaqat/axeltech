@@ -1,17 +1,21 @@
-﻿export default function Page() {
+﻿import CeoMessageSection from "@/components/About/CeoMessageSection";
+import HowWeWorkSection from "@/components/About/HowWeWorkSection";
+import WhoWeAreSection from "@/components/About/WhoWeAreSection";
+import TrustSection from "@/components/About/WhyClientTrustUs";
+import CtaSection from "@/components/Home/CtaSection";
+import WaveHeroSection from "@/components/Landing_Page_Common/Landing_Hero";
+
+
+
+export default function Home() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-white px-6">
-      <div className="flex flex-col items-center gap-4 text-center">
-        <h1 className="text-navy">
-          <span className="text-burnt-orange">Coming</span> Soon
-        </h1>
-
-        <p className="text-base text-slate">
-          Something great is on its way.
-        </p>
-
-        <div className="h-1 w-20 rounded-full bg-amber" />
-      </div>
+   <main>
+    <WaveHeroSection/>
+    <CeoMessageSection/>
+    <WhoWeAreSection/>
+    <TrustSection/>
+    <HowWeWorkSection/>
+    <CtaSection/>
     </main>
   );
 }
