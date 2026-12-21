@@ -104,11 +104,6 @@ export default function WhyUsSection() {
           }
         }
 
-        @keyframes aboutArrow {
-          0%, 100% { transform: translateX(0); }
-          50% { transform: translateX(4px); }
-        }
-
         .about-reveal {
           opacity: 0;
           transform: translateY(22px);
@@ -171,10 +166,6 @@ export default function WhyUsSection() {
           animation: aboutSignal 2.4s ease-out infinite;
         }
 
-        .about-arrow {
-          animation: aboutArrow 1.4s ease-in-out infinite;
-        }
-
         .about-visual {
           transition: transform .5s cubic-bezier(.22,1,.36,1);
         }
@@ -198,8 +189,7 @@ export default function WhyUsSection() {
           .about-robot-float,
           .about-robot-secondary,
           .about-blink,
-          .about-signal,
-          .about-arrow {
+          .about-signal {
             animation: none !important;
           }
 
@@ -234,35 +224,16 @@ export default function WhyUsSection() {
 
         {/* LEFT: Why us text */}
         <div className="relative z-10 lg:col-span-5">
-          <div className="about-reveal mb-6 flex items-center gap-3" style={reveal(".05s")}>
-          </div>
-
           <h2
             id="why-us-heading"
-            className="about-reveal max-w-xl text-[clamp(2.35rem,4.5vw,4.25rem)] font-semibold leading-[1.08] tracking-[-.055em] text-[#1F2F40]"
+            className="about-reveal max-w-xl text-[clamp(2.35rem,4.5vw,4.25rem)] font-semibold leading-[1.08] tracking-[-.055em] text-[#455A65]"
             style={reveal(".12s")}
           >
-            Why businesses choose{" "}
-            <span className="relative inline-block text-[#C26445]">
-              us.
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 220 13"
-                className="absolute -bottom-2 left-0 w-full"
-                fill="none"
-              >
-                <path
-                  d="M3 9C53 2 150 1 216 6"
-                  stroke="#F2B544"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+            Why businesses choose us.
           </h2>
 
           <p
-            className="about-reveal mt-8 max-w-lg text-[15px] leading-7 text-[#455A65] sm:text-base"
+            className="about-reveal mt-3 max-w-lg text-sm font-normal leading-6 text-[#455A65]"
             style={reveal(".2s")}
           >
             Plenty of agencies can build a website. We focus on the work that
@@ -270,39 +241,32 @@ export default function WhyUsSection() {
             and delivers results you can be proud of.
           </p>
 
-          <ul className="mt-6 max-w-lg space-y-3.5">
+          <ul className="mt-6 flex max-w-lg flex-col gap-3">
             {reasons.map((item, index) => (
               <li
                 key={item}
-                className="about-reveal flex items-start gap-3"
+                className="about-reveal"
                 style={reveal(`${0.28 + index * 0.07}s`)}
               >
-                <span className="mt-[11px] size-2 shrink-0 rounded-full bg-[#C26445]" />
-                <span className="text-[15px] leading-7 text-[#455A65] sm:text-base">
-                  {item}
-                </span>
+                <div className="flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C26445]"
+                  />
+                  <span className="text-sm font-normal leading-6 text-[#455A65]">
+                    {item}
+                  </span>
+                </div>
               </li>
             ))}
           </ul>
 
-          <div className="about-reveal mt-9 flex flex-wrap items-center gap-5" style={reveal(".7s")}>
+          <div className="about-reveal mt-9" style={reveal(".7s")}>
             <Link
               href="/contact-us"
-              className="group inline-flex min-h-12 items-center gap-3 rounded-md bg-[#C26445] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(194,100,69,.28)] transition duration-300 hover:-translate-y-1 hover:bg-[#1F2F40] hover:shadow-[0_10px_25px_rgba(31,47,64,.25)]"
+              className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#C26445] px-7 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#1F2C3C]"
             >
               Let&apos;s talk about your business
-              <svg
-                viewBox="0 0 24 24"
-                className="about-arrow size-4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
             </Link>
           </div>
         </div>
@@ -314,7 +278,7 @@ export default function WhyUsSection() {
         >
           <div className="relative w-full">
 
-            {/* SLATE ORGANIC SHAPE (same layout as reference, slate colors) */}
+            {/* SLATE ORGANIC SHAPE */}
             <div className="pointer-events-none absolute -inset-x-6 -inset-y-12 z-0 sm:-inset-x-10 sm:-inset-y-16">
               <svg
                 viewBox="0 0 760 640"

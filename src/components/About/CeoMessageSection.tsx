@@ -1,133 +1,98 @@
 import Image from "next/image";
 import { Dancing_Script } from "next/font/google";
 
-const script = Dancing_Script({ subsets: ["latin"], weight: ["600", "700"] });
+const script = Dancing_Script({ subsets: ["latin"], weight: ["700"] });
 
 type CeoMessageProps = {
-  eyebrow?: string;
   title?: string;
   name?: string;
   role?: string;
-  /** Transparent-background (cut-out) PNG, e.g. "/images/ayub-liaqat.png" */
+  /** Transparent-background (cut-out) PNG */
   image?: string;
-  /** Each string is one paragraph */
+  statement?: string;
   message?: string[];
   className?: string;
 };
 
 const defaultMessage = [
-  "When we started AxelTech, we believed a business deserves a website and a growth plan built on purpose, not guesswork. Every project begins with strategy, because good design only works when it has a reason behind it.",
-  "Our team brings design, technology and marketing together, so you never have to manage three different voices. We keep our advice honest, our communication clear and our work fast, clean and built to perform.",
-  "Launch day is a milestone, not the finish line. We stay beside you afterwards, so your business keeps moving forward. Thank you for trusting us with something that matters to you.",
+  "I started AxelTech with a clear belief: a business deserves a website and a growth plan built on purpose, not guesswork. That is why every project begins with strategy, so each design and marketing decision has a reason behind it.",
+  "We bring design, technology and marketing into one team, so you never have to coordinate three different voices. I expect our advice to be honest, our communication clear and our work built to perform.",
+  "For us, launch day is a milestone, not the finish line. We stay with you as your business grows, and I thank you for trusting us with something that matters to you.",
 ];
 
-/* Organic pill shapes behind the portrait, in the AxelTech palette */
-function Blobs() {
-  return (
-    <svg
-      viewBox="0 0 400 480"
-      className="absolute inset-0 h-full w-full"
-      fill="none"
-      aria-hidden
-    >
-      {/* main orange mass behind head and shoulders */}
-      <g className="motion-safe:animate-[ceo-float_7s_ease-in-out_infinite_alternate]">
-        <rect x="60" y="40" width="270" height="190" rx="95" fill="#C26445" transform="rotate(-14 195 135)" />
-      </g>
-      <circle cx="245" cy="215" r="120" fill="#C26445" />
-
-      {/* deeper orange pill on the left */}
-      <g className="motion-safe:animate-[ceo-float_9s_ease-in-out_infinite_alternate-reverse]">
-        <rect x="-10" y="200" width="190" height="72" rx="36" fill="#A9512F" />
-      </g>
-
-      {/* amber pill, top right */}
-      <g className="motion-safe:animate-[ceo-float_8s_ease-in-out_infinite_alternate]">
-        <rect x="288" y="62" width="100" height="40" rx="20" fill="#F2B544" />
-      </g>
-
-      {/* slate pills, bottom */}
-      <g className="motion-safe:animate-[ceo-float_10s_ease-in-out_infinite_alternate-reverse]">
-        <rect x="20" y="360" width="130" height="46" rx="23" fill="#455A65" />
-      </g>
-      <rect x="318" y="300" width="96" height="40" rx="20" fill="#455A65" />
-
-      {/* small amber accent */}
-      <rect x="175" y="395" width="64" height="26" rx="13" fill="#F2B544" opacity="0.9" />
-    </svg>
-  );
-}
-
-/* Shown only until a real photo is added */
-function Silhouette() {
-  return (
-    <svg viewBox="0 0 200 260" className="absolute bottom-0 left-1/2 h-[88%] -translate-x-1/2" fill="none" aria-hidden>
-      <circle cx="100" cy="78" r="46" fill="#1F2C3C" opacity="0.85" />
-      <path d="M10 260c0-62 40-100 90-100s90 38 90 100Z" fill="#1F2C3C" opacity="0.85" />
-    </svg>
-  );
-}
-
 export default function CeoMessageSection({
-  eyebrow = "The people behind AxelTech",
   title = "CEO Message",
   name = "Ayub Liaqat",
-  role = "CEO and Founder",
-  image= "/images/ceo.png",
+  role = "CEO and Founder, AxelTech",
+  image = "/images/ceo.png",
+  statement = "Your growth is the measure of our work.",
   message = defaultMessage,
   className = "",
 }: CeoMessageProps) {
   return (
-    <section className={`overflow-hidden bg-white px-6 py-16 sm:py-20 ${className}`}>
+    <section className={`w-full overflow-hidden bg-white py-12 text-navy sm:py-16 ${className}`}>
       <style>{`
-        @keyframes ceo-float { from { transform: translateY(-5px) } to { transform: translateY(5px) } }
+        @keyframes ceo-float { from { transform: translateY(-7px) } to { transform: translateY(7px) } }
+        @media (prefers-reduced-motion: reduce) { .ceo-move { animation: none !important } }
       `}</style>
 
-      <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[1fr_1.1fr] md:gap-14">
-        {/* Portrait over blobs */}
-        <div className="relative mx-auto aspect-[5/6] w-full max-w-sm md:max-w-none">
-          <Blobs />
-          {image ? (
-            <Image
-              src={image}
-              alt={`${name}, ${role}`}
-              fill
-              sizes="(min-width: 768px) 440px, 90vw"
-              className="object-contain object-bottom"
-              priority={false}
+      <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-12 xl:px-16">
+        <div className="relative mx-auto aspect-[5/6] w-full max-w-sm lg:col-span-5 lg:max-w-md">
+          <svg viewBox="0 0 760 640" className="absolute left-1/2 top-1/2 w-[125%] max-w-none -translate-x-1/2 -translate-y-1/2 overflow-visible" aria-hidden="true">
+            <defs>
+              <linearGradient id="ceo-blob" x1=".85" y1=".05" x2=".2" y2="1">
+                <stop offset="0%" stopColor="#62787F" />
+                <stop offset="40%" stopColor="#455A65" />
+                <stop offset="75%" stopColor="#2B424F" />
+                <stop offset="100%" stopColor="#1F2C3C" />
+              </linearGradient>
+            </defs>
+            <path
+              className="ceo-move" style={{ animation: "ceo-float 7s ease-in-out infinite alternate" }}
+              d="M560 40C620 10 700 30 725 90C750 150 715 205 655 215C595 225 540 195 530 135C522 90 530 55 560 40Z"
+              fill="#8DA0A8" opacity=".55"
             />
-          ) : (
-            <Silhouette />
-          )}
+            <path
+              d="M130 95C215 15 360 25 450 70C520 105 560 85 620 120C705 170 745 280 715 390C685 500 590 585 440 600C300 614 205 585 120 520C45 462 20 350 40 250C55 175 85 130 130 95Z"
+              fill="url(#ceo-blob)"
+            />
+            <circle cx="55" cy="130" r="11" fill="none" stroke="#62787F" strokeWidth="5" />
+            <circle cx="22" cy="330" r="5" fill="#455A65" />
+            <circle cx="742" cy="470" r="6" fill="#62787F" />
+          </svg>
+          <Image
+            src={image}
+            alt={`${name}, ${role}`}
+            fill
+            sizes="(min-width: 1024px) 448px, 90vw"
+            className="object-contain object-bottom drop-shadow-[0_18px_24px_rgba(31,44,60,.35)]"
+          />
+          <div className="absolute -bottom-4 left-1/2 w-max -translate-x-1/2 rounded-xl bg-navy px-6 py-3 text-center shadow-[0_16px_32px_-12px_rgba(31,44,60,.6)]">
+            <p className="text-base text-white" style={{ fontWeight: 600 }}>{name}</p>
+            <p className="text-xs text-[#F2B544]">{role}</p>
+          </div>
         </div>
 
-        {/* Message */}
-        <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-[#C26445]">{eyebrow}</p>
-          <h2 className={`mt-2 text-[#1F2C3C] ${script.className}`}>{title}</h2>
+        <div className="relative mt-4 lg:col-span-7 lg:mt-0">
+          <span aria-hidden="true" className="pointer-events-none absolute -top-10 right-0 select-none font-serif text-[180px] leading-none text-burnt-orange/10">
+            ”
+          </span>
+          <h2 className="relative text-navy">{title}</h2>
 
-          {/* wavy underline */}
-          <svg viewBox="0 0 96 10" className="mt-2 h-2.5 w-24" fill="none" aria-hidden>
-            <path
-              d="M1 5c6-6 12-6 18 0s12 6 18 0 12-6 18 0 12 6 18 0 12-6 16-1"
-              stroke="#C26445"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          </svg>
+          <blockquote className="relative mt-6">
+            <p className="border-l-4 border-burnt-orange pl-4 text-xl leading-8 text-navy sm:text-2xl sm:leading-9" style={{ fontWeight: 600 }}>
+              {statement}
+            </p>
+            <div className="mt-6 max-w-2xl space-y-4 text-sm leading-7 text-slate">
+              {message.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          </blockquote>
 
-          <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-[#455A65] sm:text-base">
-            {message.map((p, i) => (
-              <p key={i} className={i === 0 ? "font-medium text-[#1F2C3C]" : ""}>
-                {p}
-              </p>
-            ))}
-          </div>
-
-          <div className="mt-6 border-l-4 border-[#C26445] pl-4">
-            <p className="text-base font-semibold text-[#1F2C3C]">{name}</p>
-            <p className="text-sm font-medium text-[#C26445]">{role}</p>
-          </div>
+          <p className={`${script.className} mt-6 -rotate-3 text-4xl text-burnt-orange`} aria-hidden="true">
+            {name}
+          </p>
         </div>
       </div>
     </section>

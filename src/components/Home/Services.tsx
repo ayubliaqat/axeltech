@@ -166,10 +166,10 @@ export default function ServicesSection() {
       `}</style>
 
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto">
           <div className="sv-reveal mx-auto mb-10 max-w-2xl text-center" style={{ ["--d" as string]: "0s" }}>
             <h2 id="services-heading" className="text-navy">
-              From Website to Successful Campaigns, All in one solution
+              We are one-stop solution for all your digital needs
             </h2>
             <p className="mt-3 text-sm leading-6 text-slate">
               Strategy, design and growth under one roof, built to bring you
