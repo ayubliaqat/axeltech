@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 
 const navigation = [
   { label: "Home", href: "/" },
@@ -33,6 +37,23 @@ const navLinkStyles =
   "text-[15px] font-semibold text-navy transition-colors duration-200 hover:text-burnt-orange";
 
 export default function Header() {
+  const pathname = usePathname();
+  const mobileMenuRef = useRef<HTMLDetailsElement | null>(null);
+  const mobileServicesRef = useRef<HTMLDetailsElement | null>(null);
+
+  const closeMobileMenus = () => {
+    if (mobileMenuRef.current) {
+      mobileMenuRef.current.open = false;
+    }
+    if (mobileServicesRef.current) {
+      mobileServicesRef.current.open = false;
+    }
+  };
+
+  useEffect(() => {
+    closeMobileMenus();
+  }, [pathname]);
+
   return (
     <header className="relative z-50 w-full border-b border-slate/15 bg-white">
       <div className="mx-auto flex min-h-[78px] max-w-[1440px] items-center justify-between gap-2 px-5 sm:px-8 lg:px-12 xl:px-16">
@@ -40,6 +61,7 @@ export default function Header() {
         <Link
           href="/"
           aria-label="AxelTech home"
+          onClick={closeMobileMenus}
           className="group flex w-fit shrink-0 flex-col items-start"
         >
           <span className="text-[27px] font-extrabold leading-none tracking-[-0.055em] text-navy transition-colors duration-200 group-hover:text-burnt-orange">
@@ -58,11 +80,7 @@ export default function Header() {
           className="hidden items-center gap-8 lg:flex xl:gap-10"
         >
           {navigation.slice(0, 2).map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={navLinkStyles}
-            >
+            <Link key={item.href} href={item.href} className={navLinkStyles}>
               {item.label}
             </Link>
           ))}
@@ -105,10 +123,7 @@ export default function Header() {
             </div>
           </div>
 
-          <Link
-            href="/contact-us"
-            className={navLinkStyles}
-          >
+          <Link href="/contact-us" className={navLinkStyles}>
             Contact
           </Link>
         </nav>
@@ -117,14 +132,14 @@ export default function Header() {
         <div className="hidden shrink-0 lg:block">
           <Link
             href="/book-a-meeting"
-            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-md bg-amber px-4 text-[14px] font-semibold text-navy transition-all duration-200 hover:-translate-y-0.5 hover:bg-burnt-orange hover:text-white"
+            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-amber px-5 text-[14px] font-semibold text-navy transition-all duration-200 hover:-translate-y-0.5 hover:bg-burnt-orange hover:text-white"
           >
             Book a Meeting
           </Link>
         </div>
 
         {/* Mobile Navigation */}
-        <details className="group lg:hidden">
+        <details ref={mobileMenuRef} className="group lg:hidden">
           <summary
             aria-label="Toggle navigation menu"
             className="flex min-h-10 cursor-pointer list-none items-center justify-center rounded-md border border-slate/20 px-2.5 text-navy transition-colors hover:border-burnt-orange [&::-webkit-details-marker]:hidden"
@@ -148,6 +163,7 @@ export default function Header() {
             <nav aria-label="Mobile navigation" className="flex flex-col">
               <Link
                 href="/"
+                onClick={closeMobileMenus}
                 className="rounded-md px-3 py-3.5 text-[15px] font-medium text-navy transition-colors hover:bg-slate/5 hover:text-burnt-orange"
               >
                 Home
@@ -155,13 +171,14 @@ export default function Header() {
 
               <Link
                 href="/about-us"
+                onClick={closeMobileMenus}
                 className="rounded-md px-3 py-3.5 text-[15px] font-medium text-navy transition-colors hover:bg-slate/5 hover:text-burnt-orange"
               >
                 About Us
               </Link>
 
               {/* Mobile Services Dropdown */}
-              <details className="group/services">
+              <details ref={mobileServicesRef} className="group/services">
                 <summary className="flex cursor-pointer list-none items-center justify-between rounded-md px-3 py-3.5 text-[15px] font-medium text-navy transition-colors hover:bg-slate/5 hover:text-burnt-orange [&::-webkit-details-marker]:hidden">
                   Services
 
@@ -186,6 +203,7 @@ export default function Header() {
                     <Link
                       key={service.href}
                       href={service.href}
+                      onClick={closeMobileMenus}
                       className="block rounded-md px-3 py-2.5 text-[14px] text-slate transition-colors hover:text-burnt-orange"
                     >
                       {service.label}
@@ -196,6 +214,7 @@ export default function Header() {
 
               <Link
                 href="/contact-us"
+                onClick={closeMobileMenus}
                 className="rounded-md px-3 py-3.5 text-[15px] font-medium text-navy transition-colors hover:bg-slate/5 hover:text-burnt-orange"
               >
                 Contact
@@ -203,7 +222,8 @@ export default function Header() {
 
               <Link
                 href="/book-a-meeting"
-                className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-md bg-amber px-4 text-sm font-semibold text-navy transition-colors hover:bg-burnt-orange hover:text-white"
+                onClick={closeMobileMenus}
+                className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-full bg-amber px-5 text-sm font-semibold text-navy transition-colors hover:bg-burnt-orange hover:text-white"
               >
                 Book a Meeting
               </Link>
