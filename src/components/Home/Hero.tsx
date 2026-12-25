@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 
 const TRUST_STATS = [
@@ -466,7 +467,7 @@ export default function Hero() {
 
       {/* Hero content */}
       <div className="relative z-10 mx-auto w-full max-w-3xl">
-        <h1 className="mx-auto mt-8 max-w-3xl text-4xl font-bold leading-[1.12] tracking-tight text-white sm:mt-0 sm:text-5xl md:text-6xl">
+        <h1 className="mx-auto mt-8 max-w-3xl font-[family-name:var(--font-manrope)] text-4xl font-bold leading-[1.12] tracking-tight text-white sm:mt-0 sm:text-5xl md:text-6xl">
           <span className="hero-line hero-d1 block">
             One-Stop Solution for All
           </span>
@@ -475,7 +476,7 @@ export default function Hero() {
           </span>
         </h1>
 
-        <p className="hero-rise hero-d3 mx-auto mt-2 max-w-xl text-sm leading-7 text-white/80 sm:mt-4 sm:text-base sm:leading-7">
+        <p className="hero-rise hero-d3 mx-auto mt-2 max-w-xl font-[family-name:var(--font-inter)] text-sm leading-7 text-white/80 sm:mt-4 sm:text-base sm:leading-7">
           Let&apos;s develop your business website and make it more searchable
           for customers with digital marketing, and get more customers with ad
           campaigns.
@@ -503,10 +504,8 @@ export default function Hero() {
             </svg>
           </Link>
         </div>
-
         {/* 4 Minimal Trust Items */}
-        {/* 4 Minimal Trust Items */}
-        <div className="hero-rise hero-d5 mx-auto mt-8 grid max-w-md grid-cols-4 gap-2 sm:mt-6 sm:gap-4">
+        <div className="hero-rise hero-d5 mx-auto mt-14 grid max-w-md grid-cols-4 gap-2 sm:mt-12 sm:gap-4">
           {TRUST_STATS.map((item) => (
             <div
               key={item.label}
@@ -524,10 +523,10 @@ export default function Hero() {
               >
                 {item.icon}
               </svg>
-              <span className="mt-0.5 text-sm font-bold leading-tight text-white sm:text-base">
+              <span className="mt-0.5 font-[family-name:var(--font-manrope)] text-sm font-bold leading-tight tracking-[-0.02em] text-white sm:text-base">
                 {item.value}
               </span>
-              <span className="text-[11px] leading-tight text-white/70">
+              <span className="font-[family-name:var(--font-inter)] text-[11px] font-medium leading-tight tracking-[0.01em] text-white/75">
                 {item.label}
               </span>
             </div>

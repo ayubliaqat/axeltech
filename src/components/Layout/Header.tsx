@@ -34,7 +34,7 @@ const services = [
 ];
 
 const navLinkStyles =
-  "text-[15px] font-semibold text-navy transition-colors duration-200 hover:text-burnt-orange";
+  "inline-flex items-center rounded-md px-2.5 py-2 text-[15px] font-semibold text-[#1F2C3C] transition-colors duration-200 hover:bg-[#F4F6F8] hover:text-[#C26445]";
 
 export default function Header() {
   const pathname = usePathname();
@@ -55,8 +55,8 @@ export default function Header() {
   }, [pathname]);
 
   return (
-    <header className="relative z-50 w-full border-b border-slate/15 bg-white">
-      <div className="mx-auto flex min-h-[78px] max-w-[1440px] items-center justify-between gap-2 px-5 sm:px-8 lg:px-12 xl:px-16">
+    <header className="relative z-50 w-full border-b border-[#455A65]/15 bg-white">
+      <div className="mx-auto grid min-h-[78px] max-w-[1440px] grid-cols-[auto_1fr_auto] items-center gap-4 px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Brand */}
         <Link
           href="/"
@@ -64,20 +64,23 @@ export default function Header() {
           onClick={closeMobileMenus}
           className="group flex w-fit shrink-0 flex-col items-start"
         >
-          <span className="text-[27px] font-extrabold leading-none tracking-[-0.055em] text-navy transition-colors duration-200 group-hover:text-burnt-orange">
-            Axel<span className="text-burnt-orange">Tech</span>
-            <span className="text-amber">.</span>
+          <span
+            style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
+            className="text-[27px] font-extrabold leading-none tracking-[-0.055em] text-[#1F2C3C] transition-colors duration-200 group-hover:text-[#C26445]"
+          >
+            Axel<span className="text-[#C26445]">Tech</span>
+            <span className="text-[#F2B544]">.</span>
           </span>
 
-          <span className="mt-1.5 text-[8px] font-semibold tracking-[0.13em] text-slate">
+          <span className="mt-1.5 text-[8px] font-semibold tracking-[0.13em] text-[#455A65]">
             Grow with market experts
           </span>
         </Link>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Centered Navigation */}
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-8 lg:flex xl:gap-10"
+          className="hidden items-center justify-center gap-1.5 lg:flex"
         >
           {navigation.slice(0, 2).map((item) => (
             <Link key={item.href} href={item.href} className={navLinkStyles}>
@@ -87,35 +90,42 @@ export default function Header() {
 
           {/* Desktop Services Dropdown */}
           <div className="group relative">
-            <Link
-              href="/services"
-              aria-haspopup="true"
-              className={`inline-flex items-center gap-1.5 py-6 ${navLinkStyles}`}
-            >
-              Services
-
-              <svg
-                viewBox="0 0 20 20"
-                fill="none"
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
-                aria-hidden="true"
+            <div className="inline-flex items-center rounded-md transition-colors duration-200 hover:bg-[#F4F6F8]">
+              <Link
+                href="/services"
+                className="inline-flex items-center py-2 pl-2.5 pr-1 text-[15px] font-semibold text-[#1F2C3C] transition-colors duration-200 group-hover:text-[#C26445]"
               >
-                <path
-                  d="m5 7.5 5 5 5-5"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </Link>
+                Services
+              </Link>
+              <button
+                type="button"
+                aria-label="Toggle services menu"
+                aria-haspopup="true"
+                className="inline-flex items-center py-2 pr-2 pl-0.5 text-[#1F2C3C] transition-colors duration-200 group-hover:text-[#C26445] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C26445]"
+              >
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m5 7.5 5 5 5-5"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
 
-            <div className="invisible absolute left-1/2 top-full w-[270px] -translate-x-1/2 translate-y-2 rounded-lg border border-slate/15 bg-white p-2 opacity-0 shadow-[0_12px_35px_rgba(31,44,60,0.12)] transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+            <div className="invisible absolute left-1/2 top-full w-[270px] -translate-x-1/2 translate-y-2 rounded-tl-xl rounded-br-xl rounded-tr-md rounded-bl-md border border-[#455A65]/15 bg-white p-2 opacity-0 shadow-[0_12px_35px_rgba(31,44,60,0.12)] transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
               {services.map((service) => (
                 <Link
                   key={service.href}
                   href={service.href}
-                  className="block rounded-md px-3.5 py-2.5 text-[14px] font-medium text-slate transition-colors duration-150 hover:bg-slate/5 hover:text-burnt-orange"
+                  className="block rounded-md px-3.5 py-2.5 text-[14px] font-medium text-[#455A65] transition-colors duration-150 hover:bg-[#F4F6F8] hover:text-[#C26445]"
                 >
                   {service.label}
                 </Link>
@@ -129,20 +139,21 @@ export default function Header() {
         </nav>
 
         {/* Desktop Meeting Button */}
-        <div className="hidden shrink-0 lg:block">
+        <div className="hidden shrink-0 justify-self-end lg:block">
           <Link
             href="/book-a-meeting"
-            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-amber px-5 text-[14px] font-semibold text-navy transition-all duration-200 hover:-translate-y-0.5 hover:bg-burnt-orange hover:text-white"
+            style={{ fontFamily: "var(--font-manrope), Manrope, sans-serif" }}
+            className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#F2B544] px-5 text-[14px] font-semibold text-[#1F2C3C] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#C26445] hover:text-white"
           >
             Book a Meeting
           </Link>
         </div>
 
         {/* Mobile Navigation */}
-        <details ref={mobileMenuRef} className="group lg:hidden">
+        <details ref={mobileMenuRef} className="group col-start-3 justify-self-end lg:hidden">
           <summary
             aria-label="Toggle navigation menu"
-            className="flex min-h-10 cursor-pointer list-none items-center justify-center rounded-md border border-slate/20 px-2.5 text-navy transition-colors hover:border-burnt-orange [&::-webkit-details-marker]:hidden"
+            className="flex min-h-10 cursor-pointer list-none items-center justify-center rounded-md border border-[#455A65]/20 px-2.5 text-[#1F2C3C] transition-colors hover:border-[#C26445] [&::-webkit-details-marker]:hidden"
           >
             <svg
               viewBox="0 0 20 20"
@@ -159,12 +170,12 @@ export default function Header() {
             </svg>
           </summary>
 
-          <div className="absolute inset-x-0 top-full max-h-[calc(100svh-78px)] overflow-y-auto border-b border-slate/15 bg-white px-5 pb-5 pt-2 shadow-[0_16px_30px_rgba(31,44,60,0.12)] sm:px-8">
+          <div className="absolute inset-x-0 top-full max-h-[calc(100svh-78px)] overflow-y-auto border-b border-[#455A65]/15 bg-white px-5 pb-5 pt-2 shadow-[0_16px_30px_rgba(31,44,60,0.12)] sm:px-8">
             <nav aria-label="Mobile navigation" className="flex flex-col">
               <Link
                 href="/"
                 onClick={closeMobileMenus}
-                className="rounded-md px-3 py-3.5 text-[15px] font-medium text-navy transition-colors hover:bg-slate/5 hover:text-burnt-orange"
+                className="rounded-md px-3 py-3.5 text-[15px] font-medium text-[#1F2C3C] transition-colors hover:bg-[#F4F6F8] hover:text-[#C26445]"
               >
                 Home
               </Link>
@@ -172,14 +183,14 @@ export default function Header() {
               <Link
                 href="/about-us"
                 onClick={closeMobileMenus}
-                className="rounded-md px-3 py-3.5 text-[15px] font-medium text-navy transition-colors hover:bg-slate/5 hover:text-burnt-orange"
+                className="rounded-md px-3 py-3.5 text-[15px] font-medium text-[#1F2C3C] transition-colors hover:bg-[#F4F6F8] hover:text-[#C26445]"
               >
                 About Us
               </Link>
 
               {/* Mobile Services Dropdown */}
               <details ref={mobileServicesRef} className="group/services">
-                <summary className="flex cursor-pointer list-none items-center justify-between rounded-md px-3 py-3.5 text-[15px] font-medium text-navy transition-colors hover:bg-slate/5 hover:text-burnt-orange [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between rounded-md px-3 py-3.5 text-[15px] font-medium text-[#1F2C3C] transition-colors hover:bg-[#F4F6F8] hover:text-[#C26445] [&::-webkit-details-marker]:hidden">
                   Services
 
                   <svg
@@ -198,13 +209,13 @@ export default function Header() {
                   </svg>
                 </summary>
 
-                <div className="ml-3 border-l border-slate/15 py-1 pl-3">
+                <div className="ml-3 border-l border-[#455A65]/15 py-1 pl-3">
                   {services.map((service) => (
                     <Link
                       key={service.href}
                       href={service.href}
                       onClick={closeMobileMenus}
-                      className="block rounded-md px-3 py-2.5 text-[14px] text-slate transition-colors hover:text-burnt-orange"
+                      className="block rounded-md px-3 py-2.5 text-[14px] text-[#455A65] transition-colors hover:text-[#C26445]"
                     >
                       {service.label}
                     </Link>
@@ -215,7 +226,7 @@ export default function Header() {
               <Link
                 href="/contact-us"
                 onClick={closeMobileMenus}
-                className="rounded-md px-3 py-3.5 text-[15px] font-medium text-navy transition-colors hover:bg-slate/5 hover:text-burnt-orange"
+                className="rounded-md px-3 py-3.5 text-[15px] font-medium text-[#1F2C3C] transition-colors hover:bg-[#F4F6F8] hover:text-[#C26445]"
               >
                 Contact
               </Link>
@@ -223,7 +234,7 @@ export default function Header() {
               <Link
                 href="/book-a-meeting"
                 onClick={closeMobileMenus}
-                className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-full bg-amber px-5 text-sm font-semibold text-navy transition-colors hover:bg-burnt-orange hover:text-white"
+                className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#F2B544] px-5 text-sm font-semibold text-[#1F2C3C] transition-colors hover:bg-[#C26445] hover:text-white"
               >
                 Book a Meeting
               </Link>

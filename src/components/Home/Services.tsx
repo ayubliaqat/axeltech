@@ -2,15 +2,16 @@
 
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 
-const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+const SANS = "var(--font-inter), Inter, sans-serif";
+const HEADING_FONT = "var(--font-manrope), Manrope, sans-serif";
 
 function IconRing({ children }: { children: ReactNode }) {
   return (
-    <div className="relative flex aspect-square size-12 rounded-full border border-slate/20 bg-white before:absolute before:-inset-2 before:rounded-full before:border before:border-burnt-orange/20">
+    <div className="relative flex aspect-square size-12 rounded-full border border-[#455A65]/20 bg-[#FFFFFF] before:absolute before:-inset-2 before:rounded-full before:border before:border-[#C26445]/20">
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"
-        className="m-auto size-5 text-burnt-orange"
+        className="m-auto size-5 text-[#C26445]"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.6"
@@ -26,12 +27,23 @@ function IconRing({ children }: { children: ReactNode }) {
 function Copy({ title, text, chips }: { title: string; text: string; chips?: string[] }) {
   return (
     <div className="space-y-2">
-      <h3 className="text-lg font-semibold text-navy">{title}</h3>
-      <p className="max-w-xs text-sm leading-6 text-slate">{text}</p>
+      <h3
+        style={{ fontFamily: HEADING_FONT }}
+        className="text-lg font-semibold tracking-[-0.02em] text-[#1F2C3C]"
+      >
+        {title}
+      </h3>
+      <p style={{ fontFamily: SANS }} className="max-w-xs text-sm leading-6 text-[#455A65]">
+        {text}
+      </p>
       {chips && (
         <ul className="flex flex-wrap gap-1.5 pt-1.5">
           {chips.map((c) => (
-            <li key={c} className="rounded-full border border-burnt-orange/20 bg-[#f4e8e6]/70 px-2.5 py-1 text-[11px] font-medium text-navy">
+            <li
+              key={c}
+              style={{ fontFamily: SANS }}
+              className="rounded-full border border-[#C26445]/20 bg-[#f4e8e6]/70 px-2.5 py-1 text-[11px] font-medium text-[#1F2C3C]"
+            >
               {c}
             </li>
           ))}
@@ -117,7 +129,8 @@ export default function ServicesSection() {
       ref={ref}
       id="services"
       aria-labelledby="services-heading"
-      className={`relative w-full overflow-hidden border-t border-slate/15 bg-gradient-to-b from-white via-[#fbf6f3] to-white py-12 text-navy sm:py-16 ${
+      style={{ fontFamily: SANS }}
+      className={`relative w-full overflow-hidden bg-[#FFFFFF] py-12 text-[#1F2C3C] sm:py-16 ${
         inView ? "sv-in" : ""
       }`}
     >
@@ -168,10 +181,14 @@ export default function ServicesSection() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="mx-auto">
           <div className="sv-reveal mx-auto mb-10 max-w-2xl text-center" style={{ ["--d" as string]: "0s" }}>
-            <h2 id="services-heading" className="text-navy">
+            <h2
+              id="services-heading"
+              style={{ fontFamily: HEADING_FONT }}
+              className="text-3xl font-bold tracking-[-0.03em] text-[#1F2C3C] sm:text-4xl"
+            >
               We are one-stop solution for all your digital needs
             </h2>
-            <p className="mt-3 text-sm leading-6 text-slate">
+            <p className="mt-3 text-sm leading-6 text-[#455A65]">
               Strategy, design and growth under one roof, built to bring you
               customers and keep them coming.
             </p>
@@ -201,7 +218,7 @@ export default function ServicesSection() {
                   <rect x="3" y="4" width="18" height="13" rx="2" />
                   <path d="M8 21h8M12 17v4" />
                 </IconRing>
-                <Copy title="Website Design" text="Fast, modern websites that turn visitors into customers." chips={["Mobile-first","Fast loading","Built to convert"]} />
+                <Copy title="Website Design" text="Fast, modern websites that turn visitors into customers." chips={["Mobile-first", "Fast loading", "Built to convert"]} />
               </div>
             </Card>
 
@@ -218,7 +235,7 @@ export default function ServicesSection() {
                 <polyline className="sv-line" points="10,112 52,98 88,104 128,72 164,78 206,34" fill="none" stroke="#C26445" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                 <g className="sv-el sv-pulse">
                   <circle cx="206" cy="34" r="12" fill="#1F2F40" />
-                  <text x="206" y="38" fontSize="11" fontWeight="800" fill="#FFE7A8" textAnchor="middle" fontFamily="inherit">#1</text>
+                  <text x="206" y="38" fontSize="11" fontWeight="800" fill="#FFE7A8" textAnchor="middle" fontFamily={HEADING_FONT}>#1</text>
                 </g>
                 <circle cx="206" cy="34" r="18" fill="none" stroke="#F2B544" strokeOpacity=".6" strokeWidth="1.5" strokeDasharray="3 5" className="sv-el sv-spin" />
               </svg>
@@ -227,7 +244,7 @@ export default function ServicesSection() {
                   <circle cx="11" cy="11" r="7" />
                   <path d="m20 20-3.5-3.5" />
                 </IconRing>
-                <Copy title="SEO" text="Rank higher on Google and get found by people ready to buy." chips={["Keyword research","On-page SEO","Local SEO"]} />
+                <Copy title="SEO" text="Rank higher on Google and get found by people ready to buy." chips={["Keyword research", "On-page SEO", "Local SEO"]} />
               </div>
             </Card>
 
@@ -237,9 +254,9 @@ export default function ServicesSection() {
                 <path d="M30 10 H210 L184 46 H56 Z" fill="#1F2F40" />
                 <path d="M60 52 H180 L162 86 H78 Z" fill="#C26445" />
                 <path d="M84 92 H156 L146 122 H94 Z" fill="#F2B544" />
-                <text x="120" y="33" fontSize="10" fontWeight="700" fill="#fff" textAnchor="middle" fontFamily="inherit">Clicks</text>
-                <text x="120" y="74" fontSize="10" fontWeight="700" fill="#fff" textAnchor="middle" fontFamily="inherit">Leads</text>
-                <text x="120" y="111" fontSize="10" fontWeight="700" fill="#1F2F40" textAnchor="middle" fontFamily="inherit">Sales</text>
+                <text x="120" y="33" fontSize="10" fontWeight="700" fill="#fff" textAnchor="middle" fontFamily={HEADING_FONT}>Clicks</text>
+                <text x="120" y="74" fontSize="10" fontWeight="700" fill="#fff" textAnchor="middle" fontFamily={HEADING_FONT}>Leads</text>
+                <text x="120" y="111" fontSize="10" fontWeight="700" fill="#1F2F40" textAnchor="middle" fontFamily={HEADING_FONT}>Sales</text>
                 {[70, 120, 170].map((x, i) => (
                   <circle key={x} className="sv-drop" cx={x} cy="4" r="3" fill="#F2B544" style={{ animationDelay: `${i * 0.8}s` }} />
                 ))}
@@ -248,7 +265,7 @@ export default function ServicesSection() {
                 <IconRing>
                   <path d="M3 5h18l-7 8v6l-4-2v-4z" />
                 </IconRing>
-                <Copy title="Ad Funnels" text="Paid ads that reach the right people and convert." chips={["Google Ads","Meta Ads","Retargeting"]} />
+                <Copy title="Ad Funnels" text="Paid ads that reach the right people and convert." chips={["Google Ads", "Meta Ads", "Retargeting"]} />
               </div>
             </Card>
 
@@ -260,32 +277,39 @@ export default function ServicesSection() {
                     <circle cx="9" cy="8" r="3.5" />
                     <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.3c2.2.7 3.5 2.6 3.5 5.7" />
                   </IconRing>
-                  <Copy title="Lead Generation" text="A steady flow of enquiries, ready to become clients." chips={["Landing pages","Forms & chat","Follow-up"]} />
+                  <Copy title="Lead Generation" text="A steady flow of enquiries, ready to become clients." chips={["Landing pages", "Forms & chat", "Follow-up"]} />
                 </div>
-                <div className="relative -mb-6 -mr-6 rounded-tl-2xl border-l border-t border-slate/15 bg-[#f6f3ed] p-4 pt-8 sm:ml-2">
+                <div className="relative -mb-6 -mr-6 rounded-tl-2xl border-l border-t border-[#455A65]/15 bg-[#f6f3ed] p-4 pt-8 sm:ml-2">
                   <div className="absolute left-3 top-2.5 flex gap-1">
-                    <span className="size-2 rounded-full bg-burnt-orange/70" />
+                    <span className="size-2 rounded-full bg-[#C26445]/70" />
                     <span className="size-2 rounded-full bg-[#F2B544]" />
-                    <span className="size-2 rounded-full bg-slate/40" />
+                    <span className="size-2 rounded-full bg-[#455A65]/40" />
                   </div>
                   <ul className="space-y-2.5">
                     {leads.map((l, i) => (
                       <li
                         key={l.n}
-                        className="sv-row flex items-center gap-2.5 rounded-xl bg-white p-2.5 shadow-sm"
+                        className="sv-row flex items-center gap-2.5 rounded-xl bg-[#FFFFFF] p-2.5 shadow-sm"
                         style={{ ["--d" as string]: `${0.8 + i * 0.25}s` }}
                       >
                         <span
-                          className="flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-                          style={{ background: l.c, color: l.c === "#F2B544" ? "#1F2F40" : "#fff" }}
+                          style={{ fontFamily: HEADING_FONT, background: l.c, color: l.c === "#F2B544" ? "#1F2C3C" : "#FFFFFF" }}
+                          className="flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-bold"
                         >
                           {l.n[0]}
                         </span>
                         <span className="min-w-0 leading-tight">
-                          <span className="block truncate text-xs font-semibold text-navy">{l.n}</span>
-                          <span className="block truncate text-[11px] text-slate">{l.t}</span>
+                          <span style={{ fontFamily: HEADING_FONT }} className="block truncate text-xs font-semibold text-[#1F2C3C]">
+                            {l.n}
+                          </span>
+                          <span style={{ fontFamily: SANS }} className="block truncate text-[11px] text-[#455A65]">
+                            {l.t}
+                          </span>
                         </span>
-                        <span className="ml-auto rounded-full bg-burnt-orange/10 px-2 py-0.5 text-[10px] font-semibold text-burnt-orange">
+                        <span
+                          style={{ fontFamily: SANS }}
+                          className="ml-auto rounded-full bg-[#C26445]/10 px-2 py-0.5 text-[10px] font-semibold text-[#C26445]"
+                        >
                           New
                         </span>
                       </li>
@@ -303,9 +327,9 @@ export default function ServicesSection() {
                     <path d="M4 5h16v11H9l-5 4z" />
                     <path d="M8 9.5h8M8 12.5h5" />
                   </IconRing>
-                  <Copy title="Social & Content" text="Content that builds trust and keeps you top of mind." chips={["Content plans","Short video","Community"]} />
+                  <Copy title="Social & Content" text="Content that builds trust and keeps you top of mind." chips={["Content plans", "Short video", "Community"]} />
                 </div>
-                <div className="relative mt-2 before:absolute before:inset-y-0 before:left-1/2 before:w-px before:bg-slate/20 sm:-my-6 sm:-mr-6">
+                <div className="relative mt-2 before:absolute before:inset-y-0 before:left-1/2 before:w-px before:bg-[#455A65]/20 sm:-my-6 sm:-mr-6">
                   <div className="relative flex h-full flex-col justify-center space-y-6 py-6">
                     {content.map((c, i) => (
                       <div
@@ -316,16 +340,22 @@ export default function ServicesSection() {
                         style={{ ["--d" as string]: `${0.9 + i * 0.25}s` }}
                       >
                         {c.side === "l" && (
-                          <span className="rounded-lg border border-slate/15 bg-white px-2.5 py-1 text-xs font-medium text-navy shadow-sm">
+                          <span
+                            style={{ fontFamily: SANS }}
+                            className="rounded-lg border border-[#455A65]/15 bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#1F2C3C] shadow-sm"
+                          >
                             {c.t}
                           </span>
                         )}
                         <span
-                          className="size-7 shrink-0 rounded-full ring-4 ring-white"
+                          className="size-7 shrink-0 rounded-full ring-4 ring-[#FFFFFF]"
                           style={{ background: c.c }}
                         />
                         {c.side === "r" && (
-                          <span className="rounded-lg border border-slate/15 bg-white px-2.5 py-1 text-xs font-medium text-navy shadow-sm">
+                          <span
+                            style={{ fontFamily: SANS }}
+                            className="rounded-lg border border-[#455A65]/15 bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#1F2C3C] shadow-sm"
+                          >
                             {c.t}
                           </span>
                         )}
@@ -343,12 +373,17 @@ export default function ServicesSection() {
           >
             <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 size-48 rounded-full bg-[#F2B544]/20 blur-2xl" />
             <div className="relative">
-              <p className="text-lg font-semibold text-white">Not sure where to start?</p>
-              <p className="mt-1 text-sm text-white/70">Book a free call and we&apos;ll map the right mix for your business.</p>
+              <p style={{ fontFamily: HEADING_FONT }} className="text-lg font-semibold text-white">
+                Not sure where to start?
+              </p>
+              <p style={{ fontFamily: SANS }} className="mt-1 text-sm text-white/70">
+                Book a free call and we&apos;ll map the right mix for your business.
+              </p>
             </div>
             <a
               href="#contact"
-              className="relative inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-burnt-orange px-7 py-3 text-sm font-medium text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B544]"
+              style={{ fontFamily: HEADING_FONT }}
+              className="relative inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#C26445] px-7 py-3 text-sm font-semibold text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B544]"
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="4" width="18" height="18" rx="3" />

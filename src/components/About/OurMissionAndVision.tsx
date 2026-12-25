@@ -7,6 +7,7 @@ const shapes = [
     from: "#C26445",
     to: "#1F2C3C",
     accent: "#F2B544",
+    blob: "M 136 96 C 238 14, 412 6, 548 56 C 674 102, 756 184, 744 306 C 734 402, 692 468, 622 528 C 522 612, 344 624, 212 586 C 98 552, 22 466, 36 346 C 48 242, 66 152, 136 96 Z",
     flip: false,
   },
   {
@@ -17,34 +18,45 @@ const shapes = [
     from: "#455A65",
     to: "#1F2C3C",
     accent: "#C26445",
+    blob: "M 112 132 C 194 34, 356 8, 504 38 C 632 64, 748 134, 754 256 C 760 368, 704 452, 616 530 C 526 608, 396 626, 260 598 C 138 574, 38 504, 32 384 C 28 286, 56 198, 112 132 Z",
     flip: true,
   },
 ];
-
-const BLOB =
-  "M130 95C215 15 360 25 450 70C520 105 560 85 620 120C705 170 745 280 715 390C685 500 590 585 440 600C300 614 205 585 120 520C45 462 20 350 40 250C55 175 85 130 130 95Z";
 
 export default function WhoWeAreSection() {
   return (
     <section
       id="who-we-are"
       aria-label="Our vision and mission"
-      className="w-full overflow-hidden bg-white py-16 sm:py-20"
+      className="w-full overflow-hidden bg-[#FFFFFF] py-12 font-[family-name:var(--font-inter)] sm:py-16"
     >
+      <style>{`
+        @keyframes who-blob-drift {
+          0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+          50% { transform: translate3d(0, -6px, 0) scale(1.015); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .who-blob-motion { animation: none !important; }
+        }
+      `}</style>
+
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-10 lg:px-12 xl:px-16">
-        {shapes.map((s) => {
+        {shapes.map((s, idx) => {
           const flip = s.flip ? "translate(785 0) scale(-1 1)" : undefined;
 
           return (
             <article
               key={s.id}
-              className="relative mx-auto flex min-h-[460px] w-full max-w-[640px] items-center justify-center px-10 py-16 text-center text-white sm:min-h-[500px] sm:px-20"
+              className="relative mx-auto flex min-h-[460px] w-full max-w-[640px] items-center justify-center px-10 py-16 text-center text-[#FFFFFF] sm:min-h-[500px] sm:px-20"
             >
               <svg
                 viewBox="30 15 725 595"
                 preserveAspectRatio="none"
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 h-full w-full overflow-visible drop-shadow-[0_18px_36px_rgba(31,44,60,0.16)]"
+                className="who-blob-motion pointer-events-none absolute inset-0 h-full w-full overflow-visible drop-shadow-[0_18px_36px_rgba(31,44,60,0.16)]"
+                style={{
+                  animation: `who-blob-drift 7.5s ease-in-out ${idx * 1.4}s infinite`,
+                }}
               >
                 <defs>
                   <linearGradient
@@ -60,7 +72,7 @@ export default function WhoWeAreSection() {
                 </defs>
 
                 <g transform={flip}>
-                  <path d={BLOB} fill={`url(#who-${s.id})`} />
+                  <path d={s.blob} fill={`url(#who-${s.id})`} />
                 </g>
               </svg>
 
@@ -70,10 +82,10 @@ export default function WhoWeAreSection() {
                   className="mx-auto mb-4 block h-1 w-12 rounded-full"
                   style={{ backgroundColor: s.accent }}
                 />
-                <blockquote className="text-sm font-normal leading-7 text-white/95 sm:text-base sm:leading-8">
+                <blockquote className="font-[family-name:var(--font-inter)] text-sm font-normal leading-7 text-white/95 sm:text-base sm:leading-8">
                   &ldquo;{s.quote}&rdquo;
                 </blockquote>
-                <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#F2B544]">
+                <p className="mt-4 font-[family-name:var(--font-manrope)] text-xs font-semibold uppercase tracking-[0.18em] text-[#F2B544]">
                   {s.label}
                 </p>
               </div>

@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useState, useSyncExternalStore } from "react";
 
+const SANS = "var(--font-inter), Inter, sans-serif";
+const HEADING_FONT = "var(--font-manrope), Manrope, sans-serif";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 function subscribeReducedMotion(onChange: () => void) {
@@ -178,7 +180,7 @@ export default function ContactSection({
   const label = "block text-xs font-semibold text-[#1F2C3C]";
 
   return (
-    <section className={`bg-white px-6 py-16 sm:py-20 ${className}`}>
+    <section style={{ fontFamily: SANS }} className={`bg-white px-6 py-16 sm:py-20 ${className}`}>
       <style>{`
         @keyframes cs-bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
         @keyframes cs-blink { 0%,94%,100% { transform: scaleY(1) } 97% { transform: scaleY(.1) } }
@@ -189,8 +191,8 @@ export default function ContactSection({
 
       <div className="mx-auto max-w-5xl">
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#C26445]">{eyebrow}</p>
-          <h2 className="mt-2 text-[#1F2C3C]">{title}</h2>
+          <p style={{ fontFamily: HEADING_FONT }} className="text-xs font-bold uppercase tracking-widest text-[#C26445]">{eyebrow}</p>
+          <h2 style={{ fontFamily: HEADING_FONT }} className="mt-2 text-[#1F2C3C]">{title}</h2>
           <p className="mx-auto mt-3 max-w-xl text-base text-[#455A65]">{subtitle}</p>
         </div>
 
@@ -223,7 +225,8 @@ export default function ContactSection({
                 {phone && (
                   <a
                     href={`tel:${phone.replace(/[^+\d]/g, "")}`}
-                    className="group inline-flex items-center gap-2 rounded-full bg-[#1F2C3C] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#1F2C3C]/25 transition hover:bg-[#2B424F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B544]"
+                    style={{ fontFamily: HEADING_FONT }}
+                    className="group inline-flex items-center gap-2 rounded-full bg-[#1F2C3C] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#1F2C3C]/25 transition hover:-translate-y-0.5 hover:bg-[#2B424F] hover:shadow-lg hover:shadow-[#1F2C3C]/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B544]"
                   >
                     <Icon
                       className="h-4 w-4 transition-transform group-hover:-rotate-12"
@@ -235,7 +238,8 @@ export default function ContactSection({
                 {email && (
                   <a
                     href={`mailto:${email}`}
-                    className="inline-flex items-center gap-2 rounded-full border-2 border-[#1F2C3C] px-5 py-2 text-sm font-semibold text-[#1F2C3C] transition hover:bg-[#1F2C3C] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B544]"
+                    style={{ fontFamily: HEADING_FONT }}
+                    className="inline-flex items-center gap-2 rounded-full border-2 border-[#1F2C3C] px-5 py-2 text-sm font-semibold text-[#1F2C3C] transition hover:-translate-y-0.5 hover:bg-[#1F2C3C] hover:text-white hover:shadow-md hover:shadow-[#1F2C3C]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B544]"
                   >
                     <Icon d="M4 6h16v12H4zM4 7l8 6 8-6" />
                     Email us
@@ -246,7 +250,7 @@ export default function ContactSection({
           </div>
 
           {/* Right: form */}
-          <div className="rounded-2xl bg-white p-6 shadow-xl shadow-[#1F2C3C]/10 ring-1 ring-[#455A65]/15 sm:p-8">
+          <div className="rounded-2xl bg-white p-6 shadow-[0_24px_64px_-16px_rgba(31,44,60,0.22),0_4px_16px_-4px_rgba(31,44,60,0.08)] ring-1 ring-[#455A65]/20 transition duration-300 hover:-translate-y-1 hover:shadow-[0_32px_76px_-14px_rgba(31,44,60,0.28),0_8px_24px_-6px_rgba(194,100,69,0.14)] sm:p-8">
             {status === "success" ? (
               <div className="flex min-h-[360px] flex-col items-center justify-center text-center motion-safe:animate-[cs-pop_0.4s_ease-out]" role="status">
                 <span className="grid h-14 w-14 place-items-center rounded-full bg-[#C26445]">
@@ -254,13 +258,14 @@ export default function ContactSection({
                     <path d="M5 12.5l4.5 4.5L19 7.5" />
                   </svg>
                 </span>
-                <h3 className="mt-5 text-[#1F2C3C]">Message sent</h3>
+                <h3 style={{ fontFamily: HEADING_FONT }} className="mt-5 text-[#1F2C3C]">Message sent</h3>
                 <p className="mt-2 max-w-xs text-sm text-[#455A65]">
                   Thank you! We&apos;ll get back to you within one business day.
                 </p>
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
+                  style={{ fontFamily: HEADING_FONT }}
                   className="mt-6 text-sm font-semibold text-[#C26445] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-[#F2B544]"
                 >
                   Send another message
@@ -270,13 +275,13 @@ export default function ContactSection({
               <form onSubmit={onSubmit} className="space-y-4" noValidate={false}>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor={`${uid}-name`} className={label}>
+                    <label htmlFor={`${uid}-name`} style={{ fontFamily: HEADING_FONT }} className={label}>
                       Full name
                     </label>
                     <input id={`${uid}-name`} name="name" type="text" required autoComplete="name" placeholder="Your name" className={field} />
                   </div>
                   <div>
-                    <label htmlFor={`${uid}-email`} className={label}>
+                    <label htmlFor={`${uid}-email`} style={{ fontFamily: HEADING_FONT }} className={label}>
                       Email
                     </label>
                     <input id={`${uid}-email`} name="email" type="email" required autoComplete="email" placeholder="you@company.com" className={field} />
@@ -284,14 +289,14 @@ export default function ContactSection({
                 </div>
 
                 <div>
-                  <label htmlFor={`${uid}-phone`} className={label}>
+                  <label htmlFor={`${uid}-phone`} style={{ fontFamily: HEADING_FONT }} className={label}>
                     Phone <span className="font-normal text-[#455A65]/70">(optional)</span>
                   </label>
                   <input id={`${uid}-phone`} name="phone" type="tel" autoComplete="tel" placeholder="So we can call you back" className={field} />
                 </div>
 
                 <fieldset>
-                  <legend className={label}>What do you need?</legend>
+                  <legend style={{ fontFamily: HEADING_FONT }} className={label}>What do you need?</legend>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {services.map((s) => {
                       const on = picked.includes(s);
@@ -301,10 +306,11 @@ export default function ContactSection({
                           type="button"
                           aria-pressed={on}
                           onClick={() => toggle(s)}
-                          className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B544] ${
+                          style={{ fontFamily: HEADING_FONT }}
+                          className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B544] ${
                             on
-                              ? "bg-[#455A65] text-white"
-                              : "bg-[#EEF1F4] text-[#455A65] hover:bg-[#E2E9EE]"
+                              ? "bg-[#455A65] text-white shadow-sm"
+                              : "bg-[#EEF1F4] text-[#455A65] hover:bg-[#E2E9EE] hover:shadow-sm"
                           }`}
                         >
                           {s}
@@ -315,7 +321,7 @@ export default function ContactSection({
                 </fieldset>
 
                 <div>
-                  <label htmlFor={`${uid}-message`} className={label}>
+                  <label htmlFor={`${uid}-message`} style={{ fontFamily: HEADING_FONT }} className={label}>
                     Tell us about your project
                   </label>
                   <textarea
@@ -339,7 +345,8 @@ export default function ContactSection({
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C26445] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[#C26445]/30 transition hover:bg-[#AD563A] disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B544]"
+                  style={{ fontFamily: HEADING_FONT }}
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C26445] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[#C26445]/30 transition hover:-translate-y-0.5 hover:bg-[#AD563A] hover:shadow-lg hover:shadow-[#C26445]/40 disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B544]"
                 >
                   {status === "sending" ? (
                     <>

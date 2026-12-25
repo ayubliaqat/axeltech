@@ -1,76 +1,62 @@
 import Link from "next/link";
+import { useId } from "react";
 
-type HeroSectionProps = {
-  eyebrow?: string;
-  /** Normal part of the headline (optional) */
-  title?: string;
-  /** Highlighted part, shown in amber on its own line */
-  highlight?: string;
+type Props = {
+  title: string;
   description?: string;
-  primaryLabel?: string;
-  primaryHref?: string;
-  secondaryLabel?: string;
-  secondaryHref?: string;
-  headingAs?: "h1" | "h2";
-  className?: string;
+  /** Shown by default; pass buttonLabel="" to hide it */
+  buttonLabel?: string;
+  href?: string;
+  /** "h1" at the top of a page, "h2" lower down */
+  as?: "h1" | "h2";
 };
 
-export default function HeroSection({
-  eyebrow,
-  title,
-  highlight = "About Us",
-  description = "We turn ambitious ideas into digital experiences that help your business grow, connect and stand out.",
-  primaryLabel = "Contact us",
-  primaryHref = "/contact-us",
-  secondaryLabel = "Book a meeting",
-  secondaryHref = "/book-a-meeting",
-  headingAs: Heading = "h1",
-  className = "",
-}: HeroSectionProps) {
+export default function PageBanner({ title, description, buttonLabel = "Book a meeting", href = "/contact-us", as: Heading = "h1" }: Props) {
+  const headingId = useId();
+
   return (
-    <section className={`bg-[#455A65] px-6 py-20 sm:py-24 lg:py-28 ${className}`}>
-      <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-        {eyebrow && (
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-white ring-1 ring-white/25">
-            <span className="h-2 w-2 rounded-full bg-[#F2B544]" />
-            {eyebrow}
-          </span>
-        )}
+<section
+  aria-labelledby={headingId}
+  className="relative isolate flex min-h-[460px] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#1F2C3C] via-[#2B424F] to-[#455A65] px-6 py-20 text-center text-[#FFFFFF] sm:min-h-[480px] sm:px-8 sm:py-24"
+>
+      <style>{`
+        @keyframes cb-float { 50% { transform: translateY(-8px); } }
+        .cb-float { animation: cb-float 6s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .cb-float { animation: none; } }
+      `}</style>
 
-        {/* font size comes from your global h1/h2 styles */}
-        <Heading className="text-white">
+      {/* wave artwork on the left; narrower on small screens so it stays clear of the text */}
+      <svg aria-hidden="true" viewBox="0 0 320 400" preserveAspectRatio="none" className="pointer-events-none absolute inset-y-0 left-0 -z-10 h-full w-28 sm:w-56 lg:w-[360px]">
+        <defs>
+          <linearGradient id="cb-back" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#C26445" />
+            <stop offset="100%" stopColor="#9E4D3D" />
+          </linearGradient>
+          <linearGradient id="cb-front" x1="0" y1="0" x2="0.6" y2="1">
+            <stop offset="0%" stopColor="#F2B544" />
+            <stop offset="55%" stopColor="#D98243" />
+            <stop offset="100%" stopColor="#C26445" />
+          </linearGradient>
+        </defs>
+        <path d="M0 0H200C190 50 130 60 118 120C106 185 215 190 225 265C230 310 170 330 150 400H0Z" fill="url(#cb-back)" opacity=".85" />
+        <path d="M0 0H130C165 55 95 100 65 150C20 225 70 270 105 320C135 362 200 385 320 400H0Z" fill="url(#cb-front)" />
+      </svg>
+
+      <div aria-hidden="true" className="pointer-events-none absolute left-24 top-[18%] -z-10 sm:left-48 lg:left-72">
+        <span className="cb-float block h-5 w-5 rounded-full bg-[#F2B544] sm:h-7 sm:w-7" />
+        <span className="cb-float ml-9 mt-1 block h-3 w-3 rounded-full bg-[#D98243]" style={{ animationDelay: "-2s" }} />
+        <span className="cb-float ml-4 mt-6 block h-4 w-4 rounded-full bg-[#C26445]" style={{ animationDelay: "-4s" }} />
+      </div>
+
+      <div className="relative mx-auto max-w-3xl">
+        <Heading id={headingId} className="text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
           {title}
-          {highlight && (
-            <span className={`block text-[#F2B544] ${title ? "mt-1" : ""}`}>{highlight}</span>
-          )}
         </Heading>
-
-        {description && (
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#E1E8EC] sm:text-lg">{description}</p>
-        )}
-
-        {(primaryLabel || secondaryLabel) && (
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            {primaryLabel && primaryHref && (
-              <Link
-                href={primaryHref}
-                className="group inline-flex items-center gap-2 rounded-full bg-[#C26445] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-black/20 transition hover:bg-[#AD563A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B544]"
-              >
-                {primaryLabel}
-                <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </Link>
-            )}
-            {secondaryLabel && secondaryHref && (
-              <Link
-                href={secondaryHref}
-                className="inline-flex items-center rounded-full border-2 border-white/80 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[#1F2C3C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B544]"
-              >
-                {secondaryLabel}
-              </Link>
-            )}
-          </div>
+        {description && <p className="mx-auto mt-4 max-w-3XL text-sm leading-7 text-white/85 sm:text-base">{description}</p>}
+        {buttonLabel && href && (
+          <Link href={href} className="mt-8 inline-flex items-center justify-center rounded-full bg-[#F2B544] px-9 py-3.5 text-sm font-semibold text-[#1F2C3C] transition hover:-translate-y-0.5 hover:bg-white">
+            {buttonLabel}
+          </Link>
         )}
       </div>
     </section>

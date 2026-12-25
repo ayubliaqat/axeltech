@@ -1,7 +1,8 @@
 ﻿import ContactForm from "@/components/Contact/ContactForm";
-import CtaSection from "@/components/Home/CtaSection";
+import CtaSection from "@/components/Landing_Page_Common/CtaSection";
 import FaqSection, { type FaqItem } from "@/components/Home/FaqSection";
 import WaveHeroSection from "@/components/Landing_Page_Common/Landing_Hero";
+import FinalCTA from "@/components/Landing_Page_Common/CtaSection";
 
 const contactFaqs: FaqItem[] = [
   {
@@ -49,9 +50,30 @@ const contactFaqs: FaqItem[] = [
 export default function Home() {
   return (
     <main>
-      <WaveHeroSection highlight="Contact US" />
+      <WaveHeroSection
+        title="Contact us"
+        description="Tell us about your project and where you want your business to go. Whether you need a new website, better search rankings or more customers from ads, we'll listen to your goals and come back with a tailored proposal within one business day."
+        buttonLabel="Book a meeting"
+        href="#contact"
+      />
       <ContactForm />
-      <CtaSection />
+      <FinalCTA
+        id="contact-cta"
+        title="Prefer a direct call or office visit?"
+        description="Email us at mayub7540@gmail.com or book a meeting to walk through your goals with our team."
+        actions={[
+          {
+            label: "Book a meeting",
+            href: "/book-a-meeting",
+            variant: "primary",
+          },
+          {
+            label: "Call now",
+            href: "tel:+923045270495",
+            variant: "secondary",
+          },
+        ]}
+      />
       <FaqSection
         items={contactFaqs}
         title="Contact & meeting FAQs"

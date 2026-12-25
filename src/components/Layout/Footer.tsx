@@ -1,8 +1,11 @@
 import Link from "next/link";
 
+const SANS = "var(--font-inter), Inter, sans-serif";
+const HEADING_FONT = "var(--font-manrope), Manrope, sans-serif";
+
 const services = [
   { label: "Web Development", href: "/services/web-development" },
-  { label: "SEO", href: "/services/seo" },
+  { label: "SEO & Modern AEO", href: "/services/seo" },
   { label: "Ads Campaigns", href: "/services/ads-campaigns" },
   { label: "E-commerce Development", href: "/services/ecommerce-development" },
   { label: "Social Media Marketing", href: "/services/social-media-marketing" },
@@ -24,12 +27,12 @@ const companyLinks = [
   { label: "Privacy Policy", href: "/privacy-policy" },
 ];
 
-/* TODO: replace with your real details */
 const contact = {
-  address: "123 Business Street, Your City, Country",
-  phone: "+00 000 0000000",
-  phoneHref: "tel:+000000000000",
-  email: "info@axeltech.com",
+  address:
+    "Chungi No. 8, Office No.7, Near Kutchery Chowk, Pir Khursheed Colony, Multan",
+  phone: "+923045270495",
+  phoneHref: "tel:+923045270495",
+  email: "mayub7540@gmail.com",
 };
 
 const contactItemStyles =
@@ -40,7 +43,10 @@ const iconWrapStyles =
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-navy text-white">
+    <footer
+      style={{ fontFamily: SANS }}
+      className="w-full bg-navy text-white"
+    >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid grid-cols-1 gap-10 border-b border-white/10 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_1.1fr] lg:gap-12 lg:py-14 xl:gap-16">
           {/* Brand */}
@@ -50,7 +56,10 @@ export default function Footer() {
               aria-label="AxelTech home"
               className="inline-flex flex-col items-start"
             >
-              <span className="text-[30px] font-extrabold leading-none tracking-[-0.06em] text-white">
+              <span
+                style={{ fontFamily: HEADING_FONT }}
+                className="text-[30px] font-extrabold leading-none tracking-[-0.06em] text-white"
+              >
                 Axel<span className="text-burnt-orange">Tech</span>
                 <span className="text-amber">.</span>
               </span>
@@ -70,28 +79,19 @@ export default function Footer() {
 
             <Link
               href="/contact-us"
-              className="mt-8 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-amber px-6 text-[14px] font-semibold text-navy transition-all duration-200 hover:-translate-y-0.5 hover:bg-white sm:w-auto"
+              style={{ fontFamily: HEADING_FONT }}
+              className="mt-8 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-amber px-6 text-[14px] font-semibold text-navy transition-all duration-200 hover:-translate-y-0.5 hover:bg-white sm:w-auto"
             >
               Let’s talk about your project
-              <svg
-                viewBox="0 0 24 24"
-                className="h-3.5 w-3.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
             </Link>
           </div>
 
           {/* Services */}
           <nav aria-label="Footer services" className="text-left">
-            <h3 className="font-semibold tracking-wide text-white">
+            <h3
+              style={{ fontFamily: HEADING_FONT }}
+              className="font-semibold tracking-wide text-white"
+            >
               Our Services
             </h3>
 
@@ -111,7 +111,12 @@ export default function Footer() {
 
           {/* Company */}
           <nav aria-label="Footer company links" className="text-left">
-            <h3 className="font-semibold tracking-wide text-white">Company</h3>
+            <h3
+              style={{ fontFamily: HEADING_FONT }}
+              className="font-semibold tracking-wide text-white"
+            >
+              Company
+            </h3>
 
             <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 sm:block sm:space-y-3">
               {companyLinks.map((link) => (
@@ -129,7 +134,10 @@ export default function Footer() {
 
           {/* Contact */}
           <div className="text-left sm:col-span-2 lg:col-span-1">
-            <h3 className="font-semibold tracking-wide text-white">
+            <h3
+              style={{ fontFamily: HEADING_FONT }}
+              className="font-semibold tracking-wide text-white"
+            >
               Contact Us
             </h3>
 
@@ -208,13 +216,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className=" items-center gap-3 py-5 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
-          <div className="flex flex-col items-center gap-3 py-5 text-center">
-            <p className="text-[12px] leading-5 text-white/50">
-              © 2026 AxelTech. All rights reserved.
-            </p>
-          </div>
-        </div>
+       <div className="flex justify-center py-5 text-center">
+  <p className="text-[12px] leading-5 text-white/50">
+    © 2026 AxelTech. All rights reserved.
+  </p>
+</div>
       </div>
     </footer>
   );
