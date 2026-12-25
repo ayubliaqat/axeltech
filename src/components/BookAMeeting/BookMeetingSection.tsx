@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Cal, { getCalApi } from "@calcom/embed-react";
+import { useEffect, useRef, useState } from "react";
 
 const CAL_LINK = (process.env.NEXT_PUBLIC_CAL_LINK || "ayubliaqat495/30min")
   .trim()
   .replace(/^https?:\/\/(www\.|app\.)?cal\.com\//i, "")
   .replace(/^\/+|\/+$/g, "");
 
+const NAMESPACE = "axeltech-meeting";
 const HEADING_FONT = "var(--font-manrope), Manrope, sans-serif";
 const LIMB = "#8FA3AE";
 
@@ -64,6 +66,41 @@ function CallingRobot() {
 
 export default function BookMeetingSection() {
   const [line, setLine] = useState(0);
+  const successRef = useRef<HTMLDialogElement>(null);
+  const [booked, setBooked] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    let stop: (() => void) | undefined;
+
+    (async () => {
+      const cal = await getCalApi({ namespace: NAMESPACE });
+      if (!active) return;
+
+      cal("ui", {
+        theme: "light",
+        hideEventTypeDetails: true,
+        layout: "month_view",
+        cssVarsPerTheme: {
+          light: { "cal-brand": "#C26445" },
+          dark: { "cal-brand": "#C26445" },
+        },
+      });
+
+      // Cal.com tells us when a booking is completed
+      const callback = () => {
+        setBooked(true); // hides Cal.com's confirmation page
+        if (successRef.current && !successRef.current.open) successRef.current.showModal();
+      };
+      cal("on", { action: "bookingSuccessfulV2", callback });
+      stop = () => cal("off", { action: "bookingSuccessfulV2", callback });
+    })();
+
+    return () => {
+      active = false;
+      stop?.();
+    };
+  }, []);
 
   useEffect(() => {
     const id = window.setInterval(() => setLine((l) => (l + 1) % LINES.length), 3400);
@@ -82,7 +119,46 @@ export default function BookMeetingSection() {
         @keyframes bm-ring { 0%,50%,100% { transform: rotate(0) } 10%,30% { transform: rotate(-9deg) } 20%,40% { transform: rotate(9deg) } }
         @keyframes bm-wave { 0%,100% { opacity: .2 } 50% { opacity: 1 } }
         @keyframes bm-pop { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+        @keyframes bm-card { from { opacity: 0; transform: scale(.7) translateY(30px) } to { opacity: 1; transform: none } }
+        @keyframes bm-draw { to { stroke-dashoffset: 0 } }
+        @keyframes bm-burst { 0% { opacity: 0; transform: translate(0,0) scale(.3) } 30% { opacity: 1 } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1) } }
       `}</style>
+
+      {/* Success card */}
+      <dialog
+        ref={successRef}
+        onClose={() => window.location.reload()} // fresh calendar
+        aria-labelledby="booking-success-title"
+        className="m-auto w-[min(90vw,340px)] overflow-hidden rounded-3xl bg-white p-8 text-center shadow-2xl backdrop:bg-[#1F2C3C]/60 backdrop:backdrop-blur-sm motion-safe:open:animate-[bm-card_0.5s_cubic-bezier(0.34,1.56,0.64,1)]"
+      >
+        <button
+          type="button"
+          onClick={() => successRef.current?.close()}
+          aria-label="Close"
+          className="absolute right-3 top-3 grid h-9 w-9 cursor-pointer place-items-center rounded-full text-2xl leading-none text-[#455A65] hover:bg-[#EEF1F4]"
+        >
+          &times;
+        </button>
+
+        <div className="relative mx-auto grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-[#F2B544] to-[#C26445]">
+          {[[-60,-30],[55,-40],[65,25],[-55,40],[0,-62],[5,60]].map(([x, y], i) => (
+            <span
+              key={i}
+              aria-hidden
+              className="absolute h-2.5 w-2.5 rounded-full bg-[#F2B544] opacity-0 motion-safe:animate-[bm-burst_1s_ease-out_0.3s]"
+              style={{ "--x": `${x}px`, "--y": `${y}px` } as React.CSSProperties}
+            />
+          ))}
+          <svg viewBox="0 0 24 24" className="h-10 w-10" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M5 12.5l4.5 4.5L19 7.5" strokeDasharray="24" strokeDashoffset="24" className="motion-safe:animate-[bm-draw_0.5s_ease-out_0.3s_forwards] motion-reduce:[stroke-dashoffset:0]" />
+          </svg>
+        </div>
+
+        <h3 id="booking-success-title" style={{ fontFamily: HEADING_FONT }} className="mt-6 text-2xl font-bold text-[#1F2C3C]">
+          Meeting booked!
+        </h3>
+        <p className="mt-2 text-sm text-[#455A65]">Your meeting has been scheduled successfully.</p>
+      </dialog>
 
       <div className="mx-auto max-w-4xl">
         {/* Robot left, text right, kept close */}
@@ -109,12 +185,12 @@ export default function BookMeetingSection() {
 
         <div className="mt-4">
           {/* Cal.com calendar, below */}
-          <div className="w-full overflow-hidden rounded-2xl bg-white p-2 shadow-[0_24px_64px_-16px_rgba(31,44,60,0.22)] ring-1 ring-[#455A65]/20">
-            {/* Fixed-height frame: its contents scroll inside it */}
-            <iframe
-              src={`https://cal.com/${CAL_LINK}?layout=month_view&theme=light`}
-              title="Choose a date and time for your meeting"
-              className="block h-[650px] max-h-[85svh] w-full border-0"
+          <div className={`${booked ? "invisible" : ""} h-[650px] max-h-[85svh] w-full overflow-y-auto rounded-2xl bg-white p-2 shadow-[0_24px_64px_-16px_rgba(31,44,60,0.22)] ring-1 ring-[#455A65]/20`}>
+            <Cal
+              namespace={NAMESPACE}
+              calLink={CAL_LINK}
+              style={{ width: "100%" }}
+              config={{ layout: "month_view", theme: "light", "ui.autoscroll": "false" }}
             />
           </div>
         </div>
