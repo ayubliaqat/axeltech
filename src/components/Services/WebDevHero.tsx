@@ -493,20 +493,39 @@ export default function WebDevHero() {
             <stop offset="55%" stopColor="#2B424F" />
             <stop offset="100%" stopColor="#1F2C3C" />
           </linearGradient>
+          <linearGradient id="wd-amber-corner" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#F7C96B" />
+            <stop offset="100%" stopColor="#F2B544" />
+          </linearGradient>
         </defs>
+
+        {/* Circular amber cut in the bottom-right corner */}
         <path
-          d="M0 0H790C935 155 615 265 765 435C890 575 835 675 935 760H0Z"
+          d="M1440 430 A330 330 0 0 0 1110 760 L1440 760 Z"
+          fill="url(#wd-amber-corner)"
+        />
+        <path
+          d="M1440 416 A344 344 0 0 0 1096 760"
+          fill="none"
+          stroke="#C26445"
+          strokeWidth="5"
+          strokeOpacity="0.65"
+        />
+
+        {/* Reduced slate sweep on the left */}
+        <path
+          d="M0 0H595C710 155 460 265 585 435C685 575 645 675 725 760H0Z"
           fill="url(#wd-slate-bg)"
         />
         <path
-          d="M790 0C935 155 615 265 765 435C890 575 835 675 935 760"
+          d="M595 0C710 155 460 265 585 435C685 575 645 675 725 760"
           fill="none"
           stroke="#F2B544"
           strokeWidth="12"
           strokeOpacity="0.85"
         />
         <path
-          d="M814 0C959 155 639 265 789 435C914 575 859 675 959 760"
+          d="M619 0C734 155 484 265 609 435C709 575 669 675 749 760"
           fill="none"
           stroke="#C26445"
           strokeWidth="6"
