@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const navigation = [
   { label: "Home", href: "/" },
@@ -40,6 +40,15 @@ export default function Header() {
   const pathname = usePathname();
   const mobileMenuRef = useRef<HTMLDetailsElement | null>(null);
   const mobileServicesRef = useRef<HTMLDetailsElement | null>(null);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [trackedPathname, setTrackedPathname] = useState(pathname);
+
+  if (trackedPathname !== pathname) {
+    setTrackedPathname(pathname);
+    if (servicesOpen) {
+      setServicesOpen(false);
+    }
+  }
 
   const closeMobileMenus = () => {
     if (mobileMenuRef.current) {
@@ -89,11 +98,18 @@ export default function Header() {
           ))}
 
           {/* Desktop Services Dropdown */}
-          <div className="group relative">
+          <div
+            className="relative"
+            onMouseEnter={() => setServicesOpen(true)}
+            onMouseLeave={() => setServicesOpen(false)}
+          >
             <div className="inline-flex items-center rounded-md transition-colors duration-200 hover:bg-[#F4F6F8]">
               <Link
                 href="/services"
-                className="inline-flex items-center py-2 pl-2.5 pr-1 text-[15px] font-semibold text-[#1F2C3C] transition-colors duration-200 group-hover:text-[#C26445]"
+                onClick={() => setServicesOpen(false)}
+                className={`inline-flex items-center py-2 pl-2.5 pr-1 text-[15px] font-semibold transition-colors duration-200 ${
+                  servicesOpen ? "text-[#C26445]" : "text-[#1F2C3C]"
+                }`}
               >
                 Services
               </Link>
@@ -101,12 +117,18 @@ export default function Header() {
                 type="button"
                 aria-label="Toggle services menu"
                 aria-haspopup="true"
-                className="inline-flex items-center py-2 pr-2 pl-0.5 text-[#1F2C3C] transition-colors duration-200 group-hover:text-[#C26445] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C26445]"
+                aria-expanded={servicesOpen}
+                onClick={() => setServicesOpen((open) => !open)}
+                className={`inline-flex items-center py-2 pr-2 pl-0.5 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C26445] ${
+                  servicesOpen ? "text-[#C26445]" : "text-[#1F2C3C]"
+                }`}
               >
                 <svg
                   viewBox="0 0 20 20"
                   fill="none"
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    servicesOpen ? "rotate-180" : ""
+                  }`}
                   aria-hidden="true"
                 >
                   <path
@@ -120,12 +142,19 @@ export default function Header() {
               </button>
             </div>
 
-            <div className="invisible absolute left-1/2 top-full w-[270px] -translate-x-1/2 translate-y-2 rounded-tl-xl rounded-br-xl rounded-tr-md rounded-bl-md border border-[#455A65]/15 bg-white p-2 opacity-0 shadow-[0_12px_35px_rgba(31,44,60,0.12)] transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+            <div
+              className={`absolute left-1/2 top-full w-[270px] -translate-x-1/2 rounded-tl-xl rounded-br-xl rounded-tr-md rounded-bl-md border border-[#455A65]/15 bg-white p-2 shadow-[0_12px_35px_rgba(31,44,60,0.12)] transition-all duration-200 ${
+                servicesOpen
+                  ? "visible translate-y-0 opacity-100"
+                  : "invisible translate-y-2 opacity-0"
+              }`}
+            >
               {services.map((service) => (
                 <Link
                   key={service.href}
                   href={service.href}
-                  className="block rounded-md px-3.5 py-2.5 text-[14px] font-medium text-[#455A65] transition-colors duration-150 hover:bg-[#F4F6F8] hover:text-[#C26445]"
+                  onClick={() => setServicesOpen(false)}
+                  className="block rounded-md px-3.5 py-2.5 text-[14px] font-semibold text-[#455A65] transition-colors duration-150 hover:bg-[#F4F6F8] hover:text-[#C26445]"
                 >
                   {service.label}
                 </Link>
@@ -215,7 +244,7 @@ export default function Header() {
                       key={service.href}
                       href={service.href}
                       onClick={closeMobileMenus}
-                      className="block rounded-md px-3 py-2.5 text-[14px] text-[#455A65] transition-colors hover:text-[#C26445]"
+                      className="block rounded-md px-3 py-2.5 text-[14px] font-semibold text-[#455A65] transition-colors hover:text-[#C26445]"
                     >
                       {service.label}
                     </Link>
