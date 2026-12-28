@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import AiStudio from "../../components/design-studio/AiStudio";
-
+import AiStudio from "@/components/design-studio/AiStudio";
 export const metadata: Metadata = {
   title: "Design Aspiration | AxelTech",
   description:

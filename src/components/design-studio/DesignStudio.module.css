@@ -1,51 +1,310 @@
-.root{--n:#1F2C3C;--s:#455A65;--o:#C26445;--a:#F2B544;--line:#e3e7e9;--soft:#f6f7f8;background:#fff;color:var(--n);color-scheme:light;font-size:14px;line-height:1.5}
-.root *{box-sizing:border-box}
-.root :global(.wrap){max-width:1440px;margin:0 auto;padding:64px 24px}
-.root :global(header){text-align:center;max-width:720px;margin:0 auto 48px}
-.root :global(header small){color:var(--o);font-weight:700;font-size:12px;letter-spacing:.16em}
-.root :global(header small)::before{content:"✦ ";color:var(--a)}
-.root :global(h1){color:var(--n);font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-.025em;margin:14px 0 16px}
-.root :global(header p){color:var(--s);font-size:17px;margin:0}
-.root :global(.studio){display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
-.root :global(.panel),.root :global(.work){background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px -24px rgba(31,44,60,.35)}
-.root :global(.panel){padding:20px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 12px;align-items:end}
-.root :global(.panel > .colors){grid-column:1/-1;max-width:320px}
-.root :global(.panel > label:has(textarea)){grid-column:span 5}
-.root :global(.panel textarea){height:44px}
-.root :global(label){display:block;margin:0;font-weight:600;color:var(--n)}
-.root :global(input),.root :global(select),.root :global(textarea){display:block;width:100%;min-height:44px;margin-top:6px;padding:10px 12px;font:inherit;font-weight:400;color:var(--n);background:#fff;border:1px solid var(--line);border-radius:8px}
-.root :global(textarea){resize:vertical}
-.root :global(input[type=color]){padding:4px;cursor:pointer}
-.root :global(.colors){display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.root :global(button){min-height:40px;padding:8px 14px;font:inherit;font-weight:600;color:var(--n);background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:border-color .15s,background .15s}
-.root :global(button:hover:not(:disabled)){border-color:var(--s)}
-.root :global(button:disabled){opacity:.45;cursor:not-allowed}
-.root :global(:focus-visible){outline:2px solid var(--o);outline-offset:2px}
-.root :global(button.primary){min-height:48px;background:var(--o);border-color:var(--o);color:#fff}
-.root :global(button.primary:hover:not(:disabled)){background:var(--n);border-color:var(--n)}
-.root :global(.full){width:100%;margin-top:8px}
-.root :global(.panel > .full){margin:0;min-height:44px}
-.root :global(.work){overflow:hidden}
-.root :global(.tools){display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
-.root :global(.seg){display:flex;gap:4px;margin-right:auto;padding:4px;background:var(--soft);border-radius:10px}
-.root :global(.seg button){min-height:32px;border:0;background:transparent}
-.root :global(.seg button[aria-pressed=true]){background:var(--n);color:#fff}
-.root :global(.note){margin:0;padding:10px 16px;font-size:12px;color:var(--s)}
-.root :global(.stage){position:relative;height:780px;overflow:hidden;background:var(--soft);border-block:1px solid var(--line)}
-.root :global(.stage:empty)::before{content:"Choose your options, then select Generate with AxelTech to see your homepage.";position:absolute;inset:0;display:grid;place-content:center;padding:32px;text-align:center;font-size:18px;color:var(--s)}
-.root :global(iframe){position:absolute;border:0;background:#fff;transform-origin:top left}
-.root :global(.load){position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:12px;background:#fff;font-weight:600}
-.root :global(progress){width:220px;accent-color:var(--o)}
-.root :global(.build){max-width:640px;margin:56px auto 0;padding:32px;text-align:center;border:1px solid var(--line);border-top:4px solid var(--o);border-radius:14px}
-.root :global(.build h2){margin:0 0 20px;font-size:28px;color:var(--n)}
-.root :global(.build label){text-align:left}
-@media (max-width:900px){
-.root :global(.wrap){padding:40px 14px}
-.root :global(.panel){grid-template-columns:repeat(3,minmax(0,1fr))}
-.root :global(.panel > label:has(textarea)){grid-column:span 2}
-.root :global(.stage){height:600px}
+.root {
+  --n: #1F2C3C;
+  --s: #455A65;
+  --o: #C26445;
+  --a: #F2B544;
+  --line: #e3e7e9;
+  --soft: #f6f7f8;
+  background: #fff;
+  color: var(--n);
+  color-scheme: light;
+  font-size: 14px;
+  line-height: 1.5;
 }
-@media (max-width:600px){
-.root :global(.panel){grid-template-columns:repeat(2,minmax(0,1fr));padding:14px}
-.root :global(.panel > label:has(textarea)),.root :global(.panel > .full){grid-column:1/-1}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+.root :global(.wrap) {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+.root :global(header) {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 48px;
+}
+
+.root :global(header small) {
+  color: var(--o);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+}
+
+.root :global(header small)::before {
+  content: "✦ ";
+  color: var(--a);
+}
+
+.root :global(h1) {
+  font-family: var(--font-manrope), inherit;
+  color: var(--n);
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 14px 0 16px;
+}
+
+.root :global(header p) {
+  color: var(--s);
+  font-size: 17px;
+  margin: 0;
+}
+
+.root :global(.studio) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.root :global(.panel),
+.root :global(.work) {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px -24px rgba(31, 44, 60, 0.35);
+}
+
+.root :global(.panel) {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px 12px;
+  align-items: end;
+}
+
+.root :global(.panel > .colors) {
+  grid-column: 1 / -1;
+  max-width: 320px;
+}
+
+.root :global(.panel > label:has(textarea)) {
+  grid-column: span 5;
+}
+
+.root :global(.panel textarea) {
+  height: 44px;
+}
+
+.root :global(label) {
+  display: block;
+  margin: 0;
+  font-weight: 600;
+  color: var(--n);
+}
+
+.root :global(input),
+.root :global(select),
+.root :global(textarea) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--n);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.root :global(textarea) {
+  resize: vertical;
+}
+
+.root :global(input[type="color"]) {
+  padding: 4px;
+  cursor: pointer;
+}
+
+.root :global(.colors) {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.root :global(button) {
+  min-height: 40px;
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--n);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.root :global(button:hover:not(:disabled)) {
+  border-color: var(--s);
+}
+
+.root :global(button:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.root :global(:focus-visible) {
+  outline: 2px solid var(--o);
+  outline-offset: 2px;
+}
+
+.root :global(button.primary) {
+  min-height: 48px;
+  background: var(--o);
+  border-color: var(--o);
+  color: #fff;
+}
+
+.root :global(button.primary:hover:not(:disabled)) {
+  background: var(--n);
+  border-color: var(--n);
+}
+
+.root :global(.full) {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.root :global(.panel > .full) {
+  margin: 0;
+  min-height: 44px;
+}
+
+.root :global(.work) {
+  overflow: hidden;
+}
+
+.root :global(.tools) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.root :global(.seg) {
+  display: flex;
+  gap: 4px;
+  margin-right: auto;
+  padding: 4px;
+  background: var(--soft);
+  border-radius: 10px;
+}
+
+.root :global(.seg button) {
+  min-height: 32px;
+  border: 0;
+  background: transparent;
+}
+
+.root :global(.seg button[aria-pressed="true"]) {
+  background: var(--n);
+  color: #fff;
+}
+
+.root :global(.note) {
+  margin: 0;
+  padding: 10px 16px;
+  font-size: 12px;
+  color: var(--s);
+}
+
+.root :global(.stage) {
+  position: relative;
+  height: 780px;
+  overflow: hidden;
+  background: var(--soft);
+  border-block: 1px solid var(--line);
+}
+
+.root :global(.stage:empty)::before {
+  content: "Choose your options, then select Generate with AxelTech to see your homepage.";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 32px;
+  text-align: center;
+  font-size: 18px;
+  color: var(--s);
+}
+
+.root :global(iframe) {
+  position: absolute;
+  border: 0;
+  background: #fff;
+  transform-origin: top left;
+}
+
+.root :global(.load) {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  background: #fff;
+  font-weight: 600;
+}
+
+.root :global(progress) {
+  width: 220px;
+  accent-color: var(--o);
+}
+
+.root :global(.build) {
+  max-width: 640px;
+  margin: 56px auto 0;
+  padding: 32px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--o);
+  border-radius: 14px;
+}
+
+.root :global(.build h2) {
+  font-family: var(--font-manrope), inherit;
+  margin: 0 0 20px;
+  font-size: 28px;
+  color: var(--n);
+}
+
+@media (max-width: 900px) {
+  .root :global(.wrap) {
+    padding: 40px 14px;
+  }
+
+  .root :global(.panel) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .root :global(.panel > label:has(textarea)) {
+    grid-column: span 2;
+  }
+
+  .root :global(.stage) {
+    height: 600px;
+  }
+}
+
+@media (max-width: 600px) {
+  .root :global(.panel) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 14px;
+  }
+
+  .root :global(.panel > label:has(textarea)),
+  .root :global(.panel > .full) {
+    grid-column: 1 / -1;
+  }
 }
