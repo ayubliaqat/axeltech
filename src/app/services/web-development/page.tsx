@@ -1,7 +1,10 @@
 ﻿
+import FaqSection from "@/components/Home/FaqSection";
 import Testimonials from "@/components/Home/Testimonials";
 import FinalCTA from "@/components/Landing_Page_Common/CtaSection";
+import TechStackSection from "@/components/Services/Website _Development/TechStackSection";
 import WebDevHero from "@/components/Services/Website _Development/WebDevHero";
+import WebsiteCTASection from "@/components/Services/Website _Development/WebsiteCTASection";
 import WebsiteTypes from "@/components/Services/Website _Development/WebsiteTypes";
 import WhyWebsite from "@/components/Services/Website _Development/WhyWebsite";
 
@@ -11,6 +14,8 @@ export default function Page() {
       <WebDevHero />
       <WhyWebsite />
       <WebsiteTypes />
+      <TechStackSection/>
+      <WebsiteCTASection/>
      <FinalCTA
              id="about-cta"
              title="Building digital systems that last"
@@ -25,6 +30,7 @@ export default function Page() {
              ]}
            />
     <Testimonials />
+    <FaqSection/>
     </main>
   );
 }

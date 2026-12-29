@@ -5,7 +5,6 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 
 const HEADING_FONT = "var(--font-manrope), Manrope, sans-serif";
 
-// Each monitor screen runs for SCENE units, one after another
 const SCENE = 260;
 const TABS = ["Google Ads", "Meta Ads", "Ad results"];
 const TOTAL = SCENE * TABS.length;
@@ -53,15 +52,12 @@ const anim = (name: string, delay: number, duration = 0.8) => ({
   animation: `${name} ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s both`,
 });
 
-// Put real screenshots in public/screens/ to show them on the devices.
-// Until a file exists, the built-in example report below shows instead.
 const SHOTS: Record<number, string> = {
   3: "/screens/ads-desktop.jpg",
   2: "/screens/ads-tablet.jpg",
   1: "/screens/ads-phone.jpg",
 };
 
-// Example figures for the mock report, not client results.
 const STATS = [
   ["Ad spend", "$2,400"],
   ["Leads", "160"],
@@ -90,7 +86,11 @@ function Campaigns({ delay }: { delay: number }) {
           className="mt-[0.6em] flex items-center gap-[0.5em] border-t border-[#EDF1F4] pt-[0.6em]"
           style={anim("wd-slide", delay + i * 0.1)}
         >
-          <span className={`rounded-[0.3em] px-[0.4em] text-[0.7em] font-bold text-white ${platform === "Google" ? "bg-[#1A73E8]" : "bg-[#0866FF]"}`}>
+          <span
+            className={`rounded-[0.3em] px-[0.4em] text-[0.7em] font-bold text-white ${
+              platform === "Google" ? "bg-[#1A73E8]" : "bg-[#0866FF]"
+            }`}
+          >
             {platform}
           </span>
           <span className="min-w-0 flex-1 truncate text-[0.85em]">{name}</span>
@@ -103,6 +103,7 @@ function Campaigns({ delay }: { delay: number }) {
 
 function Screen({ cols, delay }: { cols: number; delay: number }) {
   const size = cols === 3 ? "2.3cqw" : cols === 2 ? "5cqw" : "7cqw";
+  const shot = SHOTS[cols];
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#F5F7F9] text-left text-[#1F2C3C] [container-type:inline-size]">
@@ -110,23 +111,30 @@ function Screen({ cols, delay }: { cols: number; delay: number }) {
         {cols === 1 ? (
           <>
             <b style={anim("wd-drop", delay)}>Social feed</b>
-            <div className="overflow-hidden rounded-[0.8em] border border-[#E3E9ED] bg-white" style={anim("wd-rise", delay + 0.2)}>
-              <div className="flex items-center gap-[0.5em] p-[0.7em]">
-                <span className="h-[2em] w-[2em] rounded-full bg-[#F2B544]" />
-                <span>
-                  <b className="block text-[0.85em]">Your Business</b>
+            <div
+              className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[0.8em] border border-[#E3E9ED] bg-white"
+              style={anim("wd-rise", delay + 0.2)}
+            >
+              <div className="flex items-center gap-[0.5em] p-[0.65em]">
+                <span className="h-[1.9em] w-[1.9em] shrink-0 rounded-full bg-[#F2B544]" />
+                <span className="min-w-0">
+                  <b className="block truncate text-[0.85em]">Your Business</b>
                   <span className="block text-[0.7em] text-[#5A6B78]">Sponsored</span>
                 </span>
               </div>
-              <div className="flex aspect-square flex-col justify-center bg-gradient-to-br from-[#C26445] to-[#1F2C3C] p-[1em] text-white">
-                <b className="text-[1.7em] leading-[1.1]">Book your free consultation</b>
+              <div className="flex flex-1 flex-col justify-center bg-gradient-to-br from-[#C26445] to-[#1F2C3C] p-[0.9em] text-white">
+                <b className="text-[1.45em] leading-[1.12]">Book your free consultation</b>
               </div>
-              <div className="flex items-center justify-between p-[0.7em]">
-                <span className="text-[0.75em]">yourbusiness.com</span>
-                <span className="rounded-[0.4em] bg-[#1F2C3C] px-[0.8em] py-[0.4em] text-[0.75em] font-bold text-white">Book now</span>
+              <div className="flex items-center justify-between gap-1 p-[0.65em]">
+                <span className="truncate text-[0.72em]">yourbusiness.com</span>
+                <span className="shrink-0 rounded-[0.4em] bg-[#1F2C3C] px-[0.7em] py-[0.35em] text-[0.72em] font-bold text-white">
+                  Book
+                </span>
               </div>
             </div>
-            <span className="text-[0.75em] text-[#5A6B78]" style={anim("wd-rise", delay + 0.4)}>♡ Like · Comment · Share</span>
+            <span className="text-[0.72em] text-[#5A6B78]" style={anim("wd-rise", delay + 0.4)}>
+              ♡ Like · Comment · Share
+            </span>
           </>
         ) : (
           <>
@@ -134,9 +142,16 @@ function Screen({ cols, delay }: { cols: number; delay: number }) {
               <b className="text-[1.15em]">Google + Meta ads</b>
               <span className="text-[0.75em] text-[#5A6B78]">Example data</span>
             </div>
-            <div className="grid gap-[0.6em]" style={{ gridTemplateColumns: `repeat(${cols === 3 ? 4 : 2}, minmax(0, 1fr))` }}>
+            <div
+              className="grid gap-[0.6em]"
+              style={{ gridTemplateColumns: `repeat(${cols === 3 ? 4 : 2}, minmax(0, 1fr))` }}
+            >
               {STATS.map(([label, value], i) => (
-                <div key={label} className="rounded-[0.7em] border border-[#E3E9ED] bg-white p-[0.7em]" style={anim("wd-rise", delay + 0.15 + i * 0.1)}>
+                <div
+                  key={label}
+                  className="rounded-[0.7em] border border-[#E3E9ED] bg-white p-[0.7em]"
+                  style={anim("wd-rise", delay + 0.15 + i * 0.1)}
+                >
                   <span className="block truncate text-[0.7em] text-[#5A6B78]">{label}</span>
                   <b className="text-[1.35em]">{value}</b>
                 </div>
@@ -149,10 +164,12 @@ function Screen({ cols, delay }: { cols: number; delay: number }) {
         )}
       </div>
 
-      <div
-        className="absolute inset-0 bg-cover bg-top"
-        style={{ backgroundImage: `url(${SHOTS[cols]})`, ...anim("wd-zoom", delay) }}
-      />
+      {shot && (
+        <div
+          className="absolute inset-0 bg-cover bg-top"
+          style={{ backgroundImage: `url(${shot})`, ...anim("wd-zoom", delay) }}
+        />
+      )}
     </div>
   );
 }
@@ -165,7 +182,6 @@ function Showcase() {
       aria-label="Example ad results on desktop and tablet, and a social ad on a phone"
     >
       <div className="relative aspect-[10/8] w-full" aria-hidden="true">
-        {/* desktop */}
         <div className="absolute left-[6%] top-0 w-[88%]" style={anim("wd-flip", 0.45, 1.1)}>
           <div className="aspect-[16/10] overflow-hidden rounded-xl border-[6px] border-[#17212D] shadow-2xl shadow-black/50">
             <Screen cols={3} delay={0.9} />
@@ -174,7 +190,6 @@ function Showcase() {
           <div className="mx-auto h-2 w-[34%] rounded-full bg-[#17212D]" />
         </div>
 
-        {/* tablet */}
         <div className="absolute bottom-0 left-0 w-[31%]" style={anim("wd-from-left", 1.3, 1)}>
           <div style={{ animation: "wd-float 5s ease-in-out 2.4s infinite" }}>
             <div className="aspect-[3/4] overflow-hidden rounded-xl border-[5px] border-[#17212D] shadow-2xl shadow-black/60">
@@ -183,7 +198,6 @@ function Showcase() {
           </div>
         </div>
 
-        {/* phone */}
         <div className="absolute bottom-0 right-[1%] w-[20%]" style={anim("wd-from-right", 1.6, 1)}>
           <div style={{ animation: "wd-float 4.4s ease-in-out 2.8s infinite" }}>
             <div className="aspect-[9/18] overflow-hidden rounded-2xl border-4 border-[#17212D] shadow-2xl shadow-black/60">
@@ -209,14 +223,24 @@ function MonitorScreen({ scene, t }: { scene: number; t: number }) {
     return (
       <g>
         <rect x="158" y="82" width="324" height="24" rx="12" fill="#FFFFFF" />
-        <text x="172" y="98" fontSize="12" fill="#1F2C3C">{typed("your service near me", t, 0)}</text>
+        <text x="172" y="98" fontSize="12" fill="#1F2C3C">
+          {typed("your service near me", t, 0)}
+        </text>
         <g style={show(t >= 80)}>
           <rect x="158" y="116" width="324" height="84" rx="8" fill="#2B3B4D" stroke="#F2B544" />
-          <text x="170" y="134" fontSize="10.5" fontWeight="700" fill="#FFFFFF">Sponsored</text>
-          <text x="170" y="153" fontSize="13" fontWeight="700" fill="#8AB4F8">Your Business | Book Online Today</text>
-          <text x="170" y="170" fontSize="10.5" fill="#C9D3DA">Clear prices. Friendly experts. Free consultation.</text>
+          <text x="170" y="134" fontSize="10.5" fontWeight="700" fill="#FFFFFF">
+            Sponsored
+          </text>
+          <text x="170" y="153" fontSize="13" fontWeight="700" fill="#8AB4F8">
+            Your Business | Book Online Today
+          </text>
+          <text x="170" y="170" fontSize="10.5" fill="#C9D3DA">
+            Clear prices. Friendly experts. Free consultation.
+          </text>
           <rect x="170" y="178" width="66" height="16" rx="8" fill="#F2B544" />
-          <text x="203" y="190" textAnchor="middle" fontSize="10" fontWeight="700" fill="#111A24">Get a quote</text>
+          <text x="203" y="190" textAnchor="middle" fontSize="10" fontWeight="700" fill="#111A24">
+            Get a quote
+          </text>
         </g>
         <g style={show(t >= 140)}>
           <rect x="158" y="208" width="324" height="32" rx="7" fill="#1B2836" />
@@ -231,22 +255,48 @@ function MonitorScreen({ scene, t }: { scene: number; t: number }) {
     return (
       <g style={show(t >= 10)}>
         <circle cx="172" cy="94" r="10" fill="#F2B544" />
-        <text x="189" y="92" fontSize="11" fontWeight="700" fill="#FFFFFF">Your Business</text>
-        <text x="189" y="104" fontSize="9" fill="#8FA3AE">Sponsored</text>
+        <text x="189" y="92" fontSize="11" fontWeight="700" fill="#FFFFFF">
+          Your Business
+        </text>
+        <text x="189" y="104" fontSize="9" fill="#8FA3AE">
+          Sponsored
+        </text>
         <rect x="160" y="112" width="160" height="128" rx="8" fill="url(#wd-accent-grad)" />
         {["Book your", "free", "consultation"].map((word, i) => (
-          <text key={word} x="172" y={150 + i * 24} fontSize="19" fontWeight="800" fill="#FFFFFF" style={show(t >= 40 + i * 30)}>{word}</text>
+          <text
+            key={word}
+            x="172"
+            y={150 + i * 24}
+            fontSize="19"
+            fontWeight="800"
+            fill="#FFFFFF"
+            style={show(t >= 40 + i * 30)}
+          >
+            {word}
+          </text>
         ))}
         {["Facebook", "Instagram", "Threads"].map((name, i) => (
           <g key={name} style={show(t >= 120 + i * 30)}>
-            <rect x="334" y={116 + i * 30} width="146" height="24" rx="12" fill="#1B2836" stroke="#455A65" />
+            <rect
+              x="334"
+              y={116 + i * 30}
+              width="146"
+              height="24"
+              rx="12"
+              fill="#1B2836"
+              stroke="#455A65"
+            />
             <circle cx="347" cy={128 + i * 30} r="4" fill="#9BD0A5" />
-            <text x="358" y={132 + i * 30} fontSize="11" fill="#E7ECF0">{name}</text>
+            <text x="358" y={132 + i * 30} fontSize="11" fill="#E7ECF0">
+              {name}
+            </text>
           </g>
         ))}
         <g style={show(t >= 200)}>
           <rect x="334" y="212" width="146" height="26" rx="6" fill="#0866FF" />
-          <text x="407" y="229" textAnchor="middle" fontSize="11" fontWeight="700" fill="#FFFFFF">Book now</text>
+          <text x="407" y="229" textAnchor="middle" fontSize="11" fontWeight="700" fill="#FFFFFF">
+            Book now
+          </text>
         </g>
       </g>
     );
@@ -256,16 +306,41 @@ function MonitorScreen({ scene, t }: { scene: number; t: number }) {
 
   return (
     <g>
-      {[["Leads", "160", "#9BD0A5"], ["Cost per lead", "$15", "#F2B544"]].map(([label, value, color], i) => (
+      {[
+        ["Leads", "160", "#9BD0A5"],
+        ["Cost per lead", "$15", "#F2B544"],
+      ].map(([label, value, color], i) => (
         <g key={label} style={show(t >= i * 30)}>
-          <rect x={158 + i * 116} y="82" width="108" height="42" rx="7" fill="#1B2836" stroke={color} />
-          <text x={168 + i * 116} y="97" fontSize="10" fill="#8FA3AE">{label}</text>
-          <text x={168 + i * 116} y="116" fontSize="15" fontWeight="700" fill={color}>{value}</text>
+          <rect
+            x={158 + i * 116}
+            y="82"
+            width="108"
+            height="42"
+            rx="7"
+            fill="#1B2836"
+            stroke={color}
+          />
+          <text x={168 + i * 116} y="97" fontSize="10" fill="#8FA3AE">
+            {label}
+          </text>
+          <text x={168 + i * 116} y="116" fontSize="15" fontWeight="700" fill={color}>
+            {value}
+          </text>
         </g>
       ))}
-      <text x="482" y="97" textAnchor="end" fontSize="9.5" fill="#8FA3AE">Example data</text>
+      <text x="482" y="97" textAnchor="end" fontSize="9.5" fill="#8FA3AE">
+        Example data
+      </text>
       {[30, 42, 38, 55, 64, 60, 78, 92].map((h, i) => (
-        <rect key={i} x={162 + i * 40} y={238 - h * grow} width="26" height={h * grow} rx="3" fill={i % 2 ? "#0866FF" : "#F2B544"} />
+        <rect
+          key={i}
+          x={162 + i * 40}
+          y={238 - h * grow}
+          width="26"
+          height={h * grow}
+          rx="3"
+          fill={i % 2 ? "#0866FF" : "#F2B544"}
+        />
       ))}
     </g>
   );
@@ -277,7 +352,12 @@ function RobotScene({ tick }: { tick: number }) {
   const line = { strokeLinecap: "round", fill: "none" } as const;
 
   return (
-    <svg viewBox="52 36 536 540" className="h-full w-full drop-shadow-xl" role="img" aria-label="A robot at a desk running Google and Meta ad campaigns">
+    <svg
+      viewBox="52 36 536 540"
+      className="h-full w-full drop-shadow-xl"
+      role="img"
+      aria-label="A robot at a desk running Google and Meta ad campaigns"
+    >
       <defs>
         <linearGradient id="wd-accent-grad" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#D47452" />
@@ -297,7 +377,9 @@ function RobotScene({ tick }: { tick: number }) {
         <circle cx="166" cy="60" r="4.5" fill="#C26445" />
         <circle cx="182" cy="60" r="4.5" fill="#F2B544" />
         <circle cx="198" cy="60" r="4.5" fill="#9BD0A5" />
-        <text x="320" y="64" textAnchor="middle" fill="#C9D3DA" fontSize="11">{TABS[scene]}</text>
+        <text x="320" y="64" textAnchor="middle" fill="#C9D3DA" fontSize="11">
+          {TABS[scene]}
+        </text>
 
         <g clipPath="url(#wd-code-clip)">
           <MonitorScreen scene={scene} t={t} />
@@ -313,14 +395,29 @@ function RobotScene({ tick }: { tick: number }) {
 
       <path d="M204 312H436L452 348H188Z" fill="#7C919D" />
       <path d="M214 320H426M208 330H432M202 340H438" stroke="#1B2836" strokeWidth="6" strokeDasharray="13 4" />
-      <path d="M265 422L204 415L235 340M375 422L436 415L405 340" stroke="#8FA3AE" strokeWidth="24" strokeLinejoin="round" {...line} />
+      <path
+        d="M265 422L204 415L235 340M375 422L436 415L405 340"
+        stroke="#8FA3AE"
+        strokeWidth="24"
+        strokeLinejoin="round"
+        {...line}
+      />
       <circle cx="204" cy="415" r="15" fill="#2B424F" />
       <circle cx="436" cy="415" r="15" fill="#2B424F" />
 
       {[235, 405].map((x, i) => (
-        <g key={x} className="animate-[wd-type_0.24s_ease-in-out_infinite]" style={{ animationDelay: `${i * 0.12}s` }}>
+        <g
+          key={x}
+          className="animate-[wd-type_0.24s_ease-in-out_infinite]"
+          style={{ animationDelay: `${i * 0.12}s` }}
+        >
           <ellipse cx={x} cy="336" rx="20" ry="13" fill="#B9C6CE" />
-          <path d={`M${x - 14} 330v-11M${x - 5} 328v-14M${x + 5} 328v-14M${x + 14} 330v-11`} stroke="#B9C6CE" strokeWidth="7" {...line} />
+          <path
+            d={`M${x - 14} 330v-11M${x - 5} 328v-14M${x + 5} 328v-14M${x + 14} 330v-11`}
+            stroke="#B9C6CE"
+            strokeWidth="7"
+            {...line}
+          />
         </g>
       ))}
 
@@ -356,7 +453,6 @@ export default function AdsHero() {
         @keyframes wd-float { 50% { transform: translateY(-6px); } }
         @keyframes wd-type { 50% { transform: translateY(-4px); } }
         @keyframes wd-bob { 50% { transform: translateY(-2px); } }
-        @keyframes wd-blink { 50% { opacity: 0; } }
         @keyframes wd-flip { from { opacity: 0; transform: translateY(60px) rotateX(55deg) scale(0.7); filter: blur(8px); } }
         @keyframes wd-from-left { from { opacity: 0; transform: translateX(-60%) rotate(-14deg); } }
         @keyframes wd-from-right { from { opacity: 0; transform: translateX(80%) rotate(16deg); } }
@@ -370,7 +466,7 @@ export default function AdsHero() {
         }
       `}</style>
 
-      <div className="mx-auto grid w-full max-w-[1440px] items-center gap-10 px-5 sm:px-8 lg:px-12 xl:px-16 md:grid-cols-[1fr_1.35fr] md:gap-8 lg:gap-12">
+      <div className="mx-auto grid w-full max-w-[1440px] items-center gap-10 px-5 sm:px-8 md:grid-cols-[1fr_1.35fr] md:gap-8 lg:gap-12 lg:px-12 xl:px-16">
         <div className="text-center md:text-left">
           <h1
             style={{ fontFamily: HEADING_FONT }}
@@ -385,7 +481,7 @@ export default function AdsHero() {
             move your budget to what is working.
           </p>
 
-          <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
+          <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-10 md:justify-start">
             <Link
               href="/contact-us"
               className="inline-flex h-11 items-center justify-center rounded-full bg-[#F2B544] px-6 text-sm font-bold text-[#1F2C3C] transition hover:-translate-y-0.5 hover:bg-[#E8925A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B544]"
@@ -393,16 +489,16 @@ export default function AdsHero() {
               Get Started
             </Link>
             <Link
-              href="/book-a-meeting"
+              href="/services/ads-campaigns/estimator"
               className="inline-flex h-11 items-center justify-center rounded-full border border-white/35 px-6 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-[#F2B544] hover:text-[#F2B544] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B544]"
             >
-              Book a Meeting
+              Estimate Ads Budget
             </Link>
           </div>
         </div>
 
-        <div className="mx-auto flex w-full max-w-[640px] flex-col-reverse md:mr-0 items-center gap-4 sm:flex-row">
-          <ul className="flex flex-wrap justify-center gap-2 sm:w-32 sm:shrink-0 sm:flex-col">
+        <div className="mx-auto flex w-full max-w-[680px] flex-col-reverse items-center gap-4 sm:flex-row md:mr-0">
+          <ul className="flex flex-wrap justify-center gap-2 sm:w-44 sm:shrink-0 sm:flex-col">
             {CARDS.map((c) => (
               <li
                 key={c.label}
