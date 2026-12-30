@@ -57,6 +57,7 @@ export default function AboutUs() {
       <WhoWeAreSection />
       <Testimonials />
       <TrustSection />
+      <HowWeWorkSection />
       <FinalCTA
         id="about-cta"
         title="Building digital systems that last"
@@ -70,7 +71,6 @@ export default function AboutUs() {
           },
         ]}
       />
-      <HowWeWorkSection />
       <FaqSection
         items={aboutFaqs}
         title="Questions about us"
