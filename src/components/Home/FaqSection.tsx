@@ -157,13 +157,13 @@ export default function FaqSection({
           <h2
             id={`${baseId}-heading`}
             style={{ fontFamily: HEADING_FONT }}
-            className="text-3xl font-semibold leading-tight tracking-[-0.03em] text-[#1F2C3C] sm:text-4xl"
+            className="text-2xl font-semibold leading-tight tracking-[-0.02em] sm:text-3xl"
           >
             {title}
           </h2>
           {subtitle && <p className="mt-3 text-sm leading-6 text-[#455A65]">{subtitle}</p>}
 
-          <div className="mt-6 space-y-4">
+          <div className="mt-6 space-y-3">
             {items.map((item, i) => {
               const isOpen = open.includes(i);
               const btnId = `${baseId}-q-${i}`;
@@ -172,12 +172,19 @@ export default function FaqSection({
               return (
                 <div
                   key={item.id ?? item.question}
-                  className={`overflow-hidden rounded-xl border bg-white transition-all duration-300 ${
+                  className={`relative overflow-hidden rounded-2xl border bg-white transition duration-300 ${
                     isOpen
-                      ? "border-[#C26445] shadow-[0_14px_30px_-8px_rgba(194,100,69,.45)]"
-                      : "border-[#455A65]/15 shadow-[0_3px_6px_rgba(31,44,60,.10),0_12px_24px_-10px_rgba(31,44,60,.35)] hover:-translate-y-0.5"
+                      ? "border-[#C26445]/30 shadow-[0_1px_2px_rgba(31,44,60,0.04),0_22px_44px_-22px_rgba(194,100,69,0.45)]"
+                      : "border-[#455A65]/10 shadow-[0_1px_2px_rgba(31,44,60,0.04),0_10px_28px_-20px_rgba(31,44,60,0.28)] hover:border-[#F2B544]/60 hover:shadow-[0_1px_2px_rgba(31,44,60,0.04),0_18px_36px_-20px_rgba(31,44,60,0.3)]"
                   }`}
                 >
+                  {/* Accent edge on the open card */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-[#F2B544] to-[#C26445] transition-opacity duration-300 ${
+                      isOpen ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
                   <h3>
                     <button
                       id={btnId}
@@ -186,18 +193,20 @@ export default function FaqSection({
                       aria-controls={panelId}
                       onClick={() => toggle(i)}
                       style={{ fontFamily: HEADING_FONT }}
-                      className={`flex w-full items-center justify-between gap-4 px-4 py-4 text-left text-sm font-semibold leading-6 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#C26445] sm:px-5 sm:text-base ${
-                        isOpen ? "bg-[#C26445] text-white" : "text-[#1F2C3C] hover:text-[#C26445]"
-                      }`}
+                      className="group flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold leading-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#C26445] sm:px-6 sm:text-[15px]"
                     >
                       <span>{item.question}</span>
                       <span
                         aria-hidden="true"
-                        className={`shrink-0 text-2xl font-light leading-none transition-transform duration-300 ${
-                          isOpen ? "rotate-45 text-white" : "text-[#C26445]"
+                        className={`flex size-8 shrink-0 items-center justify-center rounded-full border transition duration-300 ${
+                          isOpen
+                            ? "rotate-45 border-transparent bg-gradient-to-br from-[#F2B544] to-[#C26445] text-white"
+                            : "border-[#455A65]/15 bg-white text-[#C26445] group-hover:border-[#C26445]/50"
                         }`}
                       >
-                        +
+                        <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                          <path d="M8 2.5v11M2.5 8h11" />
+                        </svg>
                       </span>
                     </button>
                   </h3>
@@ -210,7 +219,9 @@ export default function FaqSection({
                     }`}
                   >
                     <div className="min-h-0 overflow-hidden">
-                      <div className="max-w-2xl px-4 pb-5 pt-4 text-sm leading-6 text-[#455A65] sm:px-5">{item.answer}</div>
+                      <div className="mx-5 max-w-2xl border-t border-[#455A65]/10 pb-5 pt-4 text-sm leading-6 text-[#455A65] sm:mx-6">
+                        {item.answer}
+                      </div>
                     </div>
                   </div>
                 </div>

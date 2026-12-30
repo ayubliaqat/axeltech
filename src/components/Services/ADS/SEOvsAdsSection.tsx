@@ -233,7 +233,7 @@ export default function SEOvsAdsSection() {
     <section
       aria-labelledby="vs-heading"
       style={{ fontFamily: BODY_FONT }}
-      className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20"
+      className="bg-white px-4 py-6 sm:px-6 lg:px-8 lg:py-8"
     >
       <style>{CSS}</style>
       <div className="mx-auto max-w-6xl">
@@ -306,12 +306,6 @@ export default function SEOvsAdsSection() {
             immediate results.
           </p>
         </div>
-        <p
-          style={{ fontFamily: HEADING_FONT }}
-          className="mt-6 text-center text-lg font-extrabold text-[#1F2C3C]"
-        >
-          Axel<span className="text-[#C26445]">Tech</span>
-        </p>
       </div>
     </section>
   );

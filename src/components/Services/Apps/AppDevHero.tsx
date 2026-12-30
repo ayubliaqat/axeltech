@@ -49,6 +49,20 @@ function useTyping() {
   return { tick: done ? TOTAL : tick, done };
 }
 
+function useClock() {
+  const [time, setTime] = useState("9:41");
+
+  useEffect(() => {
+    const update = () =>
+      setTime(new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/i, ""));
+    update();
+    const id = window.setInterval(update, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return time;
+}
+
 const anim = (name: string, delay: number, duration = 0.8) => ({
   animation: `${name} ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s both`,
 });
@@ -72,18 +86,18 @@ function Screen({ view, delay }: { view: 1 | 2 | 3; delay: number }) {
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#F5F7F9] text-left text-[#1F2C3C] [container-type:inline-size]">
-      <div className="flex h-full flex-col gap-[0.8em] p-[1em] pt-[1.6em] leading-tight" style={{ fontSize: "7cqw" }}>
-        <b className="text-[1.2em]" style={anim("wd-drop", delay)}>{title}</b>
-        <div className="rounded-[0.9em] bg-gradient-to-br from-[#C26445] to-[#1F2C3C] px-[1em] py-[1.8em] font-bold text-white" style={anim("wd-slide", delay + 0.15)}>
+      <div className="flex h-full flex-col gap-[0.8em] px-[1em] pb-[2em] pt-[3.4em] leading-tight" style={{ fontSize: "7cqw" }}>
+        <span className="text-[1.15em] font-semibold" style={anim("wd-drop", delay)}>{title}</span>
+        <div className="rounded-[0.9em] bg-gradient-to-br from-[#C26445] to-[#1F2C3C] px-[1em] py-[1.6em] font-medium text-white" style={anim("wd-slide", delay + 0.12)}>
           {banner}
         </div>
         {rows.map((row, i) => (
-          <div key={row} className="flex items-center gap-[0.7em] rounded-[0.7em] border border-[#E3E9ED] bg-white p-[0.8em]" style={anim("wd-rise", delay + 0.3 + i * 0.12)}>
+          <div key={row} className="flex items-center gap-[0.7em] rounded-[0.7em] border border-[#E3E9ED] bg-white p-[0.7em]" style={anim("wd-rise", delay + 0.24 + i * 0.1)}>
             <span className="h-[1.4em] w-[1.4em] rounded-[0.4em] bg-[#F2B544]" />
             <span className="text-[0.9em]">{row}</span>
           </div>
         ))}
-        <span className="mt-auto rounded-full bg-[#1F2C3C] py-[0.8em] text-center text-[0.9em] font-bold text-white" style={anim("wd-rise", delay + 0.7)}>
+        <span className="mt-auto rounded-full bg-[#1F2C3C] py-[0.8em] text-center text-[0.9em] font-medium text-white" style={anim("wd-rise", delay + 0.55)}>
           {button}
         </span>
       </div>
@@ -96,13 +110,53 @@ function Screen({ view, delay }: { view: 1 | 2 | 3; delay: number }) {
   );
 }
 
+function Device({ view, delay, time }: { view: 1 | 2 | 3; delay: number; time: string }) {
+  return (
+    <div className="relative [container-type:inline-size]">
+      {/* Side buttons */}
+      <span className="absolute -left-[1.5%] top-[18%] h-[6%] w-[2%] rounded-l bg-[#6E808C]" />
+      <span className="absolute -left-[1.5%] top-[27%] h-[10%] w-[2%] rounded-l bg-[#6E808C]" />
+      <span className="absolute -right-[1.5%] top-[24%] h-[14%] w-[2%] rounded-r bg-[#6E808C]" />
+
+      {/* Metal frame and black bezel */}
+      <div className="rounded-[17cqw] bg-gradient-to-br from-[#D5DCE2] via-[#3A4854] to-[#8A9AA5] p-[1.2cqw] shadow-2xl shadow-black/60">
+        <div className="rounded-[16cqw] bg-[#05080C] p-[2.6cqw]">
+          <div className="relative aspect-[9/19.5] overflow-hidden rounded-[13.5cqw] bg-[#F5F7F9]">
+            <Screen view={view} delay={delay} />
+
+            {/* Status bar, island and home indicator */}
+            <div className="absolute inset-x-0 top-0 flex h-[13cqw] items-center justify-between px-[7cqw] text-[5cqw] font-semibold text-[#1F2C3C]">
+              <span className="tabular-nums">{time}</span>
+              <svg viewBox="0 0 34 12" className="w-[13cqw]" fill="currentColor">
+                <path d="M0 8h2v4H0zM4 5h2v7H4zM8 2h2v10H8z" />
+                <rect x="15" y="1" width="16" height="10" rx="3" fill="none" stroke="currentColor" />
+                <rect x="17" y="3" width="10" height="6" rx="1" />
+                <rect x="32" y="4" width="2" height="4" rx="1" />
+              </svg>
+            </div>
+            <span className="absolute left-1/2 top-[3cqw] flex h-[8cqw] w-[29cqw] -translate-x-1/2 items-center justify-end rounded-full bg-[#05080C] pr-[2cqw]">
+              <span className="h-[3.5cqw] w-[3.5cqw] rounded-full bg-[#16283F]" />
+            </span>
+            <span className="absolute bottom-[2cqw] left-1/2 h-[1.4cqw] w-[36cqw] -translate-x-1/2 rounded-full bg-[#1F2C3C]" />
+
+            {/* Glass reflection */}
+            <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,transparent_55%,rgba(255,255,255,0.14)_55%,transparent_80%)]" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const PHONES = [
-  { view: 2, place: "left-[2%] top-[14%] w-[30%]", from: "wd-from-left", delay: 0.9 },
-  { view: 1, place: "left-[33%] top-0 w-[34%] z-10", from: "wd-flip", delay: 0.45 },
-  { view: 3, place: "right-[2%] top-[14%] w-[30%]", from: "wd-from-right", delay: 1.2 },
+  { view: 2, place: "left-[2%] top-[14%] w-[30%]", from: "wd-from-left", delay: 0.6 },
+  { view: 1, place: "left-[33%] top-0 w-[34%] z-10", from: "wd-flip", delay: 0.35 },
+  { view: 3, place: "right-[2%] top-[14%] w-[30%]", from: "wd-from-right", delay: 0.75 },
 ] as const;
 
 function Showcase() {
+  const time = useClock();
+
   return (
     <div
       className="absolute inset-0 flex items-center [perspective:1200px]"
@@ -112,10 +166,8 @@ function Showcase() {
       <div className="relative aspect-[10/8] w-full" aria-hidden="true">
         {PHONES.map((p) => (
           <div key={p.view} className={`absolute ${p.place}`} style={anim(p.from, p.delay, 1.1)}>
-            <div style={{ animation: `wd-float ${4 + p.view * 0.4}s ease-in-out 2.4s infinite` }}>
-              <div className="aspect-[9/19] overflow-hidden rounded-[1.4rem] border-[5px] border-[#17212D] shadow-2xl shadow-black/60">
-                <Screen view={p.view} delay={p.delay + 0.4} />
-              </div>
+            <div style={{ animation: `wd-float ${5 + p.view * 0.4}s ease-in-out ${p.delay + 1.1}s infinite` }}>
+              <Device view={p.view} delay={p.delay + 0.35} time={time} />
             </div>
           </div>
         ))}
@@ -167,13 +219,13 @@ function MonitorScreen({ scene, t }: { scene: number; t: number }) {
       {["App Store", "Google Play"].map((store, i) => (
         <g key={store} style={show(t >= i * 60)}>
           <rect x={172 + i * 156} y="100" width="140" height="70" rx="10" fill="#1B2836" stroke="#F2B544" />
-          <text x={242 + i * 156} y="130" textAnchor="middle" fontSize="13" fontWeight="700" fill="#FFFFFF">{store}</text>
+          <text x={242 + i * 156} y="130" textAnchor="middle" fontSize="13" fontWeight="600" fill="#FFFFFF">{store}</text>
           <text x={242 + i * 156} y="152" textAnchor="middle" fontSize="10.5" fill="#9BD0A5" style={show(t >= 90 + i * 40)}>✓ Submitted</text>
         </g>
       ))}
       <g style={show(t >= 170)}>
         <rect x="245" y="196" width="150" height="30" rx="15" fill="#F2B544" />
-        <text x="320" y="215" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#111A24">Ready to launch</text>
+        <text x="320" y="215" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#111A24">Ready to launch</text>
       </g>
     </g>
   );
@@ -208,7 +260,9 @@ function RobotScene({ tick }: { tick: number }) {
         <text x="320" y="64" textAnchor="middle" fill="#C9D3DA" fontSize="11">{TABS[scene]}</text>
 
         <g clipPath="url(#wd-code-clip)">
-          <MonitorScreen scene={scene} t={t} />
+          <g key={scene} style={{ animation: "wd-fade 0.5s ease-out both" }}>
+            <MonitorScreen scene={scene} t={t} />
+          </g>
         </g>
       </g>
 
@@ -264,15 +318,14 @@ export default function AppDevHero() {
         @keyframes wd-float { 50% { transform: translateY(-6px); } }
         @keyframes wd-type { 50% { transform: translateY(-4px); } }
         @keyframes wd-bob { 50% { transform: translateY(-2px); } }
-        @keyframes wd-blink { 50% { opacity: 0; } }
-        @keyframes wd-flip { from { opacity: 0; transform: translateY(60px) rotateX(55deg) scale(0.7); filter: blur(8px); } }
-        @keyframes wd-from-left { from { opacity: 0; transform: translateX(-60%) rotate(-14deg); } }
-        @keyframes wd-from-right { from { opacity: 0; transform: translateX(80%) rotate(16deg); } }
-        @keyframes wd-drop { from { opacity: 0; transform: translateY(-120%); } }
-        @keyframes wd-slide { from { opacity: 0; transform: translateX(-30%); } }
-        @keyframes wd-zoom { from { opacity: 0; transform: scale(0.4); } }
-        @keyframes wd-grow { from { transform: scaleY(0); } }
-        @keyframes wd-rise { from { opacity: 0; transform: translateY(80%); } }
+        @keyframes wd-fade { from { opacity: 0; } }
+        @keyframes wd-flip { from { opacity: 0; transform: translateY(48px) rotateX(35deg) scale(0.85); } }
+        @keyframes wd-from-left { from { opacity: 0; transform: translateX(45%) rotate(-6deg) scale(0.9); } }
+        @keyframes wd-from-right { from { opacity: 0; transform: translateX(-45%) rotate(6deg) scale(0.9); } }
+        @keyframes wd-drop { from { opacity: 0; transform: translateY(-60%); } }
+        @keyframes wd-slide { from { opacity: 0; transform: translateX(-20%); } }
+        @keyframes wd-zoom { from { opacity: 0; transform: scale(0.92); } }
+        @keyframes wd-rise { from { opacity: 0; transform: translateY(50%); } }
         @media (prefers-reduced-motion: reduce) {
           .wd-root, .wd-root * { animation: none !important; transition: none !important; }
         }
@@ -282,27 +335,27 @@ export default function AppDevHero() {
         <div className="text-center md:text-left">
           <h1
             style={{ fontFamily: HEADING_FONT }}
-            className="text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-5xl"
+            className="text-2xl font-semibold leading-[1.2] tracking-tight text-white sm:text-3xl lg:text-4xl"
           >
             Mobile Apps People
             <span className="block text-[#F2B544]">Keep Using</span>
           </h1>
 
-          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-slate-200 sm:text-[15px] md:mx-0">
+          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-slate-200 md:mx-0">
             We design and build iOS and Android apps that are easy to use, then
             help you launch and keep them up to date.
           </p>
 
-          <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
+          <div className="mt-9 flex flex-wrap justify-center gap-3 md:justify-start">
             <Link
               href="/contact-us"
-              className="inline-flex h-11 items-center justify-center rounded-full bg-[#F2B544] px-6 text-sm font-bold text-[#1F2C3C] transition hover:-translate-y-0.5 hover:bg-[#E8925A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B544]"
+              className="inline-flex h-10 items-center justify-center rounded-full bg-[#F2B544] px-5 text-[13px] font-semibold text-[#1F2C3C] transition duration-300 hover:-translate-y-0.5 hover:bg-[#E8925A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B544]"
             >
               Get Started
             </Link>
             <Link
               href="/book-a-meeting"
-              className="inline-flex h-11 items-center justify-center rounded-full border border-white/35 px-6 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-[#F2B544] hover:text-[#F2B544] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B544]"
+              className="inline-flex h-10 items-center justify-center rounded-full border border-white/35 px-5 text-[13px] font-medium text-white transition duration-300 hover:-translate-y-0.5 hover:border-[#F2B544] hover:text-[#F2B544] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B544]"
             >
               Book a Meeting
             </Link>
@@ -314,7 +367,7 @@ export default function AppDevHero() {
             {CARDS.map((c) => (
               <li
                 key={c.label}
-                className={`flex items-center gap-2 whitespace-nowrap rounded-lg bg-white px-2.5 py-2 text-[11px] font-semibold text-[#1F2C3C] shadow-lg shadow-black/20 transition-all duration-500 ${
+                className={`flex items-center gap-2 whitespace-nowrap rounded-lg bg-white px-2.5 py-2 text-[11px] font-medium text-[#1F2C3C] shadow-lg shadow-black/20 transition-all duration-700 ease-out ${
                   progress >= c.unlockAt ? "translate-x-0 opacity-100" : "-translate-x-6 opacity-0"
                 }`}
               >
@@ -327,8 +380,8 @@ export default function AppDevHero() {
           <div className="relative aspect-[10/8] w-full min-w-0 sm:flex-1">
             <div
               aria-hidden={done}
-              className={`absolute inset-0 transition-all duration-700 ${
-                done ? "pointer-events-none invisible scale-90 opacity-0 blur-md delay-500" : ""
+              className={`absolute inset-0 transition-all duration-700 ease-in-out ${
+                done ? "pointer-events-none invisible scale-95 opacity-0" : ""
               }`}
             >
               <RobotScene tick={tick} />

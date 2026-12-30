@@ -1,391 +1,350 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 const HEADING = "var(--font-manrope), Manrope, sans-serif";
 const BODY = "var(--font-inter), Inter, system-ui, sans-serif";
-const INK = "#1F2C3C";
-const SLATE = "#455A65";
-const AMBER = "#F2B544";
-const RUST = "#C26445";
 
 const CARD =
-  "rounded-2xl border border-[#DCE3EA] bg-white p-4 shadow-[0_12px_28px_-18px_rgba(31,44,60,0.28),0_2px_6px_rgba(31,44,60,0.05)] transition duration-200 hover:-translate-y-0.5 hover:border-[#F2B544]";
+  "flex flex-col rounded-2xl border border-[#DCE3EA] bg-gradient-to-b from-white to-[#F7F9FB] p-4 shadow-[inset_0_1.5px_0_rgba(255,255,255,1),inset_0_-2px_4px_rgba(31,44,60,0.05),0_12px_26px_-14px_rgba(31,44,60,0.18),0_2px_6px_rgba(31,44,60,0.04)] transition duration-300 hover:-translate-y-0.5 hover:border-[#F2B544]/70";
 
-// Sample figures for illustration: replace with real data
-const POINTS = [
-  { value: 12480, suffix: "", text: "Reach people actively searching for your services right now", color: RUST, tint: "#FDF1EC" },
-  { value: 1420, suffix: "", text: "Generate leads and calls while SEO builds authority", color: AMBER, tint: "#FEF7E6" },
-  { value: 120, prefix: "$", suffix: "/day", text: "Control spend with daily budgets and pause rules", color: INK, tint: "#EEF2F6" },
-  { value: 865, suffix: "", text: "Track every call, form fill, and revenue event", color: SLATE, tint: "#EDF2F5" },
-  { value: 38, suffix: " keywords", text: "Scale winning keywords without guessing", color: RUST, tint: "#FDF1EC" },
-] as const;
+const TILE =
+  "rounded-xl border border-[#DCE3EA] bg-gradient-to-b from-white to-[#F3F6F9] shadow-[inset_0_1px_0_rgba(255,255,255,1),0_4px_10px_-5px_rgba(31,44,60,0.14)]";
 
-const LEADS = [12, 16, 24, 22, 32, 46, 48, 62, 70, 98, 108, 122];
-const DEALS = [6, 9, 15, 14, 20, 29, 30, 40, 46, 61, 67, 76];
-const CONFIRMS = [8, 11, 17, 16, 24, 34, 36, 47, 54, 72, 79, 89];
-const BOOKINGS = [5, 7, 11, 11, 16, 22, 24, 31, 36, 48, 53, 61];
-const CLOSED = [3, 5, 8, 8, 11, 16, 17, 22, 26, 34, 38, 44];
-
-const KPIS = [
-  { label: "Total leads", value: 1420, delta: "+68%", series: LEADS, stroke: RUST, badgeBg: "#FDF1EC", badgeFg: RUST },
-  { label: "Confirmations", value: 865, delta: "+96%", series: CONFIRMS, stroke: AMBER, badgeBg: "#FEF7E6", badgeFg: INK },
-  { label: "Bookings", value: 512, delta: "+82%", series: BOOKINGS, stroke: INK, badgeBg: "#EEF2F6", badgeFg: INK },
-  { label: "Deals done", value: 340, delta: "+44%", series: CLOSED, stroke: SLATE, badgeBg: "#EDF2F5", badgeFg: SLATE },
-] as const;
-
-const CHANNELS = [
-  ["Social", 92, 64],
-  ["Search", 80, 58],
-  ["Video", 46, 32],
-  ["Retargeting", 50, 29],
-] as const;
-
-const CAMPAIGNS = [
-  { name: "Meta lead gen", spend: "$4,200", leads: "689 leads", cpl: "$6.10 CPL", growth: "+52%", accent: RUST },
-  { name: "Google Search, high intent", spend: "$3,800", leads: "498 leads", cpl: "$7.63 CPL", growth: "+41%", accent: AMBER },
-  { name: "YouTube retargeting", spend: "$2,100", leads: "233 leads", cpl: "$9.01 CPL", growth: "+36%", accent: INK },
-] as const;
-
-const line = (data: readonly number[]) =>
-  data.map((v, i) => `${(i * 400) / 11},${130 - v}`).join(" ");
-
-export default function AdsGrowthSection() {
-  const ref = useRef<HTMLElement>(null);
-  const [p, setP] = useState(0);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let raf = 0;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        io.disconnect();
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          setP(1);
-          return;
-        }
-        const start = performance.now();
-        const step = (now: number) => {
-          const t = Math.min(1, Math.max(0, (now - start) / 1900));
-          setP(1 - Math.pow(1 - t, 3));
-          if (t < 1) raf = requestAnimationFrame(step);
-        };
-        raf = requestAnimationFrame(step);
-      },
-      { threshold: 0.1 }
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  const num = (v: number) => Math.round(v * p).toLocaleString("en-US");
-
+export default function HowAdsGrowLeads() {
   return (
     <section
-      ref={ref}
-      aria-labelledby="ads-growth-heading"
-      style={{ fontFamily: BODY, color: INK }}
-      className="overflow-hidden bg-white"
+      aria-labelledby="how-ads-grow-heading"
+      style={{ fontFamily: BODY }}
+      className="w-full bg-white py-4 text-[#1F2C3C] sm:py-6"
     >
-      <style>{`
-        .an-ring { animation: anRing 1.6s ease-in-out infinite; }
-        @keyframes anRing { 0%,40%,100% { rotate: 0deg } 8%,24% { rotate: -14deg } 16%,32% { rotate: 14deg } }
-        @media (prefers-reduced-motion: reduce) { .an-ring { animation: none } }
-      `}</style>
-
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 lg:py-14">
-        <header className="mx-auto max-w-2xl text-center">
-          <span
-            className="inline-flex items-center gap-2 rounded-full border border-[#F2B544]/50 bg-[#FEF7E6] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em]"
-            style={{ color: INK }}
-          >
-            <span className="h-1.5 w-1.5 rounded-full" style={{ background: RUST }} />
-            Paid Acquisition
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+        <header className="mx-auto mb-10 max-w-2xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#F2B544]/50 bg-[#FEF7E6] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#1F2C3C]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#C26445]" />
+            Why Run Ads
           </span>
           <h2
-            id="ads-growth-heading"
+            id="how-ads-grow-heading"
             style={{ fontFamily: HEADING }}
-            className="mt-2.5 text-3xl font-extrabold tracking-tight sm:text-4xl"
+            className="mt-3 text-3xl font-extrabold tracking-tight text-[#1F2C3C] sm:text-4xl"
           >
-            How ads help your business grow
+            How ads help you grow leads
           </h2>
-          <p className="mt-2 text-sm" style={{ color: SLATE }}>
-            Compound demand across search, social, and video with clear attribution from click to closed deal.
+          <p className="mt-2.5 text-sm leading-relaxed text-[#455A65] sm:text-base">
+            Put your business in front of ready-to-buy customers, control your spend, and turn clicks into real enquiries.
           </p>
         </header>
 
-        <ul className="mt-7 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
-          {POINTS.map((pt) => (
-            <li
-              key={pt.text}
-              className="relative overflow-hidden rounded-2xl border border-[#DCE3EA] bg-white p-4 shadow-[0_10px_24px_-18px_rgba(31,44,60,0.3)]"
-            >
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-1.5"
-                style={{ background: pt.color }}
-              />
-              <div className="flex items-center justify-between gap-2">
-                <div
-                  style={{ fontFamily: HEADING }}
-                  className="text-2xl font-extrabold tracking-tight tabular-nums"
-                >
-                  {"prefix" in pt ? pt.prefix : ""}
-                  {num(pt.value)}
-                  <span className="ml-1 text-[11px] font-semibold" style={{ color: SLATE }}>
-                    {pt.suffix}
-                  </span>
+        {/* Asymmetric Embossed Bento Grid matching reference image */}
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          {/* LEFT AREA (6 cols): 2 top cards, 1 large center card, 2 bottom cards */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
+            {/* Top-Left 1 */}
+            <article className={CARD}>
+              <div className={`${TILE} p-3`}>
+                <div className="mb-2 flex items-center gap-1">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#C26445]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#F2B544]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#455A65]" />
                 </div>
-                <span
-                  aria-hidden="true"
-                  className="h-2.5 w-2.5 shrink-0 rounded-full"
-                  style={{ background: pt.color }}
-                />
+                <div className="flex items-center gap-2 rounded-lg border border-[#1F2C3C]/10 bg-white px-2.5 py-1.5 text-[10px] font-medium text-[#455A65]">
+                  <span>🔍</span>
+                  <span>best service near me</span>
+                </div>
+                <div className="mt-2 h-2 w-4/5 rounded-full bg-[#1F2C3C]/15" />
+                <div className="mt-1.5 h-2 w-1/2 rounded-full bg-[#F2B544]/60" />
               </div>
-              <div
-                className="mt-2.5 rounded-xl px-2.5 py-2 text-xs font-medium leading-snug"
-                style={{ background: pt.tint, color: INK }}
-              >
-                {pt.text}
-              </div>
-            </li>
-          ))}
-        </ul>
+              <h3 style={{ fontFamily: HEADING }} className="mt-3 text-sm font-bold text-[#1F2C3C]">
+                Instant visibility
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#455A65]">
+                Appear at the top immediately instead of waiting months for organic rankings.
+              </p>
+            </article>
 
-        <div className="relative mt-9 rounded-3xl border border-[#DCE3EA] bg-white p-4 shadow-[0_18px_44px_-28px_rgba(31,44,60,0.28)] sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6EBF0] pb-3">
-            <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#C26445]" />
-              <span style={{ fontFamily: HEADING }} className="text-sm font-extrabold">
-                Advertising growth dashboard
-              </span>
-            </div>
-            <span
-              className="rounded-full bg-[#FEF7E6] px-3 py-0.5 text-[11px] font-bold"
-              style={{ color: INK }}
-            >
-              Sample data · 12-month view
-            </span>
+            {/* Top-Left 2 */}
+            <article className={CARD}>
+              <div className="space-y-2">
+                <div className={`${TILE} flex items-center gap-2 p-2.5`}>
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#1F2C3C] text-[10px] font-bold text-white">
+                    ✓
+                  </span>
+                  <div className="flex-1 space-y-1">
+                    <div className="text-[10px] font-bold text-[#1F2C3C]">Daily cap active</div>
+                    <div className="h-1.5 w-3/4 rounded-full bg-[#1F2C3C]/12" />
+                  </div>
+                </div>
+                <div className={`${TILE} flex items-center gap-2 p-2.5`}>
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#C26445] text-[10px] font-bold text-white">
+                    ✕
+                  </span>
+                  <div className="flex-1 space-y-1">
+                    <div className="text-[10px] font-bold text-[#1F2C3C]">Wasted clicks blocked</div>
+                    <div className="h-1.5 w-2/3 rounded-full bg-[#1F2C3C]/12" />
+                  </div>
+                </div>
+              </div>
+              <h3 style={{ fontFamily: HEADING }} className="mt-3 text-sm font-bold text-[#1F2C3C]">
+                Full budget control
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#455A65]">
+                Set daily limits and pause anytime so you never overspend.
+              </p>
+            </article>
+
+            {/* Large Middle Card */}
+            <article className={`${CARD} sm:col-span-2`}>
+              <div className="rounded-xl border border-[#DCE3EA] bg-white p-3.5 shadow-sm">
+                <div className="mb-3 flex items-center justify-between border-b border-[#EEF2F6] pb-2">
+                  <div className="flex items-center gap-1.5">
+                    <span className="h-2 w-2 rounded-full bg-[#C26445]" />
+                    <span className="h-2 w-2 rounded-full bg-[#F2B544]" />
+                    <span className="h-2 w-2 rounded-full bg-[#455A65]" />
+                  </div>
+                  <span className="text-[10px] font-semibold text-[#455A65]">Ad → Landing Page → Lead</span>
+                  <span className="h-3 w-7 rounded-full bg-[#1F2C3C]" />
+                </div>
+
+                <div className="grid grid-cols-12 items-center gap-3">
+                  <div className="col-span-4 space-y-2 rounded-lg border border-[#EEF2F6] bg-[#FAFBFD] p-2.5">
+                    <span className="inline-block rounded bg-[#FEF7E6] px-1.5 py-0.5 text-[9px] font-bold text-[#1F2C3C]">
+                      1. Ad Click
+                    </span>
+                    <div className="h-2 w-full rounded bg-[#1F2C3C]/15" />
+                    <div className="h-2 w-3/4 rounded bg-[#1F2C3C]/10" />
+                  </div>
+                  <div className="col-span-4 space-y-2 rounded-lg border border-dashed border-[#C26445]/50 bg-[#FDF1EC]/50 p-2.5">
+                    <span className="inline-block rounded bg-[#C26445] px-1.5 py-0.5 text-[9px] font-bold text-white">
+                      2. Clear Offer
+                    </span>
+                    <div className="h-2 w-full rounded bg-[#1F2C3C]/15" />
+                    <div className="h-2 w-2/3 rounded bg-[#1F2C3C]/10" />
+                  </div>
+                  <div className="col-span-4 flex flex-col items-center justify-center rounded-lg border border-[#EEF2F6] bg-[#FAFBFD] p-2.5 text-center">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F2B544] text-sm font-bold text-[#1F2C3C]">
+                      ✓
+                    </span>
+                    <span className="mt-1.5 text-[10px] font-bold text-[#1F2C3C]">3. Enquiry</span>
+                  </div>
+                </div>
+              </div>
+              <h3 style={{ fontFamily: HEADING }} className="mt-3 text-base font-bold text-[#1F2C3C]">
+                Direct path from search to enquiry
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#455A65]">
+                Every ad sends high-intent visitors to a focused page built to capture calls, WhatsApp messages, and form fills.
+              </p>
+            </article>
+
+            {/* Bottom-Left 1 */}
+            <article className={CARD}>
+              <div className={`${TILE} p-2.5`}>
+                <svg viewBox="0 0 120 38" className="h-9 w-full" aria-hidden="true">
+                  <path
+                    d="M4 32 L32 22 L58 26 L88 12 L116 6"
+                    fill="none"
+                    stroke="#C26445"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="116" cy="6" r="3" fill="#F2B544" />
+                </svg>
+              </div>
+              <h3 style={{ fontFamily: HEADING }} className="mt-3 text-sm font-bold text-[#1F2C3C]">
+                Faster results
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#455A65]">
+                Bring in leads right away while long-term SEO builds momentum.
+              </p>
+            </article>
+
+            {/* Bottom-Left 2 */}
+            <article className={CARD}>
+              <div className="flex items-center gap-2">
+                <div className={`${TILE} flex h-12 w-12 shrink-0 items-center justify-center text-[#1F2C3C]`}>
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                  </svg>
+                </div>
+                <div className="flex-1 space-y-1.5">
+                  <div className={`${TILE} flex items-center gap-1.5 px-2 py-1 text-[10px] font-semibold text-[#1F2C3C]`}>
+                    <span className="h-2 w-2 rounded-sm bg-[#1F2C3C]" /> Search
+                  </div>
+                  <div className={`${TILE} flex items-center gap-1.5 px-2 py-1 text-[10px] font-semibold text-[#1F2C3C]`}>
+                    <span className="h-2 w-2 rounded-sm bg-[#C26445]" /> Social &amp; Video
+                  </div>
+                </div>
+              </div>
+              <h3 style={{ fontFamily: HEADING }} className="mt-3 text-sm font-bold text-[#1F2C3C]">
+                Multi-channel reach
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#455A65]">
+                Stay in front of buyers across Search, Maps, and social feeds.
+              </p>
+            </article>
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {KPIS.map((kpi) => (
-              <div key={kpi.label} className={CARD}>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold" style={{ color: SLATE }}>
-                    {kpi.label}
+          {/* MIDDLE COLUMN (3 cols): 2 stacked vertical cards */}
+          <div className="grid grid-cols-1 gap-4 lg:col-span-3">
+            {/* Upper Tall Card */}
+            <article className={`${CARD} justify-between`}>
+              <div>
+                <div className="mb-3 flex items-center gap-2">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#1F2C3C] text-[10px] font-bold text-white">
+                    1
                   </span>
-                  <span
-                    className="rounded-full px-2 py-0.5 text-[11px] font-bold"
-                    style={{ background: kpi.badgeBg, color: kpi.badgeFg }}
-                  >
-                    {kpi.delta}
+                  <div className="h-2 flex-1 rounded-full bg-[#1F2C3C]/12" />
+                </div>
+                <div className={`${TILE} p-3`}>
+                  <div className="mb-2 flex h-16 items-center justify-center rounded-lg border border-dashed border-[#CBD5E1] bg-white">
+                    <svg viewBox="0 0 24 24" className="h-7 w-7 text-[#1F2C3C]" fill="none" stroke="currentColor" strokeWidth="1.7">
+                      <circle cx="11" cy="11" r="8" />
+                      <path d="m21 21-4.3-4.3" />
+                    </svg>
+                  </div>
+                  <div className="space-y-1.5">
+                    <div className="flex items-center gap-2 rounded-md bg-[#FDF1EC] p-1.5">
+                      <span className="h-3 w-3 rounded bg-[#C26445]" />
+                      <span className="h-1.5 flex-1 rounded-full bg-[#1F2C3C]/15" />
+                    </div>
+                    <div className="flex items-center gap-2 rounded-md bg-[#FEF7E6] p-1.5">
+                      <span className="h-3 w-3 rounded bg-[#F2B544]" />
+                      <span className="h-1.5 flex-1 rounded-full bg-[#1F2C3C]/15" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-4">
+                <h3 style={{ fontFamily: HEADING }} className="text-sm font-bold text-[#1F2C3C]">
+                  Reach ready buyers
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#455A65]">
+                  Target people who are actively looking for your exact service right now—not cold audiences.
+                </p>
+              </div>
+            </article>
+
+            {/* Lower Tall Card */}
+            <article className={`${CARD} justify-between`}>
+              <div>
+                <div className="mb-3 flex items-center gap-2">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#C26445] text-[10px] font-bold text-white">
+                    2
                   </span>
+                  <div className="h-2 w-20 rounded-full bg-[#1F2C3C]/12" />
                 </div>
-                <div
-                  style={{ fontFamily: HEADING }}
-                  className="mt-1.5 text-2xl font-extrabold tabular-nums"
-                >
-                  {num(kpi.value)}
-                </div>
-                <div className="mt-2.5 rounded-xl bg-[#F8FAFC] px-2 py-1.5">
-                  <svg
-                    viewBox="0 0 400 130"
-                    preserveAspectRatio="none"
-                    className="h-8 w-full"
-                    aria-hidden="true"
-                  >
-                    <polyline
-                      points={line(kpi.series)}
-                      fill="none"
-                      stroke={kpi.stroke}
-                      strokeWidth="8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      pathLength={1}
-                      strokeDasharray="1"
-                      strokeDashoffset={1 - p}
-                    />
+                <div className="relative flex h-28 items-center justify-center rounded-xl border border-[#DCE3EA] bg-white">
+                  <span className="absolute left-5 top-5 h-7 w-7 rotate-12 rounded-md bg-[#F2B544]/85" />
+                  <span className="absolute bottom-5 right-5 h-8 w-8 -rotate-12 rounded-md bg-[#1F2C3C]" />
+                  <svg viewBox="0 0 24 24" className="relative z-10 h-10 w-10 text-[#1F2C3C]" fill="none" stroke="currentColor" strokeWidth="1.6">
+                    <path d="M12 20V10M18 20V4M6 20v-4" />
                   </svg>
                 </div>
               </div>
-            ))}
+              <div className="mt-4">
+                <h3 style={{ fontFamily: HEADING }} className="text-sm font-bold text-[#1F2C3C]">
+                  Scale what converts
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#455A65]">
+                  Double down on the ads and keywords that bring real phone calls and drop the rest.
+                </p>
+              </div>
+            </article>
           </div>
 
-          <div className="mt-3 grid gap-3 lg:grid-cols-[2fr_1fr]">
-            <div className={CARD}>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span style={{ fontFamily: HEADING }} className="text-sm font-extrabold">
-                  Leads and conversions
-                </span>
-                <span className="flex items-center gap-3 text-xs font-semibold">
-                  <span className="flex items-center gap-1.5 rounded-full bg-[#FDF1EC] px-2.5 py-0.5" style={{ color: RUST }}>
-                    <span className="h-2 w-2 rounded-full" style={{ background: RUST }} />
-                    Leads
-                  </span>
-                  <span className="flex items-center gap-1.5 rounded-full bg-[#EEF2F6] px-2.5 py-0.5" style={{ color: INK }}>
-                    <span className="h-2 w-2 rounded-full" style={{ background: INK }} />
-                    Deals
-                  </span>
-                </span>
+          {/* RIGHT COLUMN (3 cols): 4 compact stacked reason cards */}
+          <div className="grid grid-cols-1 gap-4 lg:col-span-3">
+            <article className={CARD}>
+              <div className="flex items-center gap-3">
+                <div className={`${TILE} flex h-11 w-11 shrink-0 items-center justify-center text-[#C26445]`}>
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.9">
+                    <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 style={{ fontFamily: HEADING }} className="text-xs font-bold text-[#1F2C3C]">
+                    Local targeting
+                  </h3>
+                  <p className="mt-0.5 text-[11px] leading-snug text-[#455A65]">
+                    Only show ads in cities and areas you serve.
+                  </p>
+                </div>
               </div>
-              <div className="mt-3 rounded-xl border border-[#EEF2F6] bg-[#FAFBFD] p-2.5">
-                <svg
-                  viewBox="0 0 400 135"
-                  className="w-full"
-                  role="img"
-                  aria-label="Sample chart of leads and deals rising over twelve months"
-                >
-                  {[10, 50, 90, 130].map((y) => (
-                    <line
-                      key={y}
-                      x1="0"
-                      x2="400"
-                      y1={y}
-                      y2={y}
-                      stroke="#E2E8F0"
-                      strokeDasharray="3 4"
-                    />
-                  ))}
-                  {[
-                    [LEADS, RUST],
-                    [DEALS, INK],
-                  ].map(([data, color]) => (
-                    <g key={color as string}>
-                      <polygon
-                        points={`0,130 ${line(data as number[])} 400,130`}
-                        fill={color as string}
-                        opacity={0.14 * p}
-                      />
-                      <polyline
-                        points={line(data as number[])}
-                        fill="none"
-                        stroke={color as string}
-                        strokeWidth="2.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        pathLength={1}
-                        strokeDasharray="1"
-                        strokeDashoffset={1 - p}
-                      />
-                    </g>
-                  ))}
-                  <circle
-                    className="animate-pulse"
-                    cx="400"
-                    cy={130 - LEADS[11]}
-                    r="5"
-                    fill={RUST}
-                    opacity={p}
+            </article>
+
+            <article className={CARD}>
+              <div className="flex items-center gap-3">
+                <div className={`${TILE} flex h-11 w-11 shrink-0 items-center justify-center text-[#1F2C3C]`}>
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.9">
+                    <path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 style={{ fontFamily: HEADING }} className="text-xs font-bold text-[#1F2C3C]">
+                    Smart retargeting
+                  </h3>
+                  <p className="mt-0.5 text-[11px] leading-snug text-[#455A65]">
+                    Bring back visitors who left without enquiring.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article className={CARD}>
+              <div className={`${TILE} mb-2.5 p-2`}>
+                <svg viewBox="0 0 120 30" className="h-7 w-full" aria-hidden="true">
+                  <path
+                    d="M2 24 Q 20 8, 42 18 T 82 12 T 118 5"
+                    fill="none"
+                    stroke="#1F2C3C"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
                   />
                 </svg>
               </div>
-            </div>
+              <h3 style={{ fontFamily: HEADING }} className="text-xs font-bold text-[#1F2C3C]">
+                Measurable ROI
+              </h3>
+              <p className="mt-0.5 text-[11px] leading-snug text-[#455A65]">
+                Know which ad drove every single lead.
+              </p>
+            </article>
 
-            <div className={`${CARD} flex flex-col`}>
-              <div className="flex items-center justify-between">
-                <span style={{ fontFamily: HEADING }} className="text-sm font-extrabold">
-                  Ad channel performance
-                </span>
-                <span className="rounded-full bg-[#FEF7E6] px-2 py-0.5 text-[10px] font-bold" style={{ color: INK }}>
-                  Vol / Conv
+            <article className={CARD}>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1F2C3C] text-white">
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                  </span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F2B544] text-[#1F2C3C]">
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                  </span>
+                </div>
+                <span className="rounded-full bg-[#FDF1EC] px-2 py-0.5 text-[10px] font-bold text-[#C26445]">
+                  Live
                 </span>
               </div>
-              <div className="mt-3 flex min-h-[136px] flex-1 items-end gap-3 rounded-xl border border-[#EEF2F6] bg-[#FAFBFD] px-3 pt-4 pb-2">
-                {CHANNELS.map(([name, a, b]) => (
-                  <div key={name} className="flex h-full flex-1 flex-col items-center">
-                    <div className="flex w-full flex-1 items-end justify-center gap-1">
-                      <div
-                        className="w-3.5 rounded-t-md transition-all duration-300"
-                        style={{ height: `${a * p}%`, background: AMBER }}
-                      />
-                      <div
-                        className="w-3.5 rounded-t-md transition-all duration-300"
-                        style={{ height: `${b * p}%`, background: INK }}
-                      />
-                    </div>
-                    <span className="mt-2 text-[10px] font-semibold" style={{ color: SLATE }}>
-                      {name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className={`${CARD} mt-3 overflow-x-auto`}>
-            <div className="flex items-center justify-between">
-              <span style={{ fontFamily: HEADING }} className="text-sm font-extrabold">
-                Campaign efficiency
-              </span>
-              <span className="rounded-full bg-[#EEF2F6] px-2.5 py-0.5 text-[10px] font-bold" style={{ color: INK }}>
-                Top channels
-              </span>
-            </div>
-            <table className="mt-2 w-full min-w-[520px] text-left text-xs">
-              <thead className="sr-only">
-                <tr>
-                  <th>Campaign</th>
-                  <th>Spend</th>
-                  <th>Leads</th>
-                  <th>CPL</th>
-                  <th>Monthly growth</th>
-                </tr>
-              </thead>
-              <tbody>
-                {CAMPAIGNS.map((c) => (
-                  <tr key={c.name} className="border-t border-[#EEF2F6] transition hover:bg-[#FAFBFD]">
-                    <td className="py-2.5 font-semibold">
-                      <span className="inline-flex items-center gap-2">
-                        <span className="h-2 w-2 rounded-full" style={{ background: c.accent }} />
-                        {c.name}
-                      </span>
-                    </td>
-                    <td className="py-2.5 tabular-nums" style={{ color: SLATE }}>
-                      {c.spend} spent
-                    </td>
-                    <td className="py-2.5 font-semibold tabular-nums">{c.leads}</td>
-                    <td className="py-2.5 tabular-nums" style={{ color: SLATE }}>
-                      {c.cpl}
-                    </td>
-                    <td className="py-2.5 text-right">
-                      <span className="rounded-full bg-[#FEF7E6] px-2.5 py-0.5 font-bold" style={{ color: INK }}>
-                        {c.growth}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div
-            className="mx-auto mt-5 flex w-fit items-center gap-3 rounded-full border border-white/10 py-2 pl-2 pr-5 text-white shadow-xl lg:absolute lg:-bottom-6 lg:-right-3"
-            style={{ background: INK }}
-          >
-            <span
-              className="flex h-10 w-10 items-center justify-center rounded-full"
-              style={{ background: AMBER }}
-            >
-              <svg viewBox="0 0 24 24" className="an-ring h-5 w-5" fill={INK} aria-hidden="true">
-                <path d="M6 3h3l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v3a3 3 0 01-3 3A14 14 0 013 6a3 3 0 013-3z" />
-              </svg>
-            </span>
-            <span className="text-sm font-bold">Incoming call from your ad</span>
+              <h3 style={{ fontFamily: HEADING }} className="mt-2.5 text-xs font-bold text-[#1F2C3C]">
+                Direct calls &amp; forms
+              </h3>
+              <p className="mt-0.5 text-[11px] leading-snug text-[#455A65]">
+                Track every phone call, form, and chat lead.
+              </p>
+            </article>
           </div>
         </div>
 
-        <div className="mt-12 text-center">
+        <div className="mt-10 text-center">
           <Link
             href="/contact-us"
-            style={{ background: RUST }}
-            className="inline-block rounded-full px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_-10px_rgba(194,100,69,0.65)] transition hover:-translate-y-0.5 hover:brightness-110 focus-visible:underline"
+            className="inline-flex items-center justify-center rounded-full bg-[#C26445] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_-10px_rgba(194,100,69,0.65)] transition hover:-translate-y-0.5 hover:brightness-110"
           >
             Talk to AxelTech about your ads
           </Link>
