@@ -63,129 +63,52 @@ const LINE = "#455A65";
 
 function ChallengeCardGraphic({ kind }: { kind: "visibility" | "trust" | "conversion" | "growth" }) {
   return (
-    <svg
-      viewBox="0 0 112 72"
-      aria-hidden="true"
-      className="h-20 w-28 shrink-0 select-none sm:h-24 sm:w-32"
-    >
-      <defs>
-        <linearGradient id={`cg-glass-${kind}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.96" />
-          <stop offset="55%" stopColor="#F7F8FA" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#1F2C3C" stopOpacity="0.08" />
-        </linearGradient>
-        <linearGradient id={`cg-accent-${kind}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#F2B544" />
-          <stop offset="100%" stopColor="#C26445" />
-        </linearGradient>
-      </defs>
-
-      <ellipse cx="62" cy="64" rx="34" ry="4.5" fill="#1F2C3C" opacity="0.1" />
-
-      {kind === "visibility" && (
-        <g transform="rotate(-6 56 36)">
-          <rect
-            x="16"
-            y="14"
-            width="78"
-            height="44"
-            rx="10"
-            fill={`url(#cg-glass-${kind})`}
-            stroke="#1F2C3C"
-            strokeOpacity="0.14"
-            strokeWidth="1.2"
-          />
-          <polyline
-            points="25,45 43,35 58,41 83,24"
-            fill="none"
-            stroke={`url(#cg-accent-${kind})`}
-            strokeWidth="2.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <circle cx="43" cy="35" r="3.4" fill="#FFFFFF" stroke="#C26445" strokeWidth="2" />
-          <circle cx="58" cy="41" r="3.4" fill="#FFFFFF" stroke="#C26445" strokeWidth="2" />
-          <circle cx="83" cy="24" r="4" fill="#FFFFFF" stroke="#1F2C3C" strokeWidth="2.2" />
-        </g>
-      )}
-
-      {kind === "trust" && (
-        <g transform="rotate(-5 56 36)">
-          <rect
-            x="14"
-            y="14"
-            width="84"
-            height="44"
-            rx="10"
-            fill={`url(#cg-glass-${kind})`}
-            stroke="#1F2C3C"
-            strokeOpacity="0.14"
-            strokeWidth="1.2"
-          />
-          <rect x="23" y="23" width="24" height="26" rx="6" fill="#1F2C3C" fillOpacity="0.06" />
-          <circle cx="35" cy="33" r="4.2" fill="#C26445" />
-          <path d="M28 45 Q35 39 42 45" fill="#F2B544" />
-          <rect x="54" y="25" width="32" height="5" rx="2.5" fill="#455A65" fillOpacity="0.35" />
-          <rect x="54" y="34" width="22" height="4.5" rx="2.25" fill="#455A65" fillOpacity="0.22" />
-          <rect x="54" y="44" width="36" height="7" rx="3.5" fill={`url(#cg-accent-${kind})`} />
-        </g>
-      )}
-
-      {kind === "conversion" && (
-        <g transform="rotate(-5 56 36)">
-          <rect
-            x="14"
-            y="15"
-            width="44"
-            height="42"
-            rx="10"
-            fill={`url(#cg-glass-${kind})`}
-            stroke="#1F2C3C"
-            strokeOpacity="0.14"
-            strokeWidth="1.2"
-          />
-          <circle cx="36" cy="31" r="6" fill="#1F2C3C" fillOpacity="0.72" />
-          <path d="M26 48 Q36 39 46 48" fill="#C26445" />
-          <rect x="63" y="21" width="35" height="32" rx="8" fill="#F7F8FA" stroke="#1F2C3C" strokeOpacity="0.12" />
-          <rect x="70" y="31" width="21" height="4" rx="2" fill="#455A65" fillOpacity="0.35" />
-          <rect x="70" y="39" width="15" height="4" rx="2" fill="#F2B544" />
-        </g>
-      )}
-
-      {kind === "growth" && (
-        <g transform="rotate(-5 56 36)">
-          <rect
-            x="15"
-            y="14"
-            width="82"
-            height="44"
-            rx="10"
-            fill={`url(#cg-glass-${kind})`}
-            stroke="#1F2C3C"
-            strokeOpacity="0.14"
-            strokeWidth="1.2"
-          />
-          <rect x="24" y="23" width="14" height="14" rx="3.5" fill={`url(#cg-accent-${kind})`} />
-          <path
-            d="M27.5 30.2 L30.2 32.8 L34.8 27.6"
-            fill="none"
-            stroke="#FFFFFF"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <rect x="24" y="42" width="14" height="10" rx="3" fill="#FFFFFF" stroke="#455A65" strokeOpacity="0.35" />
-          <rect x="45" y="26" width="42" height="5" rx="2.5" fill="#455A65" fillOpacity="0.32" />
-          <rect x="45" y="44" width="34" height="5" rx="2.5" fill="#455A65" fillOpacity="0.22" />
-        </g>
-      )}
-    </svg>
+    <div className="bc-badge-3d grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[#455A65]/20 bg-[#FFFFFF]">
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        className="h-6 w-6"
+        fill="none"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {kind === "visibility" && (
+          <>
+            <circle cx="11" cy="11" r="6" stroke="#1F2C3C" />
+            <path d="m20 20-3.5-3.5" stroke="#C26445" />
+            <path d="M9 11h4M11 9v4" stroke="#F2B544" />
+          </>
+        )}
+        {kind === "trust" && (
+          <>
+            <path d="M12 22s7-3.5 7-9V6l-7-3-7 3v7c0 5.5 7 9 7 9z" stroke="#1F2C3C" />
+            <path d="m9 12 2 2 4-4" stroke="#C26445" />
+          </>
+        )}
+        {kind === "conversion" && (
+          <>
+            <path d="M3 4h18l-7 8v6l-4 2v-8L3 4z" stroke="#1F2C3C" />
+            <path d="M8 8h8" stroke="#F2B544" />
+          </>
+        )}
+        {kind === "growth" && (
+          <>
+            <path d="M3 3v18h18" stroke="#1F2C3C" />
+            <path d="m7 15 4-4 3 3 5-6" stroke="#C26445" />
+            <circle cx="19" cy="8" r="1.5" fill="#F2B544" stroke="#F2B544" />
+          </>
+        )}
+      </svg>
+    </div>
   );
 }
 
 export default function BusinessChallenges() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
+  const [stageTilt, setStageTilt] = useState({ rx: 0, ry: 0, active: false });
+  const [activeCard, setActiveCard] = useState<number | null>(null);
   const uid = useId().replace(/:/g, "");
   const id = (n: string) => `bc-${n}-${uid}`;
   const u = (n: string) => `url(#${id(n)})`;
@@ -212,6 +135,26 @@ export default function BusinessChallenges() {
     obs.observe(node);
     return () => obs.disconnect();
   }, []);
+
+  function handleStageMove(e: React.MouseEvent<HTMLDivElement>) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    setStageTilt({ rx: -py * 8, ry: px * 10, active: true });
+  }
+
+  function handleCardMove(e: React.MouseEvent<HTMLDivElement>, idx: number) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    e.currentTarget.style.transform = `perspective(900px) rotateX(${(-py * 9).toFixed(2)}deg) rotateY(${(px * 10).toFixed(2)}deg) translate3d(0, -5px, 14px)`;
+    setActiveCard(idx);
+  }
+
+  function handleCardLeave(e: React.MouseEvent<HTMLDivElement>) {
+    e.currentTarget.style.transform = "";
+    setActiveCard(null);
+  }
 
   return (
     <section
@@ -249,8 +192,42 @@ export default function BusinessChallenges() {
         .bc-in .bc-msg { animation: bcType .6s ease-out forwards; animation-delay: var(--d,0s); }
         .bc-line { stroke-dasharray: 140; stroke-dashoffset: 140; }
         .bc-in .bc-line { animation: bcDraw 1.4s ease-out 1.8s forwards; }
-        .bc-item { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
-        .bc-item:hover { transform: translateY(-2px); border-color: rgba(194, 100, 69, 0.35); box-shadow: 0 10px 24px rgba(31, 44, 60, 0.08); }
+
+        .bc-stage-3d {
+          transform-style: preserve-3d;
+          transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .bc-item {
+          transform-style: preserve-3d;
+          background: linear-gradient(165deg, #FFFFFF 0%, #F7F8FA 72%, #EEF1F4 100%);
+          box-shadow:
+            inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+            inset 0 -2px 0 rgba(31, 44, 60, 0.08),
+            0 2px 0 #CBD3DA,
+            0 10px 24px -6px rgba(31, 44, 60, 0.16),
+            0 20px 36px -18px rgba(31, 44, 60, 0.22);
+          transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+        }
+        .bc-item:hover,
+        .bc-item[data-active="true"] {
+          border-color: rgba(194, 100, 69, 0.45);
+          box-shadow:
+            inset 0 1.5px 0 rgba(255, 255, 255, 1),
+            inset 0 -2px 0 rgba(194, 100, 69, 0.18),
+            0 3px 0 #C26445,
+            0 16px 32px -8px rgba(31, 44, 60, 0.22),
+            0 24px 42px -18px rgba(194, 100, 69, 0.28);
+        }
+
+        .bc-badge-3d {
+          box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 1),
+            inset 0 -2px 0 rgba(31, 44, 60, 0.1),
+            0 2px 0 #CFD6DD,
+            0 6px 12px rgba(31, 44, 60, 0.1);
+        }
+
         .bc-dot { position: relative; }
         .bc-dot::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: inherit; animation: bcPing 2.4s ease-out infinite; }
 
@@ -276,186 +253,209 @@ export default function BusinessChallenges() {
         @media (prefers-reduced-motion: reduce) {
           .bc-reveal, .bc-reveal-left, .bc-msg { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
           .bc-arm, .bc-len, .bc-hand, .bc-headm, .bc-hl, .bc-keys, .bc-key, .bc-hover, .bc-float, .bc-talk, .bc-wave, .bc-dot3, .bc-eye, .bc-scan, .bc-sp, .bc-dot::after { animation: none !important; }
+          .bc-stage-3d, .bc-item { transform: none !important; transition: none !important; }
           .bc-line { stroke-dashoffset: 0 !important; animation: none !important; }
           .bc-sp0 { opacity: 1 !important; }
           .bc-keys { opacity: 0 !important; }
-          .bc-item { transition: none !important; transform: none !important; }
         }
       `}</style>
 
       <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-12 xl:px-16">
-        <div className="bc-reveal-left relative mx-auto w-full max-w-[580px] lg:col-span-6" style={delay("0.15s")}>
+        <div
+          className="bc-reveal-left relative mx-auto w-full max-w-[580px] lg:col-span-6"
+          style={{ ...delay("0.15s"), perspective: "1200px" }}
+          onMouseMove={handleStageMove}
+          onMouseLeave={() => setStageTilt({ rx: 0, ry: 0, active: false })}
+        >
           <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[86%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-[44%] bg-[#F7F8FA]" />
-          <svg
-            viewBox="0 0 500 420"
-            className="block h-auto w-full"
-            role="img"
-            aria-label="A friendly robot pointing at customer questions beside a laptop showing business growth"
+          <div
+            className="bc-stage-3d"
+            style={{
+              transform: stageTilt.active
+                ? `rotateX(${stageTilt.rx.toFixed(2)}deg) rotateY(${stageTilt.ry.toFixed(2)}deg) translateZ(12px)`
+                : "rotateX(0deg) rotateY(0deg) translateZ(0px)",
+            }}
           >
-            <defs>
-              {grad("body", [["0%", "#FFFFFF"], ["45%", "#F7F8FA"], ["80%", "#455A65"], ["100%", "#1F2C3C"]], "0.8")}
-              {grad("dark", [["0%", "#455A65"], ["55%", "#1F2C3C"], ["100%", "#1F2C3C"]], "1")}
-              {grad("screen", [["0%", "#455A65"], ["55%", "#1F2C3C"], ["100%", "#1F2C3C"]], "0.6")}
-              {grad("alu", [["0%", "#FFFFFF"], ["60%", "#F7F8FA"], ["100%", "#455A65"]])}
-              {grad("gold", [["0%", "#C26445"], ["55%", "#F2B544"], ["100%", "#F2B544"]], "1", "0")}
-              <radialGradient id={id("core")} cx="0.45" cy="0.4" r="0.6">
-                <stop offset="0%" stopColor="#FFFFFF" />
-                <stop offset="35%" stopColor="#F2B544" />
-                <stop offset="75%" stopColor="#F2B544" />
-                <stop offset="100%" stopColor="#C26445" />
-              </radialGradient>
-            </defs>
+            <svg
+              viewBox="0 0 500 420"
+              className="block h-auto w-full"
+              role="img"
+              aria-label="A friendly robot pointing at customer questions beside a laptop showing business growth"
+            >
+              <defs>
+                {grad("body", [["0%", "#FFFFFF"], ["45%", "#F7F8FA"], ["80%", "#455A65"], ["100%", "#1F2C3C"]], "0.8")}
+                {grad("dark", [["0%", "#455A65"], ["55%", "#1F2C3C"], ["100%", "#1F2C3C"]], "1")}
+                {grad("screen", [["0%", "#455A65"], ["55%", "#1F2C3C"], ["100%", "#1F2C3C"]], "0.6")}
+                {grad("alu", [["0%", "#FFFFFF"], ["60%", "#F7F8FA"], ["100%", "#455A65"]])}
+                {grad("gold", [["0%", "#C26445"], ["55%", "#F2B544"], ["100%", "#F2B544"]], "1", "0")}
+                {grad("cardFace", [["0%", "#FFFFFF"], ["72%", "#F7F8FA"], ["100%", "#E9EEF2"]], "0.2", "1")}
+                <radialGradient id={id("core")} cx="0.45" cy="0.4" r="0.6">
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="35%" stopColor="#F2B544" />
+                  <stop offset="75%" stopColor="#F2B544" />
+                  <stop offset="100%" stopColor="#C26445" />
+                </radialGradient>
+                <filter id={id("emboss")} x="-25%" y="-25%" width="155%" height="165%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="5" floodColor="#1F2C3C" floodOpacity="0.22" />
+                  <feDropShadow dx="0" dy="2" stdDeviation="0" floodColor="#C5CFD8" floodOpacity="0.7" />
+                </filter>
+              </defs>
 
-            {/* speech bubble */}
-            <g className="bc-el bc-float">
-              <rect x="8" y="18" width="150" height="50" rx="16" fill="#FFFFFF" stroke="#455A65" strokeOpacity=".28" strokeWidth="1.6" />
-              <path d="M120 67 L136 67 L142 84 Z" fill="#FFFFFF" stroke="#455A65" strokeOpacity=".28" strokeWidth="1.6" />
-              <rect x="119" y="65.5" width="18" height="3" fill="#FFFFFF" />
-              {SPEECH.map((t, k) => (
-                <g key={k} className={`bc-sp bc-sp${k}`} fontSize="11.5" fontWeight="600" fontFamily={HEADING_FONT} textAnchor="middle">
-                  <text x="83" y="39" fill="#1F2C3C">{t[0]}</text>
-                  <text x="83" y="55" fill="#C26445">{t[1]}</text>
-                </g>
-              ))}
-            </g>
-
-            {[0, 1, 2].map((i) => (
-              <path
-                key={i}
-                className="bc-wave"
-                d={`M156 ${138 - i * 4} Q${146 - i * 6} 150 156 ${162 + i * 4}`}
-                transform={`translate(${-i * 8} 0)`}
-                fill="none"
-                stroke="#C26445"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                style={{ animationDelay: `${i * 0.35}s` }}
-              />
-            ))}
-
-            {/* robot */}
-            <g className="bc-el bc-hover">
-              <ellipse cx="170" cy="396" rx="70" ry="8" fill="#1F2C3C" opacity=".18" />
-              <path d="M126 222 Q104 262 122 298" fill="none" stroke={LINE} strokeWidth="22" strokeLinecap="round" />
-              <path d="M126 222 Q104 262 122 298" fill="none" stroke={u("body")} strokeWidth="18" strokeLinecap="round" />
-              <circle cx="124" cy="302" r="11" fill={u("dark")} />
-              {[153, 187].map((cx) => (
-                <g key={cx}>
-                  <rect x={cx - 11} y="300" width="22" height="42" rx="11" fill={u("body")} stroke={LINE} strokeWidth="1.5" />
-                  <circle cx={cx} cy="342" r="9" fill={u("dark")} />
-                  <circle cx={cx} cy="342" r="3" fill="#F2B544" />
-                  <rect x={cx - 10} y="346" width="20" height="30" rx="9" fill={u("body")} stroke={LINE} strokeWidth="1.5" />
-                  <rect x={cx - 8} y="372" width="16" height="8" rx="4" fill={u("dark")} />
-                  <path d={`M${cx - 13} 392 V382 Q${cx - 13} 376 ${cx - 6} 376 H${cx + 6} Q${cx + 12} 376 ${cx + 20} 384 Q${cx + 24} 392 ${cx + 16} 392 Z`} fill={u("dark")} />
-                  <path d={`M${cx - 11} 388 H${cx + 18}`} stroke="#F2B544" strokeWidth="1.6" strokeLinecap="round" />
-                </g>
-              ))}
-              <rect x="140" y="292" width="60" height="18" rx="9" fill={u("dark")} />
-              <path d="M122 214 C122 188 218 188 218 214 L212 296 C208 312 132 312 128 296 Z" fill={u("body")} stroke={LINE} strokeWidth="1.6" />
-              <rect x="142" y="222" width="56" height="44" rx="16" fill="#1F2C3C" stroke="#F2B544" strokeOpacity=".55" strokeWidth="1.4" />
-              <circle cx="170" cy="244" r="12" fill={u("core")} />
-              <path d="M152 288 H188" stroke="#F2B544" strokeWidth="1.6" strokeLinecap="round" />
-              {[122, 218].map((cx) => <circle key={cx} cx={cx} cy="218" r="16" fill={u("body")} stroke={LINE} strokeWidth="1.6" />)}
-
-              {/* pointing arm with index finger */}
-              <g className="bc-arm">
-                <g className="bc-len">
-                  <rect x="218" y="209" width="70" height="18" rx="9" fill={u("body")} stroke={LINE} strokeWidth="1.5" />
-                </g>
-                <g className="bc-hand" fill={u("dark")}>
-                  <rect x="290" y="213" width="30" height="7" rx="3.5" />
-                  <rect x="284" y="198" width="7" height="18" rx="3.5" transform="rotate(20 288 214)" />
-                  <rect x="290" y="221" width="12" height="6" rx="3" />
-                  <rect x="288" y="227" width="10" height="5" rx="2.5" />
-                  <circle cx="288" cy="218" r="11" />
-                  <circle cx="288" cy="218" r="3.5" fill="#F2B544" />
-                  <circle cx="318" cy="216.5" r="3.5" fill="#F2B544" />
-                </g>
-              </g>
-
-              <rect x="158" y="170" width="24" height="26" rx="8" fill={u("dark")} />
-              <g className="bc-headm">
-                <path d="M170 86 V70" stroke="#1F2C3C" strokeWidth="3" />
-                <circle cx="170" cy="65" r="6" fill={u("core")} />
-                {[124, 202].map((x) => (
-                  <g key={x}>
-                    <rect x={x} y="118" width="14" height="38" rx="7" fill={u("dark")} />
-                    <rect x={x + 3} y="130" width="8" height="14" rx="4" fill="#F2B544" />
+              {/* speech bubble */}
+              <g className="bc-el bc-float">
+                <rect x="8" y="18" width="150" height="50" rx="16" fill={u("cardFace")} stroke="#455A65" strokeOpacity=".36" strokeWidth="1.8" filter={u("emboss")} />
+                <path d="M120 67 L136 67 L142 84 Z" fill="#FFFFFF" stroke="#455A65" strokeOpacity=".36" strokeWidth="1.8" />
+                <rect x="119" y="65.5" width="18" height="3" fill="#FFFFFF" />
+                {SPEECH.map((t, k) => (
+                  <g key={k} className={`bc-sp bc-sp${k}`} fontSize="11.5" fontWeight="600" fontFamily={HEADING_FONT} textAnchor="middle">
+                    <text x="83" y="39" fill="#1F2C3C">{t[0]}</text>
+                    <text x="83" y="55" fill="#C26445">{t[1]}</text>
                   </g>
                 ))}
-                <rect x="132" y="86" width="76" height="86" rx="34" fill={u("body")} stroke={LINE} strokeWidth="1.6" />
-                <rect x="141" y="104" width="58" height="42" rx="20" fill="#1F2C3C" stroke="#F2B544" strokeOpacity=".7" strokeWidth="1.5" />
-                {[157, 183].map((x) => <circle key={x} className="bc-eye" cx={x} cy="124" r="6" fill="#F2B544" />)}
-                <rect x="144" y="150" width="52" height="14" rx="7" fill="#1F2C3C" />
-                {[154, 162, 170, 178, 186].map((x, i) => (
-                  <rect key={x} className="bc-talk" x={x - 1.5} y="152" width="3" height="10" rx="1.5" fill="#F2B544" style={{ animationDelay: `${i * 0.09}s` }} />
-                ))}
               </g>
-            </g>
 
-            {/* customer chat cards */}
-            {messages.map((m, i) => (
-              <g key={m.text} className="bc-msg" style={delay(`${0.5 + i * 0.3}s`)}>
-                <g className={`bc-hl bc-hl${i + 1}`}>
-                  <g className="bc-el bc-float" style={{ animationDelay: m.d }}>
-                    <rect x={m.x} y={m.y} width={m.w} height="30" rx="13" fill="#FFFFFF" stroke="#C26445" strokeOpacity=".5" strokeWidth="1.5" />
-                    <path d={`M${m.x + 12} ${m.y + 29} L${m.x + 8} ${m.y + 39} L${m.x + 24} ${m.y + 29}`} fill="#FFFFFF" stroke="#C26445" strokeOpacity=".5" strokeWidth="1.5" />
-                    <circle cx={m.x + 16} cy={m.y + 15} r="4" fill="#C26445" />
-                    <text x={m.x + 27} y={m.y + 19} fontSize="11" fontWeight="500" fontFamily={SANS} fill="#1F2C3C">{m.text}</text>
+              {[0, 1, 2].map((i) => (
+                <path
+                  key={i}
+                  className="bc-wave"
+                  d={`M156 ${138 - i * 4} Q${146 - i * 6} 150 156 ${162 + i * 4}`}
+                  transform={`translate(${-i * 8} 0)`}
+                  fill="none"
+                  stroke="#C26445"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  style={{ animationDelay: `${i * 0.35}s` }}
+                />
+              ))}
+
+              {/* robot */}
+              <g className="bc-el bc-hover">
+                <ellipse cx="170" cy="396" rx="70" ry="8" fill="#1F2C3C" opacity=".18" />
+                <path d="M126 222 Q104 262 122 298" fill="none" stroke={LINE} strokeWidth="22" strokeLinecap="round" />
+                <path d="M126 222 Q104 262 122 298" fill="none" stroke={u("body")} strokeWidth="18" strokeLinecap="round" />
+                <circle cx="124" cy="302" r="11" fill={u("dark")} />
+                {[153, 187].map((cx) => (
+                  <g key={cx}>
+                    <rect x={cx - 11} y="300" width="22" height="42" rx="11" fill={u("body")} stroke={LINE} strokeWidth="1.5" />
+                    <circle cx={cx} cy="342" r="9" fill={u("dark")} />
+                    <circle cx={cx} cy="342" r="3" fill="#F2B544" />
+                    <rect x={cx - 10} y="346" width="20" height="30" rx="9" fill={u("body")} stroke={LINE} strokeWidth="1.5" />
+                    <rect x={cx - 8} y="372" width="16" height="8" rx="4" fill={u("dark")} />
+                    <path d={`M${cx - 13} 392 V382 Q${cx - 13} 376 ${cx - 6} 376 H${cx + 6} Q${cx + 12} 376 ${cx + 20} 384 Q${cx + 24} 392 ${cx + 16} 392 Z`} fill={u("dark")} />
+                    <path d={`M${cx - 11} 388 H${cx + 18}`} stroke="#F2B544" strokeWidth="1.6" strokeLinecap="round" />
+                  </g>
+                ))}
+                <rect x="140" y="292" width="60" height="18" rx="9" fill={u("dark")} />
+                <path d="M122 214 C122 188 218 188 218 214 L212 296 C208 312 132 312 128 296 Z" fill={u("body")} stroke={LINE} strokeWidth="1.6" />
+                <rect x="142" y="222" width="56" height="44" rx="16" fill="#1F2C3C" stroke="#F2B544" strokeOpacity=".55" strokeWidth="1.4" />
+                <circle cx="170" cy="244" r="12" fill={u("core")} />
+                <path d="M152 288 H188" stroke="#F2B544" strokeWidth="1.6" strokeLinecap="round" />
+                {[122, 218].map((cx) => <circle key={cx} cx={cx} cy="218" r="16" fill={u("body")} stroke={LINE} strokeWidth="1.6" />)}
+
+                {/* pointing arm with index finger */}
+                <g className="bc-arm">
+                  <g className="bc-len">
+                    <rect x="218" y="209" width="70" height="18" rx="9" fill={u("body")} stroke={LINE} strokeWidth="1.5" />
+                  </g>
+                  <g className="bc-hand" fill={u("dark")}>
+                    <rect x="290" y="213" width="30" height="7" rx="3.5" />
+                    <rect x="284" y="198" width="7" height="18" rx="3.5" transform="rotate(20 288 214)" />
+                    <rect x="290" y="221" width="12" height="6" rx="3" />
+                    <rect x="288" y="227" width="10" height="5" rx="2.5" />
+                    <circle cx="288" cy="218" r="11" />
+                    <circle cx="288" cy="218" r="3.5" fill="#F2B544" />
+                    <circle cx="318" cy="216.5" r="3.5" fill="#F2B544" />
+                  </g>
+                </g>
+
+                <rect x="158" y="170" width="24" height="26" rx="8" fill={u("dark")} />
+                <g className="bc-headm">
+                  <path d="M170 86 V70" stroke="#1F2C3C" strokeWidth="3" />
+                  <circle cx="170" cy="65" r="6" fill={u("core")} />
+                  {[124, 202].map((x) => (
+                    <g key={x}>
+                      <rect x={x} y="118" width="14" height="38" rx="7" fill={u("dark")} />
+                      <rect x={x + 3} y="130" width="8" height="14" rx="4" fill="#F2B544" />
+                    </g>
+                  ))}
+                  <rect x="132" y="86" width="76" height="86" rx="34" fill={u("body")} stroke={LINE} strokeWidth="1.6" />
+                  <rect x="141" y="104" width="58" height="42" rx="20" fill="#1F2C3C" stroke="#F2B544" strokeOpacity=".7" strokeWidth="1.5" />
+                  {[157, 183].map((x) => <circle key={x} className="bc-eye" cx={x} cy="124" r="6" fill="#F2B544" />)}
+                  <rect x="144" y="150" width="52" height="14" rx="7" fill="#1F2C3C" />
+                  {[154, 162, 170, 178, 186].map((x, i) => (
+                    <rect key={x} className="bc-talk" x={x - 1.5} y="152" width="3" height="10" rx="1.5" fill="#F2B544" style={{ animationDelay: `${i * 0.09}s` }} />
+                  ))}
+                </g>
+              </g>
+
+              {/* embossed white customer chat cards */}
+              {messages.map((m, i) => (
+                <g key={m.text} className="bc-msg" style={delay(`${0.5 + i * 0.3}s`)}>
+                  <g className={`bc-hl bc-hl${i + 1}`}>
+                    <g className="bc-el bc-float" style={{ animationDelay: m.d }} filter={u("emboss")}>
+                      <rect x={m.x} y={m.y + 3} width={m.w} height="30" rx="13" fill="#C4CED6" opacity=".65" />
+                      <rect x={m.x} y={m.y} width={m.w} height="30" rx="13" fill={u("cardFace")} stroke="#FFFFFF" strokeWidth="1.2" />
+                      <rect x={m.x} y={m.y} width={m.w} height="30" rx="13" fill="none" stroke="#C26445" strokeOpacity=".6" strokeWidth="1.6" />
+                      <path d={`M${m.x + 12} ${m.y + 29} L${m.x + 8} ${m.y + 39} L${m.x + 24} ${m.y + 29}`} fill="#FFFFFF" stroke="#C26445" strokeOpacity=".6" strokeWidth="1.6" />
+                      <circle cx={m.x + 16} cy={m.y + 15} r="4.2" fill="#C26445" />
+                      <text x={m.x + 27} y={m.y + 19} fontSize="11" fontWeight="600" fontFamily={SANS} fill="#1F2C3C">{m.text}</text>
+                    </g>
+                  </g>
+                </g>
+              ))}
+              <g className="bc-msg" style={delay("1.5s")} filter={u("emboss")}>
+                <rect x="430" y="137" width="46" height="24" rx="12" fill="#C4CED6" opacity=".65" />
+                <rect x="430" y="134" width="46" height="24" rx="12" fill={u("cardFace")} stroke="#C26445" strokeOpacity=".6" strokeWidth="1.6" />
+                {[444, 453, 462].map((x, i) => <circle key={x} className="bc-dot3" cx={x} cy="146" r="2.6" fill="#C26445" style={{ animationDelay: `${i * 0.2}s` }} />)}
+              </g>
+              <g className="bc-msg" style={delay("2s")}>
+                <g transform="translate(90 0)">
+                  <g className="bc-hl bc-hl4" filter={u("emboss")}>
+                    <rect x="268" y="165" width="124" height="32" rx="14" fill="#0F1720" opacity=".55" />
+                    <rect x="268" y="162" width="124" height="32" rx="14" fill={u("dark")} stroke="#F2B544" strokeWidth="1.6" />
+                    <text x="330" y="182" fontSize="11.5" fontWeight="600" fontFamily={HEADING_FONT} fill="#F2B544" textAnchor="middle">We are here!</text>
                   </g>
                 </g>
               </g>
-            ))}
-            <g className="bc-msg" style={delay("1.5s")}>
-              <rect x="430" y="134" width="46" height="24" rx="12" fill="#FFFFFF" stroke="#C26445" strokeOpacity=".5" strokeWidth="1.5" />
-              {[444, 453, 462].map((x, i) => <circle key={x} className="bc-dot3" cx={x} cy="146" r="2.6" fill="#C26445" style={{ animationDelay: `${i * 0.2}s` }} />)}
-            </g>
-            <g className="bc-msg" style={delay("2s")}>
-              <g transform="translate(90 0)">
-                <g className="bc-hl bc-hl4">
-                  <rect x="268" y="162" width="124" height="32" rx="14" fill={u("dark")} stroke="#F2B544" strokeWidth="1.5" />
-                  <text x="330" y="182" fontSize="11.5" fontWeight="600" fontFamily={HEADING_FONT} fill="#F2B544" textAnchor="middle">We are here!</text>
-                </g>
-              </g>
-            </g>
 
-            {/* laptop */}
-            <g className="bc-el bc-float" style={{ animationDelay: "-1.8s" }}>
-              <ellipse cx="368" cy="392" rx="120" ry="9" fill="#1F2C3C" opacity=".2" />
-              <rect x="268" y="214" width="200" height="124" rx="10" fill={u("alu")} stroke={LINE} strokeWidth="1.5" />
-              <rect x="274" y="219" width="188" height="114" rx="7" fill="#1F2C3C" />
-              <rect x="280" y="228" width="176" height="100" rx="4" fill={u("screen")} />
-              {["#C26445", "#F2B544", "#FFFFFF"].map((c, i) => <circle key={c} cx={288 + i * 7} cy="234" r="2" fill={c} />)}
-              <text x="450" y="237" fontSize="6.5" fill="#F2B544" textAnchor="end" fontFamily={MONO}>THIS IS THE WAY</text>
-              <g fontSize="8" fontFamily={MONO}>
-                {["Website & ranking", "SEO & AEO Optimization", "Ad funnels", "Lead growth"].map((t, i) => (
-                  <text key={t} className="bc-msg" x="290" y={256 + i * 14} style={delay(`${1 + i * 0.25}s`)}>
-                    <tspan fill="#F2B544">✓ </tspan>
-                    <tspan fill="#F7F8FA">{t}</tspan>
-                  </text>
-                ))}
+              {/* laptop */}
+              <g className="bc-el bc-float" style={{ animationDelay: "-1.8s" }}>
+                <ellipse cx="368" cy="392" rx="120" ry="9" fill="#1F2C3C" opacity=".2" />
+                <rect x="268" y="214" width="200" height="124" rx="10" fill={u("alu")} stroke={LINE} strokeWidth="1.5" />
+                <rect x="274" y="219" width="188" height="114" rx="7" fill="#1F2C3C" />
+                <rect x="280" y="228" width="176" height="100" rx="4" fill={u("screen")} />
+                {["#C26445", "#F2B544", "#FFFFFF"].map((c, i) => <circle key={c} cx={288 + i * 7} cy="234" r="2" fill={c} />)}
+                <text x="450" y="237" fontSize="6.5" fill="#F2B544" textAnchor="end" fontFamily={MONO}>THIS IS THE WAY</text>
+                <g fontSize="8" fontFamily={MONO}>
+                  {["Website & ranking", "SEO & AEO Optimization", "Ad funnels", "Lead growth"].map((t, i) => (
+                    <text key={t} className="bc-msg" x="290" y={256 + i * 14} style={delay(`${1 + i * 0.25}s`)}>
+                      <tspan fill="#F2B544">✓ </tspan>
+                      <tspan fill="#F7F8FA">{t}</tspan>
+                    </text>
+                  ))}
+                </g>
+                <path d="M290 296 H446" stroke="#FFFFFF" strokeOpacity=".15" />
+                <text x="290" y="315" fontSize="13" fontWeight="600" fontFamily={MONO} fill="#F2B544">+248%</text>
+                <text x="290" y="324" fontSize="6.5" fontFamily={MONO} fill="#F7F8FA">Business growth</text>
+                <polyline className="bc-line" points="370,320 386,314 402,309 418,300 434,291 448,280" fill="none" stroke={u("gold")} strokeWidth="3" strokeLinecap="round" />
+                <polygon points="451,277 441,278 448,286" fill="#F2B544" />
+                <rect className="bc-scan" x="281" y="241" width="174" height="2" rx="1" fill="#F2B544" />
+                <rect x="318" y="336" width="100" height="5" rx="2.5" fill={LINE} />
+                <path d="M252 342 H484 L498 362 Q499 368 492 368 H244 Q237 368 238 362 Z" fill={u("alu")} stroke={LINE} strokeWidth="1.5" />
+                {[0, 1].map((r) =>
+                  Array.from({ length: 11 }).map((_, c) => (
+                    <rect key={`${r}-${c}`} x={268 + c * 17 + r * 4} y={346 + r * 7} width="13" height="4.5" rx="1.2" fill={LINE} opacity=".5" />
+                  ))
+                )}
+                <g className="bc-keys">
+                  {[[0, 1], [1, 2], [0, 4], [1, 5], [0, 7], [1, 8], [0, 9], [1, 0]].map(([r, c], i) => (
+                    <rect key={i} className="bc-key" x={268 + c * 17 + r * 4} y={346 + r * 7} width="13" height="4.5" rx="1.2" fill="#F2B544" style={{ animationDelay: `${(i * 0.13) % 0.5}s` }} />
+                  ))}
+                </g>
+                <path d="M338 368 Q368 374 398 368" fill="none" stroke={LINE} strokeWidth="1.5" />
               </g>
-              <path d="M290 296 H446" stroke="#FFFFFF" strokeOpacity=".15" />
-              <text x="290" y="315" fontSize="13" fontWeight="600" fontFamily={MONO} fill="#F2B544">+248%</text>
-              <text x="290" y="324" fontSize="6.5" fontFamily={MONO} fill="#F7F8FA">Business growth</text>
-              <polyline className="bc-line" points="370,320 386,314 402,309 418,300 434,291 448,280" fill="none" stroke={u("gold")} strokeWidth="3" strokeLinecap="round" />
-              <polygon points="451,277 441,278 448,286" fill="#F2B544" />
-              <rect className="bc-scan" x="281" y="241" width="174" height="2" rx="1" fill="#F2B544" />
-              <rect x="318" y="336" width="100" height="5" rx="2.5" fill={LINE} />
-              <path d="M252 342 H484 L498 362 Q499 368 492 368 H244 Q237 368 238 362 Z" fill={u("alu")} stroke={LINE} strokeWidth="1.5" />
-              {[0, 1].map((r) =>
-                Array.from({ length: 11 }).map((_, c) => (
-                  <rect key={`${r}-${c}`} x={268 + c * 17 + r * 4} y={346 + r * 7} width="13" height="4.5" rx="1.2" fill={LINE} opacity=".5" />
-                ))
-              )}
-              <g className="bc-keys">
-                {[[0, 1], [1, 2], [0, 4], [1, 5], [0, 7], [1, 8], [0, 9], [1, 0]].map(([r, c], i) => (
-                  <rect key={i} className="bc-key" x={268 + c * 17 + r * 4} y={346 + r * 7} width="13" height="4.5" rx="1.2" fill="#F2B544" style={{ animationDelay: `${(i * 0.13) % 0.5}s` }} />
-                ))}
-              </g>
-              <path d="M338 368 Q368 374 398 368" fill="none" stroke={LINE} strokeWidth="1.5" />
-            </g>
-          </svg>
+            </svg>
+          </div>
         </div>
 
         <div className="lg:col-span-6">
@@ -474,23 +474,31 @@ export default function BusinessChallenges() {
           <ul className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             {challenges.map((item, i) => (
               <li key={item.title} className="bc-reveal" style={delay(`${0.25 + i * 0.1}s`)}>
-                <div className="bc-item flex h-full items-center justify-between gap-3 rounded-2xl border border-[#455A65]/15 bg-gradient-to-br from-[#FFFFFF] via-[#F7F8FA] to-[#F7F8FA] px-4 py-3.5 shadow-[0_6px_20px_rgba(31,44,60,0.05)]">
-                  <div className="min-w-0 pr-1">
+                <div
+                  data-active={activeCard === i}
+                  onMouseMove={(e) => handleCardMove(e, i)}
+                  onMouseLeave={handleCardLeave}
+                  className="bc-item flex h-full items-start gap-3.5 rounded-2xl border border-[#455A65]/20 p-4"
+                >
+                  <ChallengeCardGraphic kind={item.icon} />
+                  <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <span
                         aria-hidden="true"
-                        className="bc-dot h-2 w-2 shrink-0 rounded-full bg-[#C26445]"
+                        className="bc-dot h-1.5 w-1.5 shrink-0 rounded-full bg-[#C26445]"
                         style={{ animationDelay: `${i * 0.3}s` }}
                       />
                       <p
-                        className="text-sm font-bold leading-5 text-[#1F2C3C] sm:text-[15px]"
+                        className="text-sm font-bold leading-5 text-[#1F2C3C]"
                         style={{ fontFamily: HEADING_FONT }}
                       >
                         {item.title}
                       </p>
                     </div>
+                    <p className="mt-1 text-xs leading-5 text-[#455A65]">
+                      {item.subtitle}
+                    </p>
                   </div>
-                  <ChallengeCardGraphic kind={item.icon} />
                 </div>
               </li>
             ))}

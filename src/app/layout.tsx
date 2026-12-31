@@ -1,6 +1,8 @@
+
 import type { Metadata } from "next";
 import { Manrope, Inter } from "next/font/google";
 import "./globals.css";
+
 import Header from "@/components/Layout/Header";
 import Footer from "@/components/Layout/Footer";
 import ChatWidget from "@/components/Chatbot/ChatWidget";
@@ -43,10 +45,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${manrope.variable} ${inter.variable} antialiased`}
-      >
+    <html
+      lang="en"
+      className={`${manrope.variable} ${inter.variable}`}
+    >
+      <body className="antialiased">
         <Header />
 
         <main>{children}</main>

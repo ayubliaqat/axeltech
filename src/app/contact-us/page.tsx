@@ -1,8 +1,8 @@
 ﻿import ContactForm from "@/components/Contact/ContactForm";
-import CtaSection from "@/components/Landing_Page_Common/CtaSection";
 import FaqSection, { type FaqItem } from "@/components/Home/FaqSection";
 import WaveHeroSection from "@/components/Landing_Page_Common/Landing_Hero";
 import FinalCTA from "@/components/Landing_Page_Common/CtaSection";
+import ContactStrip from "@/components/Contact/ContactStrip";
 
 const contactFaqs: FaqItem[] = [
   {
@@ -59,7 +59,7 @@ export default function Home() {
       <ContactForm />
       <FinalCTA
         id="contact-cta"
-        title="Prefer a direct call or office visit?"
+        title="Book a meeting or Call Us"
         description="Email us at mayub7540@gmail.com or book a meeting to walk through your goals with our team."
         actions={[
           {
@@ -76,7 +76,7 @@ export default function Home() {
       />
       <FaqSection
         items={contactFaqs}
-        title="Contact & meeting FAQs"
+        title="Frequently Asked Questions"
         subtitle="Answers about enquiries, discovery calls, rescheduling, and time zones."
       />
     </main>

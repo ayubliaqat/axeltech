@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type PointerEvent,
   type ReactNode,
 } from "react";
 
@@ -21,6 +22,9 @@ const STAGES = [
   { tab: "Design & Build", id: "step-build" },
   { tab: "Launch", id: "step-launch" },
 ];
+
+/* Delay for the looping website animation */
+const delay = (s: number) => ({ "--t": `${s}s` }) as CSSProperties;
 
 function Arrow({ className = "size-3" }: { className?: string }) {
   return (
@@ -84,6 +88,21 @@ function VLink() {
   );
 }
 
+function tilt(e: PointerEvent<HTMLDivElement>) {
+  if (e.pointerType !== "mouse") return;
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5;
+  const y = (e.clientY - r.top) / r.height - 0.5;
+  el.style.setProperty("--rx", `${-y * 8}deg`);
+  el.style.setProperty("--ry", `${x * 10}deg`);
+}
+
+function resetTilt(e: PointerEvent<HTMLDivElement>) {
+  e.currentTarget.style.removeProperty("--rx");
+  e.currentTarget.style.removeProperty("--ry");
+}
+
 function Panel({
   focus,
   children,
@@ -97,7 +116,9 @@ function Panel({
 }) {
   return (
     <div
-      className={`relative rounded-2xl border border-[#455A65]/25 bg-[#FFFFFF] p-4 shadow-[0_18px_50px_rgba(31,44,60,.10)] transition-shadow duration-500 sm:p-5 lg:h-[clamp(290px,42svh,370px)] ${
+      onPointerMove={tilt}
+      onPointerLeave={resetTilt}
+      className={`how-card relative rounded-2xl border border-[#455A65]/25 bg-[#FFFFFF] p-4 shadow-[0_18px_50px_rgba(31,44,60,.10)] sm:p-5 lg:h-[clamp(290px,42svh,370px)] ${
         focus ? "border-[#C26445]/60 ring-4 ring-[#F2B544]/20" : ""
       } ${className}`}
     >
@@ -136,26 +157,77 @@ const inputs = [
   { t: "Brand & content", c: "#1F2C3C" },
 ];
 
-const browserRows: { l: number; w: number; c: string }[][] = [
-  [
-    { l: 4, w: 22, c: "#F2B544" },
-    { l: 30, w: 14, c: "#C26445" },
-    { l: 48, w: 30, c: "#455A65" },
-  ],
-  [
-    { l: 10, w: 34, c: "#455A65" },
-    { l: 50, w: 18, c: "#F2B544" },
-  ],
-  [
-    { l: 0, w: 16, c: "#C26445" },
-    { l: 20, w: 28, c: "#F2B544" },
-    { l: 52, w: 22, c: "#1F2C3C" },
-  ],
-  [
-    { l: 18, w: 40, c: "#F7F8FA" },
-    { l: 62, w: 20, c: "#C26445" },
-  ],
-];
+function LaunchGraphic() {
+  return (
+    <div className="flex h-full items-center">
+      <div className="w-full overflow-hidden rounded-xl border border-[#455A65]/20 bg-white text-[#1F2C3C] shadow-lg">
+        {/* address bar */}
+        <div className="flex items-center gap-1.5 border-b border-[#455A65]/15 bg-[#F7F8FA] px-2.5 py-1.5">
+          <span className="size-1.5 rounded-full bg-[#C26445]" />
+          <span className="size-1.5 rounded-full bg-[#F2B544]" />
+          <span className="size-1.5 rounded-full bg-[#455A65]" />
+          <span className="ml-1 flex-1 rounded-full bg-white px-2 py-0.5">
+            <span className="how-write block whitespace-nowrap text-[9px] font-semibold text-[#455A65]" style={delay(0)}>
+              yourbusiness.com
+            </span>
+          </span>
+          <span className="how-pop flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[9px] font-bold text-white" style={delay(3.6)}>
+            <span className="size-1 rounded-full bg-white" />
+            Live
+          </span>
+        </div>
+
+        <div className="space-y-2 p-2.5">
+          {/* nav */}
+          <div className="how-pop flex items-center justify-between" style={delay(0.7)}>
+            <span className="text-[10px] font-extrabold">
+              Your<span className="text-[#C26445]">Business</span>
+            </span>
+            <span className="flex gap-2 text-[8px] font-semibold text-[#455A65]">
+              <span>Home</span>
+              <span>Services</span>
+              <span>Contact</span>
+            </span>
+          </div>
+
+          {/* hero */}
+          <div className="how-pop flex items-center gap-2 rounded-lg bg-gradient-to-br from-[#1F2C3C] to-[#455A65] p-2.5" style={delay(1.3)}>
+            <div className="min-w-0 flex-1">
+              <span className="how-write block text-[11px] font-bold leading-tight text-white" style={delay(1.6)}>
+                Grow your business online
+              </span>
+              <span className="how-write mt-1 block text-[8px] text-white/75" style={delay(2)}>
+                Trusted service, close to you.
+              </span>
+              <span className="how-pop mt-1.5 inline-block rounded-full bg-[#C26445] px-2.5 py-1 text-[8px] font-bold text-white" style={delay(2.4)}>
+                Get a quote
+              </span>
+            </div>
+            <svg viewBox="0 0 56 44" className="how-pop h-11 w-14 shrink-0" style={delay(2.2)}>
+              <rect width="56" height="44" rx="6" fill="#F7F8FA" />
+              <circle cx="42" cy="12" r="5" fill="#F2B544" />
+              <path d="M4 38 L20 18 L31 31 L39 23 L52 38Z" fill="#C26445" />
+            </svg>
+          </div>
+
+          {/* feature cards */}
+          <div className="grid grid-cols-3 gap-1.5">
+            {[
+              ["★", "5-star care"],
+              ["⚡", "Fast reply"],
+              ["✓", "Secure"],
+            ].map(([icon, label], i) => (
+              <span key={label} className="how-pop flex flex-col items-center rounded-md border border-[#455A65]/15 bg-[#F7F8FA] py-1.5" style={delay(2.7 + i * 0.3)}>
+                <span className="text-[11px] leading-none text-[#C26445]">{icon}</span>
+                <span className="mt-1 text-[8px] font-bold">{label}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function HowItWorksSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -242,6 +314,20 @@ export default function HowItWorksSection() {
           100% { transform: scale(1.9); opacity: 0; }
         }
 
+        @keyframes howPop {
+          0% { opacity: 0; transform: translateY(8px) scale(.94); }
+          8%, 88% { opacity: 1; transform: none; }
+          96%, 100% { opacity: 0; transform: none; }
+        }
+
+        @keyframes howWrite {
+          0% { clip-path: inset(0 100% 0 0); }
+          12%, 100% { clip-path: inset(0 0 0 0); }
+        }
+
+        .how-in .how-pop { animation: howPop 7s ease-out var(--t, 0s) infinite backwards; }
+        .how-in .how-write { animation: howWrite 7s ease-out var(--t, 0s) infinite backwards; }
+
         .how-reveal {
           opacity: 0;
           transform: translateY(22px);
@@ -254,6 +340,11 @@ export default function HowItWorksSection() {
         .how-in .how-reveal {
           opacity: 1;
           transform: none;
+        }
+
+        .how-card {
+          transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+          transition: transform .2s ease-out, border-color .3s, box-shadow .3s;
         }
 
         .how-float { animation: howFloatA 6s ease-in-out infinite; }
@@ -290,14 +381,14 @@ export default function HowItWorksSection() {
 
         .how-pulse { animation: howPulse 2.4s ease-out infinite; }
 
-        .how-bar {
-          transform-origin: left center;
-          transition: transform .9s cubic-bezier(.22,1,.36,1);
-        }
-
         @media (prefers-reduced-motion: reduce) {
           .how-reveal {
             opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
+          }
+
+          .how-card {
             transform: none !important;
             transition: none !important;
           }
@@ -306,7 +397,9 @@ export default function HowItWorksSection() {
           .how-dot,
           .how-dot-y,
           .how-sheen,
-          .how-pulse {
+          .how-pulse,
+          .how-pop,
+          .how-write {
             animation: none !important;
           }
 
@@ -318,10 +411,20 @@ export default function HowItWorksSection() {
       <div className="mx-auto w-full max-w-[1280px]">
         {/* HEADER */}
         <div className="mx-auto max-w-3xl text-center">
+          <div className="how-reveal" style={reveal(".06s")}>
+            <span
+              style={{ fontFamily: HEADING_FONT }}
+              className="inline-flex items-center gap-2 rounded-full border border-[#C26445]/25 bg-[#F7F8FA] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#C26445] shadow-[inset_0_1px_0_#FFFFFF]"
+            >
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-[#F2B544]" />
+              How It Works
+            </span>
+          </div>
+
           <h2
             id="how-heading"
             style={{ ...reveal(".12s"), fontFamily: HEADING_FONT }}
-            className="how-reveal mt-2 text-[clamp(2rem,3.4vw,3.5rem)] font-semibold leading-[1.12] tracking-[-0.035em] text-[#1F2C3C]"
+            className="how-reveal mt-3 text-3xl font-bold leading-tight tracking-[-0.02em] text-[#1F2C3C] sm:text-4xl"
           >
             Our Steps to a Live Website
           </h2>
@@ -393,7 +496,7 @@ export default function HowItWorksSection() {
 
                     <div className="relative w-[34%] shrink-0">
                       <span className="how-pulse absolute inset-0 rounded-lg border-2 border-[#F2B544]" />
-                      <div className="relative rounded-lg border border-[#C26445]/40 bg-gradient-to-b from-[#F2B544] to-[#F2B544] px-2 py-4 text-center shadow-[0_8px_20px_rgba(242,181,68,.35)]">
+                      <div className="relative rounded-lg border border-[#C26445]/40 bg-[#F2B544] px-2 py-4 text-center shadow-[0_8px_20px_rgba(242,181,68,.35)]">
                         <p className="text-[8px] font-semibold uppercase tracking-[.14em] text-[#1F2C3C]/70">
                           Free
                         </p>
@@ -509,66 +612,7 @@ export default function HowItWorksSection() {
                     </HLink>
                   }
                 >
-                  <div className="flex h-full items-center">
-                    <div className="relative w-full overflow-hidden rounded-lg border border-[#455A65]/15 bg-[#FFFFFF] shadow-[0_10px_28px_rgba(31,44,60,.12)]">
-                      <div className="flex items-center gap-1.5 border-b border-[#455A65]/15 px-3 py-2">
-                        <span className="size-1.5 rounded-full bg-[#C26445]" />
-                        <span className="size-1.5 rounded-full bg-[#F2B544]" />
-                        <span className="size-1.5 rounded-full bg-[#455A65]" />
-                        <span className="ml-2 h-1.5 w-20 rounded-full bg-[#1F2C3C]/10" />
-                      </div>
-
-                      <div className="flex">
-                        <div className="w-[16%] space-y-2 border-r border-[#455A65]/15 px-2 py-3">
-                          {[0, 1, 2, 3, 4].map((i) => (
-                            <span
-                              key={i}
-                              className={`block h-1 rounded-full ${
-                                i === 0 ? "bg-[#C26445]" : "bg-[#1F2C3C]/15"
-                              }`}
-                            />
-                          ))}
-                        </div>
-
-                        <div className="flex-1 space-y-2.5 px-3 py-3">
-                          <div className="flex items-center justify-between">
-                            <span className="h-1.5 w-14 rounded-full bg-[#1F2C3C]/20" />
-                            <span className="rounded-full bg-[#F2B544]/25 px-2 py-0.5 text-[9px] font-semibold text-[#C26445]">
-                              +128% enquiries
-                            </span>
-                          </div>
-
-                          {browserRows.map((row, r) => (
-                            <div
-                              key={r}
-                              className="relative h-2 rounded-full bg-[#1F2C3C]/[.05]"
-                            >
-                              {row.map((seg, s) => (
-                                <span
-                                  key={s}
-                                  className="how-bar absolute top-0 h-full rounded-full"
-                                  style={{
-                                    left: `${seg.l}%`,
-                                    width: `${seg.w}%`,
-                                    background: seg.c,
-                                    transform: "scaleX(1)",
-                                    transitionDelay: `${r * 90 + s * 70}ms`,
-                                  }}
-                                />
-                              ))}
-                            </div>
-                          ))}
-
-                          <div className="flex items-center gap-2 pt-1">
-                            <span className="size-1.5 rounded-full bg-emerald-600" />
-                            <span className="text-[9px] font-semibold uppercase tracking-[.14em] text-[#455A65]">
-                              Live and secure
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  <LaunchGraphic />
                 </Panel>
 
                 <p

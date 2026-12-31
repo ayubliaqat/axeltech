@@ -48,16 +48,16 @@ export default function AboutUs() {
   return (
     <main>
       <WaveHeroSection
-        title="About AxelTech"
+        title="About US"
         description="AxelTech brings strategy, design, technology and marketing together in one team. We build fast, search-ready websites, run focused ad campaigns and explain every step in plain words, then stay with you as your business grows."
         buttonLabel="Book a meeting"
         href="/contact-us"
       />
       <CeoMessageSection />
       <WhoWeAreSection />
-      <Testimonials />
-      <TrustSection />
       <HowWeWorkSection />
+       <TrustSection />
+      <Testimonials />
       <FinalCTA
         id="about-cta"
         title="Building digital systems that last"

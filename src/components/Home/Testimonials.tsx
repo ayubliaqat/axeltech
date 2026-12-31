@@ -146,7 +146,7 @@ export default function Testimonials({ reviews, total }: Props) {
             style={{ fontFamily: HEADING_FONT }}
             className="text-3xl font-bold tracking-[-0.03em] text-[#1F2C3C] sm:text-4xl"
           >
-            Our Clients Say It Best
+            Our Clients Trust
           </h2>
           <p className="mt-3 text-sm leading-6 text-[#455A65] sm:text-[15px]">
             Verified feedback from clients across web design, SEO, and paid campaigns—browse all {list.length} featured

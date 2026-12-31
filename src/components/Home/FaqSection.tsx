@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
@@ -15,16 +16,56 @@ export type FaqItem = {
 
 /** Preset FAQs. Used automatically when no `items` are passed. */
 export const defaultFaqs: FaqItem[] = [
-  { question: "What does AxelTech do?", answer: "We bring strategy, design, technology and marketing together in one team, so your website and your growth plan work as one." },
-  { question: "How long does a website project take?", answer: "Most websites take 4 to 8 weeks from kickoff to launch. Larger builds or custom features can take longer, and we confirm the timeline up front." },
-  { question: "How much does a project cost?", answer: "It depends on scope, features and timeline. Tell us about your project and we'll send a clear quote with no hidden extras." },
-  { question: "Will my website show up on Google?", answer: "We build fast, clean, search-ready websites, with proper structure, speed and on-page SEO from day one." },
-  { question: "Do you offer support after launch?", answer: "Yes. We offer ongoing support for updates, fixes, hosting help and improvements, so your site keeps performing as your business grows." },
-  { question: "Can you redesign my existing website?", answer: "Yes. We review what you have, keep what works and rebuild the parts that hold you back, such as speed, layout and content." },
-  { question: "Will my website work on phones and tablets?", answer: "Yes. We design for mobile first and check layouts across phone, tablet and desktop screen sizes." },
-  { question: "Do you run Google and Meta ads?", answer: "Yes. We plan, set up and manage ad campaigns, including retargeting, and keep the focus on enquiries and sales." },
-  { question: "How long does SEO take to show results?", answer: "SEO usually takes a few months to build. The timing depends on your market, competition and your website's starting point." },
-  { question: "How do we get started?", answer: "Contact us or book a meeting. We'll learn about your goals, then come back with a tailored proposal within one business day." },
+  {
+    question: "What does AxelTech do?",
+    answer:
+      "We bring strategy, design, engineering, and marketing together in one team so your website and growth plan work as one.",
+  },
+  {
+    question: "How long does a website project take?",
+    answer:
+      "Most websites take 4 to 8 weeks from kickoff to launch. Larger builds or custom integrations take longer, and we confirm the schedule upfront.",
+  },
+  {
+    question: "How much does a project cost?",
+    answer:
+      "Pricing depends on scope, features, and timeline. Share your goals and we will send a clear quote with no hidden extras.",
+  },
+  {
+    question: "Will my website show up on Google?",
+    answer:
+      "Yes. We build fast, clean websites with clear structure, strong performance, and on-page SEO foundations from day one.",
+  },
+  {
+    question: "Do you offer support after launch?",
+    answer:
+      "Yes. We provide ongoing support for updates, fixes, hosting care, and improvements as your business grows.",
+  },
+  {
+    question: "Can you redesign my existing website?",
+    answer:
+      "Yes. We audit your current site, keep what converts, and rebuild the parts holding back speed, clarity, and enquiries.",
+  },
+  {
+    question: "Will my website work on phones and tablets?",
+    answer:
+      "Yes. Every build is mobile-first and tested across phone, tablet, and desktop screen sizes.",
+  },
+  {
+    question: "Do you run Google and Meta ads?",
+    answer:
+      "Yes. We plan, launch, and manage paid search and social campaigns—including retargeting—focused on qualified leads and sales.",
+  },
+  {
+    question: "How long does SEO take to show results?",
+    answer:
+      "SEO typically compounds over a few months. Exact timing depends on your market, competition, and starting point.",
+  },
+  {
+    question: "How do we get started?",
+    answer:
+      "Book a meeting or send us a message. We will review your goals and share a tailored proposal within one business day.",
+  },
 ];
 
 type FaqSectionProps = {
@@ -128,7 +169,13 @@ export default function FaqSection({
   const [open, setOpen] = useState<number[]>(defaultOpen);
 
   function toggle(i: number) {
-    setOpen((cur) => (cur.includes(i) ? cur.filter((n) => n !== i) : allowMultiple ? [...cur, i] : [i]));
+    setOpen((cur) =>
+      cur.includes(i)
+        ? cur.filter((n) => n !== i)
+        : allowMultiple
+          ? [...cur, i]
+          : [i]
+    );
   }
 
   const jsonLd = {
@@ -136,7 +183,11 @@ export default function FaqSection({
     "@type": "FAQPage",
     mainEntity: items
       .filter((it) => typeof it.answer === "string")
-      .map((it) => ({ "@type": "Question", name: it.question, acceptedAnswer: { "@type": "Answer", text: it.answer as string } })),
+      .map((it) => ({
+        "@type": "Question",
+        name: it.question,
+        acceptedAnswer: { "@type": "Answer", text: it.answer as string },
+      })),
   };
 
   return (
@@ -144,9 +195,14 @@ export default function FaqSection({
       id="faq"
       aria-labelledby={`${baseId}-heading`}
       style={{ fontFamily: SANS }}
-      className={`w-full bg-white pt-4 pb-12 text-[#1F2C3C] sm:pt-6 sm:pb-16 lg:pt-8 lg:pb-20 ${className}`}
+      className={`w-full pt-4 pb-12 text-[#1F2C3C] sm:pt-6 sm:pb-16 lg:pt-8 lg:pb-20 ${className}`}
     >
-      <style>{`@keyframes faq-bob { 50% { transform: translateY(-5px); } }`}</style>
+      <style>{`
+        @keyframes faq-bob { 50% { transform: translateY(-5px); } }
+        @media (prefers-reduced-motion: reduce) {
+          .motion-safe\\\\:animate-\\\\[faq-bob_4s_ease-in-out_infinite\\\\] { animation: none !important; }
+        }
+      `}</style>
 
       <div className="mx-auto grid max-w-[1440px] gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:items-start lg:gap-12 lg:px-12 xl:px-16">
         <div className="mx-auto w-full max-w-md lg:sticky lg:top-24 lg:col-span-5 lg:max-w-none lg:self-start">
@@ -161,7 +217,12 @@ export default function FaqSection({
           >
             {title}
           </h2>
-          {subtitle && <p className="mt-3 text-sm leading-6 text-[#455A65]">{subtitle}</p>}
+
+          {subtitle && (
+            <p className="mt-3 text-sm leading-6 text-[#455A65]">
+              {subtitle}
+            </p>
+          )}
 
           <div className="mt-6 space-y-3">
             {items.map((item, i) => {
@@ -174,7 +235,7 @@ export default function FaqSection({
                   key={item.id ?? item.question}
                   className={`relative overflow-hidden rounded-2xl border bg-white transition duration-300 ${
                     isOpen
-                      ? "border-[#C26445]/30 shadow-[0_1px_2px_rgba(31,44,60,0.04),0_22px_44px_-22px_rgba(194,100,69,0.45)]"
+                      ? "border-[#C26445]/30 shadow-[0_1px_2px_rgba(31,44,60,0.04),0_22px_44px_-22px_rgba(194,100,69,0.30)]"
                       : "border-[#455A65]/10 shadow-[0_1px_2px_rgba(31,44,60,0.04),0_10px_28px_-20px_rgba(31,44,60,0.28)] hover:border-[#F2B544]/60 hover:shadow-[0_1px_2px_rgba(31,44,60,0.04),0_18px_36px_-20px_rgba(31,44,60,0.3)]"
                   }`}
                 >
@@ -185,6 +246,7 @@ export default function FaqSection({
                       isOpen ? "opacity-100" : "opacity-0"
                     }`}
                   />
+
                   <h3>
                     <button
                       id={btnId}
@@ -192,10 +254,18 @@ export default function FaqSection({
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => toggle(i)}
-                      style={{ fontFamily: HEADING_FONT }}
-                      className="group flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold leading-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#C26445] sm:px-6 sm:text-[15px]"
+                      style={{
+                        fontFamily: HEADING_FONT,
+                        color: isOpen ? "#2C3B44" : NAVY,
+                      }}
+                      className={`group flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold leading-6 transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#C26445] sm:px-6 sm:text-[15px] ${
+                        isOpen
+                          ? "bg-[#F9EEE9]"
+                          : "bg-white hover:bg-[#FFF7E7]"
+                      }`}
                     >
                       <span>{item.question}</span>
+
                       <span
                         aria-hidden="true"
                         className={`flex size-8 shrink-0 items-center justify-center rounded-full border transition duration-300 ${
@@ -204,21 +274,31 @@ export default function FaqSection({
                             : "border-[#455A65]/15 bg-white text-[#C26445] group-hover:border-[#C26445]/50"
                         }`}
                       >
-                        <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                        <svg
+                          viewBox="0 0 16 16"
+                          className="size-3.5"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                        >
                           <path d="M8 2.5v11M2.5 8h11" />
                         </svg>
                       </span>
                     </button>
                   </h3>
+
                   <div
                     id={panelId}
                     role="region"
                     aria-labelledby={btnId}
-                    className={`grid transition-[grid-template-rows,visibility] duration-300 ease-out motion-reduce:transition-none ${
-                      isOpen ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
+                    className={`grid bg-white transition-[grid-template-rows,visibility] duration-300 ease-out motion-reduce:transition-none ${
+                      isOpen
+                        ? "visible grid-rows-[1fr]"
+                        : "invisible grid-rows-[0fr]"
                     }`}
                   >
-                    <div className="min-h-0 overflow-hidden">
+                    <div className="min-h-0 overflow-hidden bg-white">
                       <div className="mx-5 max-w-2xl border-t border-[#455A65]/10 pb-5 pt-4 text-sm leading-6 text-[#455A65] sm:mx-6">
                         {item.answer}
                       </div>
@@ -229,11 +309,18 @@ export default function FaqSection({
             })}
           </div>
 
-          {footer && <div className="mt-5 text-sm text-[#455A65]">{footer}</div>}
+          {footer && (
+            <div className="mt-5 text-sm text-[#455A65]">{footer}</div>
+          )}
         </div>
       </div>
 
-      {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
+      {schema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
     </section>
   );
 }
